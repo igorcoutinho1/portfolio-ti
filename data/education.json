@@ -1,0 +1,14 @@
+[
+  {
+    "course": "Tecnólogo em Redes de Computadores",
+    "institution": "Nome da Faculdade / Instituição",
+    "year": "2021 - 2023",
+    "description": "Formação focada em infraestrutura, roteamento, switches, segurança da informação e administração de servidores Linux/Windows."
+  },
+  {
+    "course": "Bootcamp de Automação com Python",
+    "institution": "Plataforma de Ensino (ex: Alura, Udemy)",
+    "year": "2023",
+    "description": "Criação de scripts para automação de tarefas de infraestrutura, consumo de APIs e integração com sistemas de monitoramento."
+  }
+]

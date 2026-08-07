@@ -1,0 +1,687 @@
+/* ======================================================
+   PORTFÓLIO - IGOR HERCULANO
+   ANIMATIONS.CSS
+====================================================== */
+
+
+/* ===========================
+   TRANSIÇÃO GLOBAL
+=========================== */
+
+*{
+    transition:
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease,
+        opacity .35s ease;
+}
+
+
+/* ===========================
+   LOADING SCREEN
+=========================== */
+
+#loading-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#0B0F19;
+
+    z-index:99999;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#loading-screen::before{
+
+    content:"";
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    border:5px solid rgba(255,255,255,.12);
+
+    border-top:5px solid var(--primary);
+
+    animation:spin 1s linear infinite;
+
+}
+
+
+/* ===========================
+   SCROLL PROGRESS
+=========================== */
+
+#scroll-progress{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:0;
+
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--success)
+    );
+
+    z-index:99999;
+
+}
+
+
+/* ===========================
+   BOTÃO TOPO
+=========================== */
+
+#back-to-top{
+
+    position:fixed;
+
+    right:35px;
+
+    bottom:35px;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:var(--gradient-primary);
+
+    color:#FFF;
+
+    font-size:22px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(40px);
+
+    box-shadow:var(--shadow-blue);
+
+    z-index:999;
+
+}
+
+#back-to-top.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+#back-to-top:hover{
+
+    transform:translateY(-6px) scale(1.05);
+
+}
+
+
+/* ===========================
+   FADE IN
+=========================== */
+
+.fade{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+}
+
+.fade.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+/* ===========================
+   REVEAL
+=========================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(70px);
+
+    transition:all .8s ease;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+/* ===========================
+   FADE LEFT
+=========================== */
+
+.fade-left{
+
+    opacity:0;
+
+    transform:translateX(-60px);
+
+}
+
+.fade-left.show{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+
+/* ===========================
+   FADE RIGHT
+=========================== */
+
+.fade-right{
+
+    opacity:0;
+
+    transform:translateX(60px);
+
+}
+
+.fade-right.show{
+
+    opacity:1;
+
+    transform:translateX(0);
+
+}
+
+
+/* ===========================
+   ZOOM
+=========================== */
+
+.zoom{
+
+    opacity:0;
+
+    transform:scale(.8);
+
+}
+
+.zoom.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+
+/* ===========================
+   GLOW
+=========================== */
+
+.glow:hover{
+
+    box-shadow:
+
+        0 0 15px rgba(0,191,255,.25),
+
+        0 0 30px rgba(0,191,255,.18),
+
+        0 0 45px rgba(0,191,255,.10);
+
+}
+
+
+/* ===========================
+   CARDS
+=========================== */
+
+.card{
+
+    background:var(--bg-card);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    border:1px solid rgba(255,255,255,.05);
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+        135deg,
+
+        transparent,
+
+        rgba(255,255,255,.03),
+
+        transparent
+
+    );
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+
+        0 15px 40px rgba(0,0,0,.35),
+
+        0 0 25px rgba(0,191,255,.12);
+
+    border-color:rgba(0,191,255,.25);
+
+}
+
+.card:hover::before{
+
+    opacity:1;
+
+}
+
+
+/* ===========================
+   IMAGENS
+=========================== */
+
+.card img{
+
+    transition:.5s;
+
+}
+
+.card:hover img{
+
+    transform:scale(1.05);
+
+}
+
+
+/* ===========================
+   BOTÕES
+=========================== */
+
+button,
+
+.hero-buttons a{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+button::before,
+
+.hero-buttons a::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:80%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.25),
+
+        transparent
+
+    );
+
+}
+
+button:hover::before,
+
+.hero-buttons a:hover::before{
+
+    animation:shine .8s linear;
+
+}
+
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar{
+
+    transition:.35s;
+
+}
+
+.navbar.scrolled{
+
+    height:70px;
+
+}
+
+
+/* ===========================
+   FOTO PERFIL
+=========================== */
+
+.hero-photo img{
+
+    animation:
+
+        floating 5s ease-in-out infinite;
+
+}
+
+
+/* ===========================
+   TÍTULOS
+=========================== */
+
+section h2{
+
+    position:relative;
+
+}
+
+section h2::after{
+
+    content:"";
+
+    display:block;
+
+    width:80px;
+
+    height:4px;
+
+    margin:18px auto;
+
+    border-radius:10px;
+
+    background:var(--primary);
+
+}
+
+
+/* ===========================
+   PULSE
+=========================== */
+
+.pulse{
+
+    animation:pulse 2s infinite;
+
+}
+
+
+/* ===========================
+   FLOAT
+=========================== */
+
+.float{
+
+    animation:floating 4s ease-in-out infinite;
+
+}
+
+
+/* ===========================
+   KEYFRAMES
+=========================== */
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes shine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:130%;
+
+    }
+
+}
+
+
+/* ===========================
+   HOVER LINKS
+=========================== */
+
+.menu a{
+
+    position:relative;
+
+}
+
+.menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary);
+
+    transition:.35s;
+
+}
+
+.menu a:hover::after{
+
+    width:100%;
+
+}
+
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero-content h1{
+
+    animation:
+
+        fadeHero 1s ease;
+
+}
+
+.hero-content p{
+
+    animation:
+
+        fadeHero 1.3s ease;
+
+}
+
+.hero-buttons{
+
+    animation:
+
+        fadeHero 1.6s ease;
+
+}
+
+@keyframes fadeHero{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   CURSOR DIGITAÇÃO
+========================================== */
+
+#typing-text{
+
+    display:inline;
+
+}
+
+#typing-cursor{
+
+    display:inline-block;
+
+    font-weight:bold;
+
+    color:var(--primary);
+
+}
+
+@keyframes blinkCursor{
+
+    0%{
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        opacity:0;
+
+    }
+
+    100%{
+
+        opacity:1;
+
+    }
+
+}

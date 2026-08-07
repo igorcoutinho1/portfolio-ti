@@ -1,0 +1,18 @@
+[
+    {
+        "title": "WEBPULSE MONITORAMENTO",
+        "description": "Sistema para monitoramento de sites, E-mails, Links e Noticias do mundo Tech",
+        "image": "assets/images/projects/webpulse.jpg",
+        "technologies": ["Python-", "Html-", "CSS"],
+        "github": "https://webpulsebr.netlify.app/",
+        "demo": ""
+    },
+    {
+        "title": "Automação de Backup",
+        "description": "Script para automação de backup em cloud (AWS S3) com validação de integridade.",
+        "image": "assets/images/projects/backup.jpg",
+        "technologies": ["Bash", "AWS CLI", "Cron"],
+        "github": "https://github.com/usuario/projeto2",
+        "demo": "https://youtu.be/exemplo"
+    }
+]

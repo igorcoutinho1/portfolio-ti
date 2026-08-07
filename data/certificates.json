@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Cisco Certified Network Associate (CCNA)",
+    "institution": "Cisco",
+    "image": "assets/images/certificates/ccna.png",
+    "link": "https://www.credly.com/"
+  },
+  {
+    "title": "Linux Essentials & Administração",
+    "institution": "Linux Professional Institute (LPI)",
+    "image": "assets/images/certificates/lpinux.png",
+    "link": "https://www.lpi.org/"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "period": "2022 - Presente",
+    "role": "Analista de Suporte ERP",
+    "company": "Empresa Atual",
+    "description": "Atuação na sustentação..."
+  },
+  {
+    "period": "2019 - 2022",
+    "role": "Analista de Infraestrutura e Redes",
+    "company": "Empresa Anterior",
+    "description": "Manutenção de redes..."
+  },
+  {
+    "period": "2017 - 2019",
+    "role": "Técnico de Suporte",
+    "company": "Primeira Empresa",
+    "description": "Suporte N1 e N2 para os usuários..."
+  }
+]

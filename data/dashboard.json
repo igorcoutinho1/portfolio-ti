@@ -1,0 +1,53 @@
+[
+    {
+        "title": "Network",
+        "icon": "🌐",
+        "type": "status",
+        "status": "ONLINE",
+        "color": "green"
+    },
+    {
+        "title": "Security",
+        "icon": "🛡",
+        "type": "status",
+        "status": "PROTECTED",
+        "color": "blue"
+    },
+    {
+        "title": "Projetos",
+        "icon": "📂",
+        "type": "counter",
+        "value": 4
+    },
+    {
+        "title": "Certificados",
+        "icon": "🏆",
+        "type": "counter",
+        "value": 8
+    },
+    {
+        "title": "Experiência",
+        "icon": "💼",
+        "type": "counter",
+        "value": 5,
+        "suffix": "+"
+    },
+    {
+        "title": "Python",
+        "icon": "🐍",
+        "type": "progress",
+        "value": 90
+    },
+    {
+        "title": "Redes",
+        "icon": "📡",
+        "type": "progress",
+        "value": 95
+    },
+    {
+        "title": "Infraestrutura",
+        "icon": "⚙",
+        "type": "progress",
+        "value": 92
+    }
+]

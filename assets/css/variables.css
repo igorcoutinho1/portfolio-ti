@@ -1,0 +1,182 @@
+/* ======================================================
+   PORTFÓLIO - IGOR HERCULANO
+   VARIABLES.CSS
+====================================================== */
+
+/* ===========================
+   IMPORTAÇÃO DA FONTE
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ===========================
+   ROOT
+=========================== */
+
+:root{
+
+    /* Cores */
+
+    --bg-color:#0B0F19;
+    --bg-secondary:#141B2D;
+    --bg-card:#1A2238;
+
+    --primary:#00BFFF;
+    --primary-light:#4FC3F7;
+    --success:#00E676;
+
+    --text:#F5F5F5;
+    --text-secondary:#B0BEC5;
+
+    --border:#263238;
+
+    --danger:#EF5350;
+    --warning:#FFC107;
+
+    /* Gradientes */
+
+    --gradient-primary:linear-gradient(
+        135deg,
+        #00BFFF,
+        #2979FF
+    );
+
+    --gradient-card:linear-gradient(
+        180deg,
+        rgba(255,255,255,.03),
+        rgba(255,255,255,.01)
+    );
+
+    /* Fontes */
+
+    --font:'Poppins',sans-serif;
+
+    /* Espaçamentos */
+
+    --section-padding:110px;
+
+    --container-width:1280px;
+
+    --radius:18px;
+
+    /* Sombras */
+
+    --shadow:
+
+        0 10px 30px rgba(0,0,0,.35);
+
+    --shadow-blue:
+
+        0 0 20px rgba(0,191,255,.35);
+
+    /* Transições */
+
+    --transition:.35s ease;
+
+    /* Navbar */
+
+    --navbar-height:80px;
+
+    /* Z-index */
+
+    --z-loading:99999;
+
+    --z-navbar:9999;
+
+    --z-top:999;
+
+}
+
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:var(--font);
+
+    background:var(--bg-color);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+}
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+}
+
+input,
+
+textarea{
+
+    outline:none;
+
+    font-family:inherit;
+
+}
+
+section{
+
+    padding:var(--section-padding) 0;
+
+    position:relative;
+
+}
+
+.container{
+
+    width:min(92%, var(--container-width));
+
+    margin:auto;
+
+}

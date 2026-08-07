@@ -1,0 +1,208 @@
+/* ==========================================================
+   RESPONSIVE.CSS
+   ========================================================== */
+
+/* ===========================
+   NOTEBOOKS
+=========================== */
+
+@media (max-width: 1400px){
+
+    .hero-wrapper{
+        grid-template-columns:320px 1fr;
+        gap:30px;
+    }
+
+    .profile-image{
+        width:200px;
+        height:200px;
+    }
+
+}
+
+/* ===========================
+   TABLETS
+=========================== */
+
+@media (max-width: 1100px){
+
+    .sidebar{
+        width:85px;
+    }
+
+    .sidebar-logo h2,
+    .sidebar-logo span,
+    .sidebar-footer,
+    .sidebar-menu span{
+        display:none;
+    }
+
+    .main-content{
+        margin-left:85px;
+    }
+
+    .hero-wrapper{
+
+        grid-template-columns:1fr;
+
+        gap:40px;
+
+        padding-top:40px;
+
+    }
+
+    .hero-profile{
+
+        max-width:700px;
+
+        margin:auto;
+
+    }
+
+    .terminal{
+
+        height:500px;
+
+    }
+
+}
+
+/* ===========================
+   CELULAR
+=========================== */
+
+@media (max-width:768px){
+
+    body{
+
+        overflow-x:hidden;
+
+    }
+
+    .sidebar{
+
+        left:-260px;
+
+        width:260px;
+
+        transition:.35s;
+
+        z-index:9999;
+
+    }
+
+    .sidebar.active{
+
+        left:0;
+
+    }
+
+    .main-content{
+
+        margin-left:0;
+
+    }
+
+    .hero-wrapper{
+
+        grid-template-columns:1fr;
+
+        width:95%;
+
+    }
+
+    .hero-profile{
+
+        padding:25px;
+
+    }
+
+    .profile-image{
+
+        width:170px;
+
+        height:170px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .hero-buttons a{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+    .terminal{
+
+        height:420px;
+
+    }
+
+    section{
+
+        padding:70px 20px;
+
+    }
+
+    h2{
+
+        font-size:2rem !important;
+
+    }
+
+}
+
+/* ===========================
+   CELULAR PEQUENO
+=========================== */
+
+@media (max-width:480px){
+
+    .profile-image{
+
+        width:140px;
+
+        height:140px;
+
+    }
+
+    .hero-profile h1{
+
+        font-size:2rem;
+
+    }
+
+    .job-title{
+
+        font-size:1rem;
+
+    }
+
+    .hero-description{
+
+        font-size:.95rem;
+
+    }
+
+    .terminal{
+
+        height:360px;
+
+    }
+
+    #terminal-content{
+
+        font-size:13px;
+
+        padding:15px;
+
+    }
+
+}

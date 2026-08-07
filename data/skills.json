@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Infraestrutura & Redes",
+    "skills": [
+      { "name": "Linux", "level": 90 },
+      { "name": "Cisco IOS", "level": 85 },
+      { "name": "Firewalls", "level": 80 }
+    ]
+  },
+  {
+    "category": "Desenvolvimento & Automação",
+    "skills": [
+      { "name": "Python", "level": 85 },
+      { "name": "Bash Scripting", "level": 75 },
+      { "name": "Flask", "level": 70 }
+    ]
+  },
+  {
+    "category": "Monitoramento & Ferramentas",
+    "skills": [
+      { "name": "Zabbix", "level": 90 },
+      { "name": "Grafana", "level": 85 },
+      { "name": "Git", "level": 80 }
+    ]
+  }
+]
