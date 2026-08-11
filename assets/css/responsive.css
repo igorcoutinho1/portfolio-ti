@@ -206,3 +206,39 @@
     }
 
 }
+/* ===========================
+   CORREÇÕES DE GRID E CERTIFICADOS - MOBILE
+=========================== */
+@media (max-width: 768px) {
+    /* Força os grids a ficarem em coluna única centralizada */
+    .dynamic-grid,
+    .certificates-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .cert-mini-card {
+        max-height: 115px; /* Altura um pouquinho maior no celular pois telas estreitas quebram mais linhas */
+        padding: 15px;
+    }
+
+    /* Permite que textos longos quebrem linha para não vazar da tela */
+    .cert-title-group h3, 
+    .cert-title-group p {
+        white-space: normal;
+        text-align: left;
+    }
+
+    /* Centraliza o conteúdo revelado (foto e descrição) */
+    .cert-expanded-content {
+        text-align: center;
+    }
+
+    /* Reduz um pouco o tamanho máximo da imagem no celular */
+    .cert-full-image {
+        max-height: 180px; 
+    }
+}

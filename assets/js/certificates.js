@@ -19,7 +19,7 @@ async function loadCertificates() {
         <div class="certificates-grid">
             ${certificatesData.map(cert => `
                 <div class="card cert-mini-card fade-in">
-                    <!-- PARTE SEMPRE VISÍVEL (Pequena) -->
+                    <!-- PARTE SEMPRE VISÍVEL -->
                     <div class="cert-header">
                         <i data-lucide="award" class="cert-icon"></i>
                         <div class="cert-title-group">
@@ -28,7 +28,7 @@ async function loadCertificates() {
                         </div>
                     </div>
                     
-                    <!-- PARTE QUE EXPANDE NO HOVER -->
+                    <!-- PARTE QUE EXPANDE NO HOVER OU CLIQUE -->
                     <div class="cert-expanded-content">
                         ${cert.image ? `
                             <img src="${cert.image}" alt="${cert.title}" class="cert-full-image">
@@ -50,4 +50,21 @@ async function loadCertificates() {
             lucide.createIcons();
         }
     }, 100);
+
+    // ==========================================
+    // NOVA LÓGICA: CLIQUE PARA MANTER EXPANDIDO
+    // ==========================================
+    setTimeout(() => {
+        const cards = container.querySelectorAll('.cert-mini-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Evita que clicar no botão "Ver Credencial" feche/abra o card
+                if (e.target.tagName.toLowerCase() === 'a') return;
+                
+                // Liga/Desliga a classe de travamento
+                this.classList.toggle('is-expanded');
+            });
+        });
+    }, 200);
 }

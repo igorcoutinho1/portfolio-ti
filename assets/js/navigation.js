@@ -27,29 +27,17 @@ document.addEventListener("DOMContentLoaded", () => {
 /* =====================================================
    MENU
 ===================================================== */
-
 const menuItems = [
-
     { title:"Dashboard", icon:"layout-dashboard", target:"dashboard" },
-
     { title:"Sobre", icon:"user", target:"about" },
-
-    { title:"Projetos", icon:"folder-git-2", target:"projects" },
-
     { title:"Skills", icon:"cpu", target:"skills" },
-
     { title:"Experiência", icon:"briefcase", target:"experience" },
-
+    { title:"Projetos", icon:"folder-git-2", target:"projects" },
     { title:"Certificados", icon:"graduation-cap", target:"certificates" },
-
     { title:"Formação", icon:"book-open", target:"education" },
-
     { title:"GitHub", icon:"github", link:"https://github.com/igorcoutinho1" },
-
     { title:"LinkedIn", icon:"linkedin", link:"https://linkedin.com/in/igorhcoutinho" },
-
     { title:"Contato", icon:"mail", target:"contact" }
-
 ];
 
 
