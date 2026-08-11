@@ -18,19 +18,26 @@ async function loadCertificates() {
     container.innerHTML = `
         <div class="certificates-grid">
             ${certificatesData.map(cert => `
-                <div class="card certificate-card fade-in">
-                    ${cert.image ? `
-                        <div class="certificate-image">
-                            <img src="${cert.image}" alt="${cert.title}">
+                <div class="card cert-mini-card fade-in">
+                    <!-- PARTE SEMPRE VISÍVEL (Pequena) -->
+                    <div class="cert-header">
+                        <i data-lucide="award" class="cert-icon"></i>
+                        <div class="cert-title-group">
+                            <h3>${cert.title}</h3>
+                            <p>${cert.institution}</p>
                         </div>
-                    ` : ''}
+                    </div>
                     
-                    <div class="certificate-info">
-                        <h3>${cert.title}</h3>
-                        <p class="certificate-institution">${cert.institution}</p>
+                    <!-- PARTE QUE EXPANDE NO HOVER -->
+                    <div class="cert-expanded-content">
+                        ${cert.image ? `
+                            <img src="${cert.image}" alt="${cert.title}" class="cert-full-image">
+                        ` : ''}
+                        
+                        <p class="cert-desc">${cert.description || ''}</p>
                         
                         ${cert.link ? `
-                            <a href="${cert.link}" target="_blank" class="btn btn-small" style="background: var(--gradient-primary); color: #fff; border-radius: 50px; text-decoration: none; display: inline-block;">Ver Credencial</a>
+                            <a href="${cert.link}" target="_blank" class="btn btn-small cert-btn">Ver Credencial</a>
                         ` : ''}
                     </div>
                 </div>

@@ -1,14 +1,38 @@
 [
   {
-    "title": "Cisco Certified Network Associate (CCNA)",
-    "institution": "Cisco",
-    "image": "assets/images/certificates/ccna.png",
-    "link": "https://www.credly.com/"
+    "title": "Analista de Redes",
+    "institution": "Sua Instituição",
+    "description": "Formação completa em infraestrutura e redes de computadores.",
+    "image": "assets/images/certificates/analistaderedes.png"
   },
   {
-    "title": "Linux Essentials & Administração",
-    "institution": "Linux Professional Institute (LPI)",
-    "image": "assets/images/certificates/lpinux.png",
-    "link": "https://www.lpi.org/"
+    "title": "Segurança da Informação",
+    "institution": "Sua Instituição",
+    "description": "Conceitos de cibersegurança e proteção de dados.",
+    "image": "assets/images/certificates/cibersegurancasegurancadainformacao.png"
+  },
+  {
+    "title": "Lei Geral de Proteção de Dados",
+    "institution": "Sua Instituição",
+    "description": "Implantação e adequação de sistemas à LGPD.",
+    "image": "assets/images/certificates/lgpd.png"
+  },
+  {
+    "title": "Microsoft Excel Avançado",
+    "institution": "Microsoft",
+    "description": "Planilhas dinâmicas, macros e análise de dados complexos.",
+    "image": "assets/images/certificates/microsoftexcel2026avancado.png"
+  },
+  {
+    "title": "Projetista FTTH",
+    "institution": "Sua Instituição",
+    "description": "Projetos de redes de fibra óptica até a residência do cliente.",
+    "image": "assets/images/certificates/projetistaftth.png"
+  },
+  {
+    "title": "Segurança em TI",
+    "institution": "Sua Instituição",
+    "description": "Práticas avançadas de segurança e mitigação de ameaças.",
+    "image": "assets/images/certificates/segurancaemtecnologiadainformacao.png"
   }
 ]

@@ -1370,25 +1370,31 @@ img{
     margin-left: 1rem;
 }
 
-/* Seção de Certificados */
-.certificates-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
+/* ======================================================
+   CERTIFICADOS (ATUALIZADO COM HOVER)
+====================================================== */
 .certificate-card {
+    background: var(--bg-card); /* Usando a cor de card do seu tema */
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 2rem 1.5rem;
+    position: relative; /* CRÍTICO: Permite que a caixa de detalhes fique posicionada relativa ao card */
+    transition: var(--transition);
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-blue);
+    border-color: rgba(0, 191, 255, 0.3);
 }
 
 .certificate-image img {
-    width: 100px; /* Tamanho padronizado para as logos das certificadoras */
-    height: 100px;
+    width: 90px; 
+    height: 90px;
     object-fit: contain;
     margin-bottom: 1.5rem;
     filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
@@ -1397,18 +1403,61 @@ img{
 .certificate-info h3 {
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
-    color: var(--text-main);
+    color: var(--text);
 }
 
 .certificate-institution {
-    color: var(--text-muted);
+    color: var(--primary); /* Azul combinando com o tema */
     font-size: 0.9rem;
-    margin-bottom: 1.5rem;
+    font-weight: 500;
 }
 
-.btn-small {
-    padding: 0.5rem 1.2rem;
-    font-size: 0.9rem;
+/* --- A CAIXA DE DETALHES (ESCONDIDA POR PADRÃO) --- */
+.certificate-details {
+    position: absolute;
+    top: 105%; /* Fica logo abaixo do card */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: 250px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 100;
+    
+    /* Esconde */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Setinha apontando pra cima (design premium) */
+.certificate-details::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--primary);
+    border-left: 1px solid var(--primary);
+}
+
+.certificate-details p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- O GATILHO: QUANDO PASSAR O MOUSE NO CARD --- */
+.certificate-card:hover .certificate-details {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0); /* Faz ela subir suavemente */
 }
 
 /* Seção de Contato */
@@ -1492,4 +1541,227 @@ footer {
         text-align: center;
         gap: 1.5rem;
     }
+}
+
+/* ======================================================
+   CERTIFICADOS (HOVER EFFECT)
+====================================================== */
+
+.certificate-card {
+    position: relative; /* Necessário para posicionar os detalhes */
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: var(--transition);
+    cursor: default; /* Mostra que é um item interativo, mas não clicável inteiro */
+    overflow: visible; /* Garante que os detalhes não sejam cortados pelo card */
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-blue);
+    border-color: rgba(0, 191, 255, 0.3);
+}
+
+.certificate-image img {
+    width: 90px; 
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+.certificate-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.certificate-institution {
+    color: var(--primary); 
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* CAIXA DE DETALHES (OCULTA) */
+.certificate-details {
+    position: absolute;
+    top: 105%; /* Posiciona abaixo do card */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: 250px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 999;
+    
+    /* Configuração inicial de invisibilidade */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Triângulo indicador */
+.certificate-details::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 14px;
+    height: 14px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--primary);
+    border-left: 1px solid var(--primary);
+}
+
+.certificate-details p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* O GATILHO (HOVER) */
+.certificate-card:hover .certificate-details {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ======================================================
+   CERTIFICADOS - MINI CARDS EXPANSÍVEIS
+====================================================== */
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: start; /* Impede que o grid estique os cards desigualmente */
+}
+
+.cert-mini-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: var(--radius);
+    padding: 20px;
+    overflow: hidden;
+    cursor: default;
+    
+    /* A mágica da expansão: usamos max-height */
+    max-height: 85px; 
+    transition: max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                box-shadow 0.3s ease, 
+                border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.cert-mini-card:hover {
+    /* Altura grande o suficiente para caber a imagem e o texto */
+    max-height: 600px; 
+    border-color: var(--primary);
+    box-shadow: var(--shadow-blue);
+    transform: translateY(-5px);
+}
+
+/* CABEÇALHO DO CARD (Sempre visível) */
+.cert-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 45px; /* Altura fixa para alinhar o conteúdo retraído */
+}
+
+.cert-icon {
+    color: var(--primary);
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    transition: transform 0.4s ease;
+}
+
+.cert-mini-card:hover .cert-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.cert-title-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cert-title-group h3 {
+    font-size: 1.05rem;
+    color: var(--text);
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cert-title-group p {
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin: 0;
+}
+
+/* CONTEÚDO EXPANSÍVEL (Oculto inicialmente) */
+.cert-expanded-content {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.4s ease;
+    transition-delay: 0s;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cert-mini-card:hover .cert-expanded-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.15s; /* Atrasa a aparição até o card abrir um pouco */
+}
+
+/* ESTILO DA IMAGEM DO CERTIFICADO */
+.cert-full-image {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 5px;
+    margin-bottom: 15px;
+}
+
+.cert-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.cert-btn {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.cert-btn:hover {
+    background: var(--primary);
+    color: #fff;
 }
