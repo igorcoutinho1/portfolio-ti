@@ -1803,3 +1803,166 @@ footer {
         max-height: 180px; 
     }
 }
+
+/* ======================================================
+   SEÇÃO LINKEDIN
+====================================================== */
+#linkedin-container {
+    display: flex;
+    justify-content: center; /* Centraliza o card na tela */
+}
+
+.linkedin-profile-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: var(--radius);
+    overflow: hidden;
+    width: 100%;
+    max-width: 550px; /* Deixa o card com um tamanho elegante e não esticado */
+    transition: var(--transition);
+}
+
+.linkedin-profile-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(10, 102, 194, 0.2);
+    border-color: rgba(10, 102, 194, 0.4);
+}
+
+/* Capa com o azul oficial do LinkedIn mesclado com o seu tema */
+.linkedin-cover {
+    height: 120px;
+    background: linear-gradient(135deg, #00BFFF, #0A66C2);
+    position: relative;
+}
+
+.linkedin-body {
+    padding: 0 30px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: -55px; /* Puxa a foto para ficar metade na capa e metade no fundo */
+}
+
+.linkedin-pic {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid var(--bg-card);
+    object-fit: cover;
+    background: var(--bg-color);
+    margin-bottom: 15px;
+}
+
+.linkedin-body h3 {
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.linkedin-body p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.linkedin-stats {
+    display: flex; 
+    gap: 15px; 
+    color: var(--text-secondary); 
+    font-size: 0.85rem; 
+    margin-bottom: 25px;
+}
+
+.linkedin-stats span {
+    display: flex; 
+    align-items: center; 
+    gap: 5px;
+}
+
+.linkedin-btn {
+    background: #0A66C2; 
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.linkedin-btn:hover {
+    background: #004182;
+    box-shadow: 0 5px 15px rgba(10, 102, 194, 0.4);
+    transform: translateY(-3px);
+}
+
+/* ======================================================
+   PADRÃO DE CARDS HORIZONTAIS (GitHub, LinkedIn, Contato)
+====================================================== */
+#github-container,
+#linkedin-container,
+#contact-container {
+    display: flex;
+    justify-content: center; /* Centraliza o card na seção */
+}
+
+.profile-banner-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    
+    /* Largura fixa padrão para os 3 ficarem idênticos */
+    width: 100%;
+    max-width: 850px; 
+    
+    /* Altura e espaçamento interno simétricos */
+    padding: 35px 40px !important; 
+    min-height: 210px; 
+    box-sizing: border-box;
+}
+
+.profile-banner-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.profile-banner-info {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profile-banner-info h3 {
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+}
+
+.profile-banner-info p {
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.profile-banner-stats {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+

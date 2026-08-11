@@ -178,6 +178,7 @@ async function init() {
         if (typeof loadProjects === "function") await loadProjects();
         if (typeof loadEducation === "function") await loadEducation();
         if (typeof loadGithub === "function") await loadGithub();
+        if (typeof loadLinkedin === "function") await loadLinkedin();
         console.log("Portfolio iniciado.");
         console.table(portfolio);
     } catch (error) {

@@ -35,8 +35,8 @@ const menuItems = [
     { title:"Projetos", icon:"folder-git-2", target:"projects" },
     { title:"Certificados", icon:"graduation-cap", target:"certificates" },
     { title:"Formação", icon:"book-open", target:"education" },
-    { title:"GitHub", icon:"github", link:"https://github.com/igorcoutinho1" },
-    { title:"LinkedIn", icon:"linkedin", link:"https://linkedin.com/in/igorhcoutinho" },
+    { title:"GitHub", icon:"github", target:"github" },       /* Agora rola para a seção GitHub */
+    { title:"LinkedIn", icon:"linkedin", target:"linkedin" }, /* Agora rola para a seção LinkedIn */
     { title:"Contato", icon:"mail", target:"contact" }
 ];
 
