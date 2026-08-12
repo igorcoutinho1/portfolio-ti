@@ -1966,3 +1966,34 @@ footer {
     flex-wrap: wrap;
 }
 
+
+/* ======================================================
+   AJUSTE DE TAMANHO DOS BOTÕES (GitHub, LinkedIn, Contato)
+====================================================== */
+.profile-banner-info .btn,
+.profile-banner-info button {
+    /* O segredo da forma oval: preenchimento lateral maior e borda 50px */
+    padding: 8px 20px !important; 
+    border-radius: 50px !important; 
+    
+    /* Mantém o botão do tamanho exato do texto, sem esticar */
+    width: fit-content !important; 
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    
+    /* Tipografia compacta e alinhamento do ícone */
+    font-size: 0.85rem !important;
+    font-weight: 500;
+    gap: 8px;
+    text-decoration: none;
+    transition: 0.35s ease;
+    cursor: pointer;
+}
+
+/* Tamanho fixo e proporcional para os ícones dentro desses botões */
+.profile-banner-info .btn i,
+.profile-banner-info button i {
+    width: 16px !important;
+    height: 16px !important;
+}

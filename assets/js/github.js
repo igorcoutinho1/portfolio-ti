@@ -32,8 +32,9 @@ async function loadGithub() {
                         <span style="color: var(--text);"><i data-lucide="folder-git-2" style="width: 16px; vertical-align: middle; color: var(--primary);"></i> <strong>${user.public_repos}</strong> Repositórios</span>
                     </div>
                     
-                    <a href="${user.html_url}" target="_blank" class="btn" style="background: transparent; border: 1px solid var(--success); color: var(--success); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
-                        <i data-lucide="external-link" style="width: 16px;"></i> Acessar GitHub
+                    <!-- Botão GitHub Ajustado -->
+                    <a href="${user.html_url}" target="_blank" class="btn" style="position: relative; z-index: 10; background: transparent; border: 1px solid var(--success); color: var(--success);">
+                        <i data-lucide="external-link"></i> Acessar GitHub
                     </a>
                 </div>
             </div>
