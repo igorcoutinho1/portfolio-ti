@@ -1997,3 +1997,135 @@ footer {
     width: 16px !important;
     height: 16px !important;
 }
+
+
+/* ======================================================
+   PROJETOS (PADRONIZAÇÃO DE CARDS E IMAGENS)
+====================================================== */
+
+#projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    
+    /* Faz com que todos os cards na mesma linha tenham a exata mesma altura */
+    align-items: stretch; 
+}
+
+/* O card vira uma coluna flexível */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px !important; 
+    height: 100%; /* Ocupa 100% da altura da linha do grid */
+}
+
+/* ======================================================
+   BLOQUEIO DO PULO DO CARD (Fica Estático)
+====================================================== */
+.project-card:hover {
+    transform: none !important; /* Impede o cartão inteiro de subir */
+    /* Mantém a bordinha brilhando suavemente, mas não move o bloco */
+}
+
+/* ======================================================
+   MÁGICA DO ZOOM NA IMAGEM
+====================================================== */
+/* A "Moldura" que corta a foto para o zoom não invadir o site */
+.project-img-wrapper {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden; /* Isso é o que esconde a rebarba da foto quando ela cresce */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* A Foto em si, preparada para transição */
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); /* Animação suave e sofisticada */
+    display: block;
+}
+
+/* Gatilho: Ao passar o mouse no Card, apenas a imagem sofre o zoom */
+.project-card:hover .project-img {
+    transform: scale(1.1); /* Zoom de 10% para dentro */
+}
+
+/* O conteúdo do texto (empurra os botões para baixo) */
+.project-content {
+    flex: 1; /* Cresce para preencher o espaço vazio, empurrando os links para o final */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-content h3 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.project-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Estilo das tecnologias */
+.technologies {
+    font-size: 0.85rem;
+    color: #7B8AA4;
+    font-weight: 500;
+    margin-top: auto; /* Fica no fundo da área de texto, caso o texto acima seja pequeno */
+    margin-bottom: 20px;
+}
+
+/* Área de botões */
+.project-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* ======================================================
+   BOTÃO NEON METÁLICO (Acessar Repositório)
+====================================================== */
+.btn-neon-green {
+    background: #0d1f16 !important; /* Verde absurdamente escuro (quase preto/metálico) */
+    border: 1px solid #1a422a !important; /* Borda sutil verde escura */
+    color: #00E676 !important; /* Texto verde original */
+    box-shadow: inset 0 0 10px rgba(0, 230, 118, 0.05); /* Brilho metálico interno super leve */
+    padding: 8px 20px !important;
+    border-radius: 50px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem !important;
+    font-weight: 500;
+    gap: 8px;
+    transition: 0.4s ease;
+}
+
+.btn-neon-green i {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* O efeito Neon ao passar o mouse */
+.btn-neon-green:hover {
+    background: #112d20 !important; /* Clareia levemente o fundo */
+    border-color: #00E676 !important; /* Borda acende total */
+    color: #fff !important; /* Letra fica branca para destacar */
+    
+    /* Combinação de sombras externas e internas para o efeito "brilho de neon de garagem/cyberpunk" */
+    box-shadow: 
+        0 0 20px rgba(0, 230, 118, 0.4),
+        inset 0 0 15px rgba(0, 230, 118, 0.2) !important;
+        
+    transform: translateY(-3px);
+}

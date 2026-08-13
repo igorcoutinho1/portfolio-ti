@@ -1,41 +1,46 @@
 /**
  * projects.js
- * Gerencia a busca e a renderização dos projetos via Fetch API.
+ * Gerencia a busca e a renderização dos projetos.
  */
 
-// Remova o fetch daqui, o main.js já fez isso!
 async function loadProjects() {
-    // 1. Verifica se o container existe no HTML
     const container = document.getElementById("projects-container"); 
     
-    if (!container) {
-        console.error("Erro: ID 'projects-container' não foi encontrado no seu index.html");
-        return;
-    }
+    if (!container) return;
 
-    // 2. Acessa os dados globais que já foram carregados
     const projects = portfolio.projects; 
 
-    // 3. Monta os cards lendo as chaves exatas do seu novo JSON
     container.innerHTML = projects.map(p => `
-        <div class="project-card">
-            <!-- Imagem do Projeto -->
-            ${p.image ? `<img src="${p.image}" alt="${p.title}" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">` : ''}
+        <div class="project-card card fade-in">
             
-            <h3>${p.title}</h3>
-            <p>${p.description}</p>
+            <!-- Imagem Envelopada (Para o zoom funcionar perfeitamente) -->
+            ${p.image ? `
+            <div class="project-img-wrapper">
+                <img src="${p.image}" alt="${p.title}" class="project-img">
+            </div>
+            ` : ''}
             
-            <!-- Lista de Tecnologias -->
-            <div class="technologies" style="margin: 1rem 0; font-size: 0.9em; color: #888;">
-                ${p.technologies ? p.technologies.join(' | ') : ''}
+            <!-- Conteúdo -->
+            <div class="project-content">
+                <h3>${p.title}</h3>
+                <p>${p.description}</p>
+                
+                <div class="technologies">
+                    ${p.technologies ? p.technologies.join(' <span style="color: var(--primary);">•</span> ') : ''}
+                </div>
             </div>
 
-            <!-- Botões de Link (github e demo) -->
-            <div class="project-links" style="display: flex; gap: 10px; margin-top: 1rem;">
-                ${p.github ? `<a href="${p.github}" target="_blank" class="btn">Acessar Repositório</a>` : ''}
-                ${p.demo ? `<a href="${p.demo}" target="_blank" class="btn">Ver Demonstração</a>` : ''}
+            <!-- Botões Fixos no Rodapé (Agora 100% funcionais com z-index) -->
+            <div class="project-links">
+                ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-neon-green" style="position: relative; z-index: 10;"><i data-lucide="github"></i> Acessar Repositório</a>` : ''}
+                ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="btn" style="position: relative; z-index: 10;"><i data-lucide="external-link"></i> Ver Demonstração</a>` : ''}
             </div>
         </div>
     `).join("");
-}
 
+    setTimeout(() => {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    }, 100);
+}
