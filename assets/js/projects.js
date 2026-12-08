@@ -27,7 +27,4 @@ export function renderProjects(projects) {
     return article;
   });
   document.querySelector("#projects-container").replaceChildren(...items);
-
-  const feature = document.querySelector("#project-feature-link");
-  if (document.getElementById("network-diagnostic-suite")) feature.href = "#network-diagnostic-suite";
 }

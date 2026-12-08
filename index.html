@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151718">
+  <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Igor Coutinho, analista de suporte ERP em Marília, SP. Projetos de monitoramento, diagnóstico de redes e automação.">
   <meta property="og:title" content="Igor Coutinho | Portfólio de TI">
   <meta property="og:description" content="Suporte ERP, infraestrutura e projetos de redes.">
@@ -16,52 +16,78 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="shell header-inner">
+  <header class="site-sidebar">
+    <div class="sidebar-brand">
       <a class="brand" href="#hero" aria-label="IH NOC, início">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span> IH NOC
+        <span class="brand-mark" aria-hidden="true">IH</span>
+        <span class="brand-text"><strong>IH NOC</strong><small>Portfólio de TI</small></span>
       </a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="#about">Sobre</a>
-        <a href="#experience" hidden>Experiência</a>
-        <a href="#projects">Projetos</a>
-        <a href="#certificates">Certificados</a>
-        <a href="#education" hidden>Formação</a>
-        <a href="#contact">Contato</a>
-      </nav>
-      <details class="mobile-menu">
-        <summary>Menu</summary>
-        <nav aria-label="Navegação principal">
-          <a href="#about">Sobre</a>
-          <a href="#experience" hidden>Experiência</a>
-          <a href="#projects">Projetos</a>
-          <a href="#certificates">Certificados</a>
-          <a href="#education" hidden>Formação</a>
-          <a href="#contact">Contato</a>
-        </nav>
-      </details>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+      <a href="#hero" aria-current="location">Visão geral</a>
+      <a href="#about">Sobre</a>
+      <a href="#skills" hidden>Ferramentas</a>
+      <a href="#experience" hidden>Experiência</a>
+      <a href="#projects">Projetos</a>
+      <a href="#certificates">Certificados</a>
+      <a href="#education" hidden>Formação</a>
+      <a href="#contact">Contato</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-socials">
+        <a href="https://github.com/igorcoutinho1">GitHub</a>
+        <a href="https://www.linkedin.com/in/igorhcoutinho/">LinkedIn</a>
+      </div>
       <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false" hidden>Tema claro</button>
     </div>
   </header>
 
   <main id="conteudo">
     <section id="hero" class="shell hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">Igor<br> Coutinho</h1>
+      <div class="profile-panel">
+        <img class="profile-image" src="assets/images/profile/profile.jpg" width="1024" height="1024" alt="Ilustração de Igor em uma estação de monitoramento." fetchpriority="high">
+        <h1 id="hero-title">Igor Coutinho</h1>
         <p class="hero-role">Analista de Suporte ERP</p>
         <p class="hero-location">Marília, SP</p>
+        <div class="portfolio-counts" role="group" aria-label="Conteúdo do portfólio" hidden>
+          <a href="#projects" data-count="projects"><strong></strong><span>Projetos</span></a>
+          <a href="#certificates" data-count="certificates"><strong></strong><span>Certificados</span></a>
+        </div>
         <div class="actions">
           <a class="button primary" href="#projects">Ver projetos</a>
-          <a class="button" href="#contact">Entrar em contato</a>
+          <a class="button" href="#contact">Contato</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img src="assets/images/projects/networksuit.png" width="1598" height="891" alt="Tela do Network Diagnostic Suite com gráficos de uso de CPU e memória." fetchpriority="high">
-        <figcaption><span>Network Diagnostic Suite</span> <a href="#projects" id="project-feature-link">Conhecer o projeto</a></figcaption>
-      </figure>
+
+      <section class="terminal" id="terminal-panel" aria-labelledby="terminal-title">
+        <header class="terminal-header">
+          <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="terminal-title">Terminal IH NOC</h2>
+        </header>
+        <div class="terminal-content">
+          <pre id="terminal-output" role="log" aria-label="Saída do terminal" tabindex="0"><span class="terminal-prompt">igor@ih-noc:~$</span> whoami
+Igor Herculano Coutinho
+Analista de Suporte ERP</pre>
+          <div class="terminal-controls" hidden>
+            <p>Digite <kbd>help</kbd> ou escolha um comando.</p>
+            <div class="terminal-shortcuts" role="group" aria-label="Comandos rápidos">
+              <button type="button" data-command="about">about</button>
+              <button type="button" data-command="projects">projects</button>
+              <button type="button" data-command="certificates">certificates</button>
+            </div>
+            <form id="terminal-form">
+              <label class="visually-hidden" for="terminal-input">Comando</label>
+              <span class="terminal-prompt" aria-hidden="true">~$</span>
+              <input id="terminal-input" name="command" placeholder="help" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button type="submit">Executar</button>
+            </form>
+          </div>
+        </div>
+      </section>
     </section>
 
-    <section id="dashboard" class="shell section split" aria-labelledby="practice-title">
+    <section id="dashboard" class="shell section" aria-labelledby="practice-title">
       <h2 id="practice-title">Áreas de atuação</h2>
       <ul class="practice-list">
         <li><h3>Suporte ERP</h3><p>Atendimento a usuários e investigação de problemas no sistema.</p></li>
@@ -74,18 +100,6 @@
       <h2 id="about-title">Sobre mim</h2>
       <div>
         <p id="about-content" class="intro">Trabalho com suporte a sistemas ERP e infraestrutura. Nos meus projetos, uso programação para acompanhar serviços e entender onde uma conexão falhou.</p>
-        <details class="terminal" id="terminal-panel" hidden>
-          <summary>Terminal do portfólio</summary>
-          <div class="terminal-content">
-            <p>Digite <kbd>help</kbd> para ver os comandos.</p>
-            <pre id="terminal-output" aria-live="polite"></pre>
-            <form id="terminal-form">
-              <label for="terminal-input">Comando</label>
-              <input id="terminal-input" name="command" autocomplete="off" autocapitalize="none" spellcheck="false">
-              <button type="submit">Executar</button>
-            </form>
-          </div>
-        </details>
       </div>
     </section>
 

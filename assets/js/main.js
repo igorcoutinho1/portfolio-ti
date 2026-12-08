@@ -27,7 +27,12 @@ function renderSkills(skills) {
     return row;
   });
   document.querySelector("#skills-container").replaceChildren(...rows);
-  document.querySelector("#skills").hidden = false;
+  showSection("skills");
+}
+
+function showSection(id) {
+  document.getElementById(id).hidden = false;
+  document.querySelector('#site-nav a[href="#' + id + '"]').hidden = false;
 }
 
 function renderHistory(sectionId, containerId, entries, keys) {
@@ -42,15 +47,14 @@ function renderHistory(sectionId, containerId, entries, keys) {
     return article;
   });
   document.getElementById(containerId).replaceChildren(...rows);
-  document.getElementById(sectionId).hidden = false;
-  document.querySelectorAll('nav a[href="#' + sectionId + '"]').forEach(link => { link.hidden = false; });
+  showSection(sectionId);
 }
 
 const themeButton = document.querySelector(".theme-toggle");
 function applyTheme(theme) {
   const light = theme === "light";
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = light ? "#f7f5f0" : "#151718";
+  document.querySelector('meta[name="theme-color"]').content = light ? "#f5f8fd" : "#0b1220";
   themeButton.textContent = light ? "Tema escuro" : "Tema claro";
   themeButton.setAttribute("aria-pressed", String(light));
 }
@@ -70,18 +74,49 @@ themeButton.addEventListener("click", () => {
   }
 });
 
-const mobileMenu = document.querySelector(".mobile-menu");
-mobileMenu.querySelectorAll("nav a").forEach(link => {
-  link.addEventListener("click", () => { mobileMenu.open = false; });
+const siteNav = document.getElementById("site-nav");
+const menuButton = document.querySelector(".menu-toggle");
+const sidebar = document.querySelector(".site-sidebar");
+function setMenuOpen(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  siteNav.toggleAttribute("data-open", open);
+}
+menuButton.hidden = false;
+sidebar.dataset.menuReady = "";
+menuButton.addEventListener("click", () => setMenuOpen(!siteNav.hasAttribute("data-open")));
+siteNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    if (!siteNav.hasAttribute("data-open")) return;
+    setMenuOpen(false);
+    if (menuButton.getClientRects().length) menuButton.focus({ preventScroll: true });
+  });
 });
-mobileMenu.addEventListener("keydown", event => {
-  if (event.key === "Escape" && mobileMenu.open) {
-    mobileMenu.open = false;
-    mobileMenu.querySelector("summary").focus();
+sidebar.addEventListener("keydown", event => {
+  if (event.key === "Escape" && siteNav.hasAttribute("data-open")) {
+    setMenuOpen(false);
+    menuButton.focus();
   }
 });
 
-initTerminal(portfolio);
+function markCurrentSection() {
+  const hash = window.location.hash || "#hero";
+  siteNav.querySelectorAll("a").forEach(link => {
+    if (link.hash === hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", markCurrentSection);
+markCurrentSection();
+
+function renderCounts() {
+  const counts = document.querySelector(".portfolio-counts");
+  counts.querySelectorAll("[data-count]").forEach(link => {
+    const total = portfolio[link.dataset.count].length;
+    link.querySelector("strong").textContent = total;
+    link.hidden = total === 0;
+  });
+  counts.hidden = !counts.querySelector("a:not([hidden])");
+}
 
 await Promise.all(Object.entries(portfolio).map(async ([name, fallback]) => {
   portfolio[name] = await loadData(name, fallback);
@@ -92,3 +127,5 @@ renderHistory("experience", "timeline-container", portfolio.timeline, { title: "
 renderProjects(portfolio.projects);
 renderCertificates(portfolio.certificates);
 renderHistory("education", "education-container", portfolio.education, { title: "course", institution: "institution", date: "year" });
+renderCounts();
+initTerminal(portfolio);
