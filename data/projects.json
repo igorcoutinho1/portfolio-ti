@@ -1,18 +1,27 @@
 [
-    {
-        "title": "WEBPULSE MONITORAMENTO",
-        "description": "Sistema para monitoramento de sites, E-mails, Links e Noticias do mundo Tech",
-        "image": "assets/images/projects/webpulse.jpg",
-        "technologies": ["Python-", "Html-", "CSS"],
-        "github": "https://webpulsebr.netlify.app/",
-        "demo": ""
-    },
-    {
-        "title": "NetWork Diagnostic Suite",
-        "description": "App para diagnostico de redes, com ferramentas de ping, traceroute, nslookup, e teste de portas TCP/UDP, além de monitoramento de serviços e logs.",
-        "image": "assets/images/projects/networksuit.png",
-        "technologies": ["Python"],
-        "github": "https://github.com/igorcoutinho1/Network-Diagnostic-Suite",
-        "demo": ""
-    }
+  {
+    "id": "webpulse",
+    "title": "WebPulse",
+    "description": "Painel web para acompanhar a disponibilidade e a latência de sites e serviços. Também permite verificar links e fazer uma triagem inicial de e-mails suspeitos.",
+    "image": "assets/images/projects/webpulse.jpg",
+    "alt": "Painel do WebPulse com o status e a latência de vários sites.",
+    "technologies": [
+      "JavaScript",
+      "Node.js",
+      "Supabase"
+    ]
+  },
+  {
+    "id": "network-diagnostic-suite",
+    "title": "Network Diagnostic Suite",
+    "description": "Aplicativo portátil para Windows que reúne ping, traceroute, consultas DNS e diagnóstico de Wi-Fi. Os resultados podem ser exportados em TXT, CSV ou PDF.",
+    "image": "assets/images/projects/networksuit.png",
+    "alt": "Painel do Network Diagnostic Suite no Windows.",
+    "technologies": [
+      "Python",
+      "Windows"
+    ],
+    "github": "https://github.com/igorcoutinho1/Network-Diagnostic-Suite",
+    "release": "https://github.com/igorcoutinho1/Network-Diagnostic-Suite/releases/latest"
+  }
 ]

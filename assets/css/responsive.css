@@ -1,244 +1,55 @@
-/* ==========================================================
-   RESPONSIVE.CSS
-   ========================================================== */
-
-/* ===========================
-   NOTEBOOKS
-=========================== */
-
-@media (max-width: 1400px){
-
-    .hero-wrapper{
-        grid-template-columns:320px 1fr;
-        gap:30px;
-    }
-
-    .profile-image{
-        width:200px;
-        height:200px;
-    }
-
+@media (max-width: 1040px) {
+  .shell { inline-size: min(calc(100% - 64px), 1200px); }
+  .hero { gap: 32px; padding-block: 72px; }
+  .split { gap: 32px; }
 }
 
-/* ===========================
-   TABLETS
-=========================== */
-
-@media (max-width: 1100px){
-
-    .sidebar{
-        width:85px;
-    }
-
-    .sidebar-logo h2,
-    .sidebar-logo span,
-    .sidebar-footer,
-    .sidebar-menu span{
-        display:none;
-    }
-
-    .main-content{
-        margin-left:85px;
-    }
-
-    .hero-wrapper{
-
-        grid-template-columns:1fr;
-
-        gap:40px;
-
-        padding-top:40px;
-
-    }
-
-    .hero-profile{
-
-        max-width:700px;
-
-        margin:auto;
-
-    }
-
-    .terminal{
-
-        height:500px;
-
-    }
-
+@media (max-width: 800px) {
+  .shell { inline-size: calc(100% - 48px); }
+  .header-inner { min-block-size: 64px; gap: 8px; }
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; }
+  .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    list-style: none;
+  }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu[open] summary { background: var(--raised); }
+  .mobile-menu nav {
+    position: absolute;
+    z-index: 2;
+    inset: 56px 24px auto;
+    display: grid;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .mobile-menu nav a { padding: 10px 12px; }
+  .mobile-menu nav a:hover { background: var(--raised); border-radius: 8px; }
+  .hero { grid-template-columns: 1fr; padding-block: 48px; }
+  .hero h1 { font-size: clamp(3rem, 10vw, 4.5rem); }
+  .hero h1 br { display: none; }
+  .hero-role { margin-block-start: 16px; }
+  .actions { margin-block-start: 24px; }
+  .section { padding-block: 40px; }
+  .split { grid-template-columns: 1fr; gap: 20px; }
+  #projects-container { gap: 24px; }
 }
 
-/* ===========================
-   CELULAR
-=========================== */
-
-@media (max-width:768px){
-
-    body{
-
-        overflow-x:hidden;
-
-    }
-
-    .sidebar{
-
-        left:-260px;
-
-        width:260px;
-
-        transition:.35s;
-
-        z-index:9999;
-
-    }
-
-    .sidebar.active{
-
-        left:0;
-
-    }
-
-    .main-content{
-
-        margin-left:0;
-
-    }
-
-    .hero-wrapper{
-
-        grid-template-columns:1fr;
-
-        width:95%;
-
-    }
-
-    .hero-profile{
-
-        padding:25px;
-
-    }
-
-    .profile-image{
-
-        width:170px;
-
-        height:170px;
-
-    }
-
-    .hero-buttons{
-
-        flex-direction:column;
-
-    }
-
-    .hero-buttons a{
-
-        width:100%;
-
-        text-align:center;
-
-    }
-
-    .terminal{
-
-        height:420px;
-
-    }
-
-    section{
-
-        padding:70px 20px;
-
-    }
-
-    h2{
-
-        font-size:2rem !important;
-
-    }
-
-}
-
-/* ===========================
-   CELULAR PEQUENO
-=========================== */
-
-@media (max-width:480px){
-
-    .profile-image{
-
-        width:140px;
-
-        height:140px;
-
-    }
-
-    .hero-profile h1{
-
-        font-size:2rem;
-
-    }
-
-    .job-title{
-
-        font-size:1rem;
-
-    }
-
-    .hero-description{
-
-        font-size:.95rem;
-
-    }
-
-    .terminal{
-
-        height:360px;
-
-    }
-
-    #terminal-content{
-
-        font-size:13px;
-
-        padding:15px;
-
-    }
-
-}
-/* ===========================
-   CORREÇÕES DE GRID E CERTIFICADOS - MOBILE
-=========================== */
-@media (max-width: 768px) {
-    /* Força os grids a ficarem em coluna única centralizada */
-    .dynamic-grid,
-    .certificates-grid,
-    .dashboard-grid {
-        grid-template-columns: 1fr !important;
-        width: 100%;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .cert-mini-card {
-        max-height: 115px; /* Altura um pouquinho maior no celular pois telas estreitas quebram mais linhas */
-        padding: 15px;
-    }
-
-    /* Permite que textos longos quebrem linha para não vazar da tela */
-    .cert-title-group h3, 
-    .cert-title-group p {
-        white-space: normal;
-        text-align: left;
-    }
-
-    /* Centraliza o conteúdo revelado (foto e descrição) */
-    .cert-expanded-content {
-        text-align: center;
-    }
-
-    /* Reduz um pouco o tamanho máximo da imagem no celular */
-    .cert-full-image {
-        max-height: 180px; 
-    }
+@media (max-width: 560px) {
+  .shell { inline-size: calc(100% - 32px); }
+  .mobile-menu nav { inset-inline: 16px; }
+  .hero { gap: 24px; }
+  .hero h1 br { display: initial; }
+  .hero-figure { padding: 8px 8px 0; }
+  .hero-figure figcaption { padding-block: 8px 12px; }
+  #projects-container, .skill-row { grid-template-columns: 1fr; }
+  #projects-container { gap: 32px; }
+  .skill-row { gap: 4px; }
+  .brand { gap: 8px; }
 }

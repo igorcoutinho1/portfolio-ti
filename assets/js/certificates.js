@@ -1,70 +1,48 @@
-/**
- * certificates.js
- * Gerencia a renderização da seção de certificados
- */
+import { element, externalLink } from "./renderer.js";
 
-async function loadCertificates() {
-    const container = document.getElementById("certificates-container");
-    
-    if (!container) {
-        console.error("Erro: ID 'certificates-container' não encontrado no index.html.");
-        return;
-    }
+const formatDate = new Intl.DateTimeFormat("pt-BR", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC"
+});
 
-    const certificatesData = portfolio.certificates;
+function certificateItem(cert) {
+  const completed = cert.date ? formatDate.format(new Date(cert.date + "T00:00:00Z")) : "";
+  const title = element("span", cert.title, { className: "certificate-name" });
+  const meta = element("span", [cert.institution, completed, cert.hours && cert.hours + " h"].filter(Boolean).join(" · "), { className: "meta" });
 
-    if (!certificatesData || certificatesData.length === 0) return;
+  if (!cert.image && !cert.link && !cert.description) {
+    const row = element("div", "", { className: "certificate certificate-text" });
+    row.append(element("p", cert.title, { className: "certificate-name" }), element("p", meta.textContent, { className: "meta" }));
+    return row;
+  }
 
-    container.innerHTML = `
-        <div class="certificates-grid">
-            ${certificatesData.map(cert => `
-                <div class="card cert-mini-card fade-in">
-                    <!-- PARTE SEMPRE VISÍVEL -->
-                    <div class="cert-header">
-                        <i data-lucide="award" class="cert-icon"></i>
-                        <div class="cert-title-group">
-                            <h3>${cert.title}</h3>
-                            <p>${cert.institution}</p>
-                        </div>
-                    </div>
-                    
-                    <!-- PARTE QUE EXPANDE NO HOVER OU CLIQUE -->
-                    <div class="cert-expanded-content">
-                        ${cert.image ? `
-                            <img src="${cert.image}" alt="${cert.title}" class="cert-full-image">
-                        ` : ''}
-                        
-                        <p class="cert-desc">${cert.description || ''}</p>
-                        
-                        ${cert.link ? `
-                            <a href="${cert.link}" target="_blank" class="btn btn-small cert-btn">Ver Credencial</a>
-                        ` : ''}
-                    </div>
-                </div>
-            `).join("")}
-        </div>
-    `;
+  const details = element("details", "", { className: "certificate" });
+  const summary = element("summary");
+  const body = element("div", "", { className: "certificate-body" });
+  summary.append(title, meta);
+  details.append(summary, body);
+  if (cert.description) body.append(element("p", cert.description));
+  if (cert.image) {
+    body.append(element("img", "", {
+      src: cert.image,
+      alt: "Comprovante de " + cert.title,
+      loading: "lazy",
+      decoding: "async",
+      width: cert.width,
+      height: cert.height
+    }), externalLink("Abrir comprovante", cert.image));
+  }
+  if (cert.link) body.append(externalLink("Ver credencial", cert.link));
+  return details;
+}
 
-    setTimeout(() => {
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-    }, 100);
-
-    // ==========================================
-    // NOVA LÓGICA: CLIQUE PARA MANTER EXPANDIDO
-    // ==========================================
-    setTimeout(() => {
-        const cards = container.querySelectorAll('.cert-mini-card');
-        
-        cards.forEach(card => {
-            card.addEventListener('click', function(e) {
-                // Evita que clicar no botão "Ver Credencial" feche/abra o card
-                if (e.target.tagName.toLowerCase() === 'a') return;
-                
-                // Liga/Desliga a classe de travamento
-                this.classList.toggle('is-expanded');
-            });
-        });
-    }, 200);
+export function renderCertificates(certificates) {
+  const container = document.querySelector("#certificates-container");
+  if (certificates.length) {
+    container.replaceChildren(...certificates.map(certificateItem));
+  } else {
+    container.replaceChildren(element("p", "Não foi possível carregar a lista de certificados."));
+  }
 }

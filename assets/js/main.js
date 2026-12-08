@@ -1,195 +1,94 @@
-/* ======================================================
-   PORTFÓLIO - IGOR HERCULANO
-   MAIN.JS
-====================================================== */
+import { element } from "./renderer.js";
+import { renderProjects } from "./projects.js";
+import { renderCertificates } from "./certificates.js";
+import { initTerminal } from "./terminal/terminal.js";
 
-"use strict";
+const portfolio = { profile: {}, projects: [], certificates: [], timeline: [], education: [], skills: [] };
 
-/* ==========================================
-   ESTADO DA APLICAÇÃO
-========================================== */
-
-const portfolio = {
-    profile: {},
-    skills: [],
-    projects: [],
-    certificates: [],
-    timeline: [],
-    education: [],
-    socials: {},
-    stats: {}
-};
-
-/* ==========================================
-   HELPERS
-========================================== */
-
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
-
-/* ==========================================
-   CARREGAR JSON
-========================================== */
-
-async function loadJSON(file) {
-    try {
-        const response = await fetch(file);
-        if (!response.ok)
-            throw new Error(`Erro ao carregar ${file}`);
-        return await response.json();
-    } catch (error) {
-        console.error(error);
-        return null;
-    }
+async function loadData(name, fallback) {
+  try {
+    const response = await fetch("data/" + name + ".json");
+    if (!response.ok) return fallback;
+    const data = await response.json();
+    return Array.isArray(fallback) === Array.isArray(data) && data ? data : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
-/* ==========================================
-   CARREGAR DADOS
-========================================== */
-
-async function loadData() {
-    const [
-        profile,
-        skills,
-        projects,
-        certificates,
-        timeline,
-        education,
-        socials,
-        stats
-    ] = await Promise.all([
-        loadJSON("data/profile.json"),
-        loadJSON("data/skills.json"),
-        loadJSON("data/projects.json"),
-        loadJSON("data/certificates.json"),
-        loadJSON("data/timeline.json"),
-        loadJSON("data/education.json"),
-        loadJSON("data/socials.json"),
-        loadJSON("data/stats.json")
-    ]);
-
-    portfolio.profile = profile || {};
-    portfolio.skills = skills || [];
-    portfolio.projects = projects || [];
-    portfolio.certificates = certificates || [];
-    portfolio.timeline = timeline || [];
-    portfolio.education = education || [];
-    portfolio.socials = socials || {};
-    portfolio.stats = stats || {};
+function renderSkills(skills) {
+  if (!skills.length) return;
+  const rows = skills.map(group => {
+    const row = element("div", "", { className: "skill-row" });
+    row.append(
+      element("dt", group.category),
+      element("dd", group.skills.map(skill => skill.name ?? skill).join(", "))
+    );
+    return row;
+  });
+  document.querySelector("#skills-container").replaceChildren(...rows);
+  document.querySelector("#skills").hidden = false;
 }
 
-/* ==========================================
-   MENU MOBILE
-========================================== */
-
-function initMenu() {
-    const button = $("#menu-toggle");
-    const menu = $(".menu");
-
-    if (!button || !menu) return;
-
-    button.addEventListener("click", () => {
-        button.classList.toggle("active");
-        menu.classList.toggle("active");
-    });
-
-    menu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("active");
-            button.classList.remove("active");
-        });
-    });
+function renderHistory(sectionId, containerId, entries, keys) {
+  if (!entries.length) return;
+  const rows = entries.map(entry => {
+    const article = element("article", "", { className: "metadata-row" });
+    article.append(
+      element("h3", entry[keys.title]),
+      element("p", [entry[keys.institution], entry[keys.date]].filter(Boolean).join(" · "), { className: "meta" })
+    );
+    if (entry.description) article.append(element("p", entry.description));
+    return article;
+  });
+  document.getElementById(containerId).replaceChildren(...rows);
+  document.getElementById(sectionId).hidden = false;
+  document.querySelectorAll('nav a[href="#' + sectionId + '"]').forEach(link => { link.hidden = false; });
 }
 
-/* ==========================================
-   LOADING
-========================================== */
-
-function hideLoading() {
-    const loading = $("#loading-screen");
-    if (!loading) return;
-
-    setTimeout(() => {
-        loading.style.opacity = "0";
-        setTimeout(() => {
-            loading.remove();
-        }, 500);
-    }, 800);
+const themeButton = document.querySelector(".theme-toggle");
+function applyTheme(theme) {
+  const light = theme === "light";
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = light ? "#f7f5f0" : "#151718";
+  themeButton.textContent = light ? "Tema escuro" : "Tema claro";
+  themeButton.setAttribute("aria-pressed", String(light));
 }
-
-/* ==========================================
-   NAVBAR
-========================================== */
-
-function navbarScroll() {
-    const navbar = $(".navbar");
-    if (!navbar) return;
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 40)
-            navbar.classList.add("scrolled");
-        else
-            navbar.classList.remove("scrolled");
-    });
+try {
+  applyTheme(localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark");
+} catch {
+  applyTheme("dark");
 }
+themeButton.hidden = false;
+themeButton.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(theme);
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch {
+    // The theme still works when browser storage is unavailable.
+  }
+});
 
-/* ==========================================
-   COPIAR EMAIL
-========================================== */
+const mobileMenu = document.querySelector(".mobile-menu");
+mobileMenu.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", () => { mobileMenu.open = false; });
+});
+mobileMenu.addEventListener("keydown", event => {
+  if (event.key === "Escape" && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector("summary").focus();
+  }
+});
 
-function copyEmail() {
-    const btn = $("#copy-email");
-    if (!btn) return;
+initTerminal(portfolio);
 
-    btn.addEventListener("click", async () => {
-        try {
-            await navigator.clipboard.writeText(
-                portfolio.socials.email || "seu.email@exemplo.com"
-            );
-
-            btn.innerHTML = "Email copiado!";
-            setTimeout(() => {
-                btn.innerHTML = "Copiar Email";
-            }, 2500);
-        } catch (e) {
-            console.error(e);
-        }
-    });
-}
-
-/* ==========================================
-   INICIALIZAÇÃO
-========================================== */
-
-async function init() {
-    try {
-        await loadData();
-        initMenu();
-        navbarScroll();
-        copyEmail();
-
-        // Aciona as novas funções de forma global, se elas existirem
-        if (typeof loadProjects === "function") await loadProjects();
-        if (typeof loadSkills === "function") await loadSkills();
-        if (typeof loadTimeline === "function") await loadTimeline();
-        if (typeof loadCertificates === "function") await loadCertificates();
-        if (typeof initContact === "function") initContact();
-        if (typeof loadAbout === "function") await loadAbout();
-        if (typeof loadProjects === "function") await loadProjects();
-        if (typeof loadEducation === "function") await loadEducation();
-        if (typeof loadGithub === "function") await loadGithub();
-        if (typeof loadLinkedin === "function") await loadLinkedin();
-        console.log("Portfolio iniciado.");
-        console.table(portfolio);
-    } catch (error) {
-        console.error("Erro na inicialização:", error);
-    } finally {
-        hideLoading();
-    }
-}
-
-/* ==========================================
-   DOM READY
-========================================== */
-
-document.addEventListener("DOMContentLoaded", init);
+await Promise.all(Object.entries(portfolio).map(async ([name, fallback]) => {
+  portfolio[name] = await loadData(name, fallback);
+}));
+if (portfolio.profile.about) document.querySelector("#about-content").textContent = portfolio.profile.about;
+renderSkills(portfolio.skills);
+renderHistory("experience", "timeline-container", portfolio.timeline, { title: "role", institution: "company", date: "period" });
+renderProjects(portfolio.projects);
+renderCertificates(portfolio.certificates);
+renderHistory("education", "education-container", portfolio.education, { title: "course", institution: "institution", date: "year" });
