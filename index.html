@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Igor Coutinho, analista de suporte ERP em Marília, SP. Projetos de monitoramento, diagnóstico de redes e automação.">
+  <meta name="description" content="Portfólio de Igor Coutinho, de Marília, SP. Projetos de diagnóstico de redes, monitoramento de serviços e automação, além da atuação em suporte ERP.">
   <meta property="og:title" content="Igor Coutinho | Portfólio de TI">
   <meta property="og:description" content="Suporte ERP, infraestrutura e projetos de redes.">
   <meta property="og:type" content="website">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <script src="assets/js/main.js" type="module"></script>
+  <script src="assets/js/network-topology.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -30,6 +31,7 @@
       <a href="#skills" hidden>Ferramentas</a>
       <a href="#experience" hidden>Experiência</a>
       <a href="#projects">Projetos</a>
+      <a href="#terminal-panel">Terminal</a>
       <a href="#certificates">Certificados</a>
       <a href="#education" hidden>Formação</a>
       <a href="#contact">Contato</a>
@@ -46,21 +48,39 @@
   <main id="conteudo">
     <section id="hero" class="shell hero" aria-labelledby="hero-title">
       <div class="profile-panel">
-        <img class="profile-image" src="assets/images/profile/profile.jpg" width="1024" height="1024" alt="Ilustração de Igor em uma estação de monitoramento." fetchpriority="high">
         <h1 id="hero-title">Igor Coutinho</h1>
         <p class="hero-role">Analista de Suporte ERP</p>
-        <p class="hero-location">Marília, SP</p>
+        <p class="hero-description">Projetos de diagnóstico de redes, monitoramento de serviços e automação com Python.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Ver projetos de rede</a>
+          <a class="button" href="#contact">Contato</a>
+        </div>
+        <div class="hero-location">
+          <img class="profile-image" src="assets/images/profile/profile.jpg" width="1024" height="1024" alt="Ilustração de Igor em uma estação de monitoramento.">
+          <span>Marília, SP</span>
+        </div>
         <div class="portfolio-counts" role="group" aria-label="Conteúdo do portfólio" hidden>
           <a href="#projects" data-count="projects"><strong></strong><span>Projetos</span></a>
           <a href="#certificates" data-count="certificates"><strong></strong><span>Certificados</span></a>
         </div>
-        <div class="actions">
-          <a class="button primary" href="#projects">Ver projetos</a>
-          <a class="button" href="#contact">Contato</a>
-        </div>
       </div>
 
-      <section class="terminal" id="terminal-panel" aria-labelledby="terminal-title">
+      <figure class="network-figure" aria-labelledby="network-title">
+        <div class="network-visual" aria-hidden="true">
+          <canvas class="network-canvas"></canvas>
+          <div class="network-signals"></div>
+        </div>
+        <figcaption class="network-caption">
+          <div>
+            <span id="network-title">Topologia de rede</span>
+            <span class="network-caption-note">Fluxo ilustrativo de pacotes</span>
+          </div>
+          <button class="network-toggle" type="button" hidden>Pausar animação</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="shell terminal" id="terminal-panel" aria-labelledby="terminal-title">
         <header class="terminal-header">
           <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <h2 id="terminal-title">Terminal IH NOC</h2>
@@ -84,15 +104,14 @@ Analista de Suporte ERP</pre>
             </form>
           </div>
         </div>
-      </section>
     </section>
 
     <section id="dashboard" class="shell section" aria-labelledby="practice-title">
       <h2 id="practice-title">Áreas de atuação</h2>
       <ul class="practice-list">
-        <li><h3>Suporte ERP</h3><p>Atendimento a usuários e investigação de problemas no sistema.</p></li>
         <li><h3>Infraestrutura e redes</h3><p>Diagnóstico de conectividade e monitoramento com Zabbix e Grafana.</p></li>
-        <li><h3>Automação</h3><p>Scripts em Python para tarefas de infraestrutura.</p></li>
+        <li><h3>Automação de TI</h3><p>Scripts em Python para tarefas de infraestrutura.</p></li>
+        <li><h3>Suporte ERP</h3><p>Atendimento a usuários e investigação de problemas no sistema.</p></li>
       </ul>
     </section>
 

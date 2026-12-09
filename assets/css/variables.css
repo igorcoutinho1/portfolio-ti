@@ -20,6 +20,10 @@
   --on-accent: #071b2a;
   --accent-hover: #8ce7ff;
   --accent-surface: #132e43;
+  --network-field: #0a1524;
+  --network-trace: #438cac;
+  --network-node: #78d0ec;
+  --network-signal: #c5f3ff;
   --terminal: #09111e;
   --terminal-line: #2a3b53;
   --terminal-accent: #57d8ff;
@@ -46,4 +50,8 @@
   --on-accent: #fff;
   --accent-hover: #004a66;
   --accent-surface: #d9ecfb;
+  --network-field: #eaf3fc;
+  --network-trace: #39728c;
+  --network-node: #0a678d;
+  --network-signal: #005575;
 }
