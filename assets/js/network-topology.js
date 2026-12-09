@@ -15,10 +15,12 @@ const routes = [
   ["edge", "repeater", "relay", "core", "peer", "cloud"],
   ["switch", "cache", "storage", "region"]
 ];
-const junctions = new Set(["edge", "switch", "core", "backbone", "gateway", "archive"]);
-
 function makeGraph(width, height) {
-  const nodes = Object.fromEntries(Object.entries(positions).map(([id, [x, y]]) => [id, { x: x * width, y: y * height }]));
+  const compact = width < 700;
+  const nodes = Object.fromEntries(Object.entries(positions).map(([id, [x, y]]) => [id, {
+    x: (compact ? x : 0.45 + x * 0.52) * width,
+    y: (0.05 + y * 0.86) * height
+  }]));
   const cables = new Map();
 
   const paths = routes.map((route, routeIndex) => route.slice(1).map((id, index) => {
@@ -53,57 +55,56 @@ function pointOnCable({ from, first, second, to }, progress) {
 
 function paintNetwork(context, graph, width, height, palette) {
   context.clearRect(0, 0, width, height);
+  paintDust(context, width, height, palette.dust);
   context.strokeStyle = palette.trace;
-  context.lineWidth = 0.85;
+  context.lineWidth = 0.65;
 
   for (const { from, first, second, to, trunk } of graph.cables.values()) {
-    context.globalAlpha = trunk ? 0.86 : 0.47;
+    context.globalAlpha = trunk ? 0.14 : 0.045;
     context.beginPath();
     context.moveTo(from.x, from.y);
     context.bezierCurveTo(first.x, first.y, second.x, second.y, to.x, to.y);
     context.stroke();
-
-    if (trunk) {
-      context.globalAlpha = 0.32;
-      context.beginPath();
-      context.moveTo(from.x, from.y);
-      context.bezierCurveTo(first.x, first.y + 9, second.x, second.y + 9, to.x, to.y);
-      context.stroke();
-    }
   }
 
+  context.fillStyle = palette.trace;
+  context.globalAlpha = 0.30;
+  for (const { x, y } of Object.values(graph.nodes)) {
+    context.fillRect(x, y, 1.25, 1.25);
+  }
+  context.globalAlpha = 1;
+}
+
+function paintDust(context, width, height, color) {
   let seed = 2026;
-  const dust = () => {
+  const random = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   };
-  context.fillStyle = palette.node;
-  for (const cable of graph.cables.values()) {
-    const count = cable.trunk ? 34 : 19;
-    for (let index = 0; index < count; index++) {
-      const point = pointOnCable(cable, (index + dust()) / count);
-      const spread = cable.trunk ? 44 : 29;
-      const x = point.x + (dust() - dust()) * spread;
-      const y = point.y + (dust() - dust()) * spread;
-      const size = 0.6 + dust() * 1.4;
-      context.globalAlpha = 0.15 + dust() * 0.49;
-      context.fillRect(x, y, size, size);
-    }
-  }
+  const compact = width < 700;
+  const start = compact ? -0.16 : 0.26;
+  const span = compact ? 1.36 : 0.87;
+  const count = Math.min(51000, Math.round(width * height / (compact ? 12 : 16)));
+  const clouds = [
+    { portion: 0.64, level: 0.31, slope: 0.39, arc: -0.94, spread: 0.80 },
+    { portion: 0.23, level: 0.53, slope: 0.12, arc: -0.20, spread: 0.52 },
+    { portion: 0.13, level: 0.69, slope: -0.17, arc: 0.34, spread: 0.34 }
+  ];
 
-  for (const [id, { x, y }] of Object.entries(graph.nodes)) {
-    const isJunction = junctions.has(id);
-    context.globalAlpha = isJunction ? 0.98 : 0.61;
-    context.beginPath();
-    context.arc(x, y, isJunction ? 2.5 : 1.6, 0, Math.PI * 2);
-    context.fill();
-
-    if (isJunction) {
-      context.globalAlpha = 0.54;
-      context.strokeStyle = palette.node;
-      context.beginPath();
-      context.arc(x, y, 5.5, 0, Math.PI * 2);
-      context.stroke();
+  context.fillStyle = color;
+  for (const alpha of [0.10, 0.17, 0.25, 0.34]) {
+    context.globalAlpha = alpha;
+    for (const cloud of clouds) {
+      const grains = Math.round(count * cloud.portion / 4);
+      for (let index = 0; index < grains; index++) {
+        const along = (random() + random()) * 0.5;
+        const scatter = (random() + random() + random()) / 3 - 0.5;
+        const curve = along * (1 - along);
+        const x = (start + along * span) * width;
+        const y = (cloud.level + cloud.slope * along + cloud.arc * curve + scatter * cloud.spread) * height;
+        const size = 0.43 + random() * 0.68;
+        context.fillRect(x, y, size, size);
+      }
     }
   }
   context.globalAlpha = 1;
@@ -124,19 +125,18 @@ function signalPath(cables) {
     const progress = distance / length;
     return {
       offset: progress * 0.82,
-      transform: `translate(${x - 2}px, ${y - 2}px)`,
-      opacity: Math.min(0.94, progress * 8, (1 - progress) * 7)
+      transform: `translate(${x - 1}px, ${y - 1}px)`,
+      opacity: Math.min(0.72, progress * 8, (1 - progress) * 7)
     };
   });
   keyframes.push({ ...keyframes.at(-1), offset: 1 });
   return { keyframes, duration: Math.max(3100, length * 10) };
 }
 
-const figure = document.querySelector(".network-figure");
-const visual = figure.querySelector(".network-visual");
-const canvas = figure.querySelector(".network-canvas");
-const layer = figure.querySelector(".network-signals");
-const toggle = figure.querySelector(".network-toggle");
+const visual = document.querySelector(".network-visual");
+const canvas = visual.querySelector(".network-canvas");
+const layer = visual.querySelector(".network-signals");
+const toggle = document.querySelector(".network-toggle");
 const context = canvas.getContext("2d");
 
 function initTopology() {
@@ -164,13 +164,17 @@ function initTopology() {
     animations = [];
 
     if (graph && !reducedMotion.matches) {
-      animations = graph.paths.map((route, index) => {
+      const drift = canvas.animate([
+        { transform: "translateY(0) scale(1)" },
+        { transform: "translateY(-5px) scale(1.012)" }
+      ], { duration: 16000, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
+      animations = [drift, ...graph.paths.map((route, index) => {
         const dot = document.createElement("span");
         dot.className = "network-signal";
         layer.append(dot);
         const { keyframes, duration } = signalPath(route);
         return dot.animate(keyframes, { duration, delay: -duration * (0.12 + index * 0.13), iterations: Infinity });
-      });
+      })];
     }
     updatePlayback();
   }
@@ -180,7 +184,7 @@ function initTopology() {
     const style = getComputedStyle(visual);
     paintNetwork(context, graph, width, height, {
       trace: style.getPropertyValue("--network-trace").trim(),
-      node: style.getPropertyValue("--network-node").trim()
+      dust: style.getPropertyValue("--network-dust").trim()
     });
   }
 

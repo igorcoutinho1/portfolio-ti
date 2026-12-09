@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#101111">
   <meta name="description" content="Portfólio de Igor Coutinho, de Marília, SP. Projetos de diagnóstico de redes, monitoramento de serviços e automação, além da atuação em suporte ERP.">
   <meta property="og:title" content="Igor Coutinho | Portfólio de TI">
   <meta property="og:description" content="Suporte ERP, infraestrutura e projetos de redes.">
@@ -17,67 +17,38 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-sidebar">
-    <div class="sidebar-brand">
-      <a class="brand" href="#hero" aria-label="IH NOC, início">
-        <span class="brand-mark" aria-hidden="true">IH</span>
-        <span class="brand-text"><strong>IH NOC</strong><small>Portfólio de TI</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
-    </div>
+  <header class="site-header shell">
+    <a class="brand" href="#hero" aria-label="IH NOC, início">IH NOC</a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
-      <a href="#hero" aria-current="location">Visão geral</a>
+      <a href="#projects">Projetos</a>
       <a href="#about">Sobre</a>
       <a href="#skills" hidden>Ferramentas</a>
       <a href="#experience" hidden>Experiência</a>
-      <a href="#projects">Projetos</a>
       <a href="#terminal-panel">Terminal</a>
       <a href="#certificates">Certificados</a>
       <a href="#education" hidden>Formação</a>
       <a href="#contact">Contato</a>
     </nav>
-    <div class="sidebar-footer">
-      <div class="sidebar-socials">
-        <a href="https://github.com/igorcoutinho1">GitHub</a>
-        <a href="https://www.linkedin.com/in/igorhcoutinho/">LinkedIn</a>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false" hidden>Tema claro</button>
-    </div>
+    <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false" hidden>Tema claro</button>
   </header>
 
   <main id="conteudo">
-    <section id="hero" class="shell hero" aria-labelledby="hero-title">
-      <div class="profile-panel">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="network-visual" aria-hidden="true">
+        <canvas class="network-canvas"></canvas>
+        <div class="network-signals"></div>
+      </div>
+      <div class="shell hero-content">
         <h1 id="hero-title">Igor Coutinho</h1>
         <p class="hero-role">Analista de Suporte ERP</p>
-        <p class="hero-description">Projetos de diagnóstico de redes, monitoramento de serviços e automação com Python.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">Ver projetos de rede</a>
-          <a class="button" href="#contact">Contato</a>
-        </div>
-        <div class="hero-location">
-          <img class="profile-image" src="assets/images/profile/profile.jpg" width="1024" height="1024" alt="Ilustração de Igor em uma estação de monitoramento.">
-          <span>Marília, SP</span>
-        </div>
-        <div class="portfolio-counts" role="group" aria-label="Conteúdo do portfólio" hidden>
-          <a href="#projects" data-count="projects"><strong></strong><span>Projetos</span></a>
-          <a href="#certificates" data-count="certificates"><strong></strong><span>Certificados</span></a>
-        </div>
+        <p class="hero-description">Redes, monitoramento e automação com Python.</p>
+        <a class="hero-link" href="#projects">Ver projetos <span aria-hidden="true">↓</span></a>
       </div>
-
-      <figure class="network-figure" aria-labelledby="network-title">
-        <div class="network-visual" aria-hidden="true">
-          <canvas class="network-canvas"></canvas>
-          <div class="network-signals"></div>
-        </div>
-        <figcaption class="network-caption">
-          <div>
-            <span id="network-title">Topologia de rede</span>
-            <span class="network-caption-note">Fluxo ilustrativo de pacotes</span>
-          </div>
-          <button class="network-toggle" type="button" hidden>Pausar animação</button>
-        </figcaption>
-      </figure>
+      <div class="shell hero-foot">
+        <p>Marília, SP</p>
+        <button class="network-toggle" type="button" hidden>Pausar animação</button>
+      </div>
     </section>
 
     <section class="shell terminal" id="terminal-panel" aria-labelledby="terminal-title">
@@ -117,8 +88,9 @@ Analista de Suporte ERP</pre>
 
     <section id="about" class="shell section split" aria-labelledby="about-title">
       <h2 id="about-title">Sobre mim</h2>
-      <div>
+      <div class="about-content">
         <p id="about-content" class="intro">Trabalho com suporte a sistemas ERP e infraestrutura. Nos meus projetos, uso programação para acompanhar serviços e entender onde uma conexão falhou.</p>
+        <img class="profile-image" src="assets/images/profile/profile.jpg" width="1024" height="1024" alt="Ilustração de Igor em uma estação de monitoramento." loading="lazy">
       </div>
     </section>
 

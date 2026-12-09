@@ -54,7 +54,7 @@ const themeButton = document.querySelector(".theme-toggle");
 function applyTheme(theme) {
   const light = theme === "light";
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]').content = light ? "#f5f8fd" : "#0b1220";
+  document.querySelector('meta[name="theme-color"]').content = light ? "#f6f6f3" : "#101111";
   themeButton.textContent = light ? "Tema escuro" : "Tema claro";
   themeButton.setAttribute("aria-pressed", String(light));
 }
@@ -76,13 +76,13 @@ themeButton.addEventListener("click", () => {
 
 const siteNav = document.getElementById("site-nav");
 const menuButton = document.querySelector(".menu-toggle");
-const sidebar = document.querySelector(".site-sidebar");
+const header = document.querySelector(".site-header");
 function setMenuOpen(open) {
   menuButton.setAttribute("aria-expanded", String(open));
   siteNav.toggleAttribute("data-open", open);
 }
 menuButton.hidden = false;
-sidebar.dataset.menuReady = "";
+header.dataset.menuReady = "";
 menuButton.addEventListener("click", () => setMenuOpen(!siteNav.hasAttribute("data-open")));
 siteNav.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
@@ -91,7 +91,7 @@ siteNav.querySelectorAll("a").forEach(link => {
     if (menuButton.getClientRects().length) menuButton.focus({ preventScroll: true });
   });
 });
-sidebar.addEventListener("keydown", event => {
+header.addEventListener("keydown", event => {
   if (event.key === "Escape" && siteNav.hasAttribute("data-open")) {
     setMenuOpen(false);
     menuButton.focus();
@@ -108,16 +108,6 @@ function markCurrentSection() {
 window.addEventListener("hashchange", markCurrentSection);
 markCurrentSection();
 
-function renderCounts() {
-  const counts = document.querySelector(".portfolio-counts");
-  counts.querySelectorAll("[data-count]").forEach(link => {
-    const total = portfolio[link.dataset.count].length;
-    link.querySelector("strong").textContent = total;
-    link.hidden = total === 0;
-  });
-  counts.hidden = !counts.querySelector("a:not([hidden])");
-}
-
 await Promise.all(Object.entries(portfolio).map(async ([name, fallback]) => {
   portfolio[name] = await loadData(name, fallback);
 }));
@@ -127,5 +117,4 @@ renderHistory("experience", "timeline-container", portfolio.timeline, { title: "
 renderProjects(portfolio.projects);
 renderCertificates(portfolio.certificates);
 renderHistory("education", "education-container", portfolio.education, { title: "course", institution: "institution", date: "year" });
-renderCounts();
 initTerminal(portfolio);
