@@ -1,46 +1,30 @@
-/**
- * projects.js
- * Gerencia a busca e a renderização dos projetos.
- */
+import { element, externalLink } from "./renderer.js";
 
-async function loadProjects() {
-    const container = document.getElementById("projects-container"); 
-    
-    if (!container) return;
+export function renderProjects(projects) {
+  if (!projects.length) return;
+  const items = projects.map(project => {
+    const article = element("article", "", { className: "project", id: project.id });
+    if (project.image) {
+      article.append(element("img", "", {
+        src: project.image,
+        alt: project.alt || "",
+        loading: "lazy",
+        decoding: "async"
+      }));
+    }
 
-    const projects = portfolio.projects; 
+    article.append(element("h3", project.title), element("p", project.description));
+    if (project.technologies?.length) {
+      article.append(element("p", project.technologies.join(" · "), { className: "meta" }));
+    }
 
-    container.innerHTML = projects.map(p => `
-        <div class="project-card card fade-in">
-            
-            <!-- Imagem Envelopada (Para o zoom funcionar perfeitamente) -->
-            ${p.image ? `
-            <div class="project-img-wrapper">
-                <img src="${p.image}" alt="${p.title}" class="project-img">
-            </div>
-            ` : ''}
-            
-            <!-- Conteúdo -->
-            <div class="project-content">
-                <h3>${p.title}</h3>
-                <p>${p.description}</p>
-                
-                <div class="technologies">
-                    ${p.technologies ? p.technologies.join(' <span style="color: var(--primary);">•</span> ') : ''}
-                </div>
-            </div>
-
-            <!-- Botões Fixos no Rodapé (Agora 100% funcionais com z-index) -->
-            <div class="project-links">
-                ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn btn-neon-green" style="position: relative; z-index: 10;"><i data-lucide="github"></i> Acessar Repositório</a>` : ''}
-                ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="btn" style="position: relative; z-index: 10;"><i data-lucide="external-link"></i> Ver Demonstração</a>` : ''}
-            </div>
-        </div>
-    `).join("");
-
-    setTimeout(() => {
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-    }, 100);
+    const links = element("div", "", { className: "project-links" });
+    if (project.demo) links.append(externalLink("Abrir " + project.title, project.demo));
+    if (project.github) links.append(externalLink("Ver código de " + project.title, project.github));
+    if (project.release) links.append(externalLink("Baixar para Windows", project.release));
+    if (!links.childElementCount && project.image) links.append(externalLink("Ampliar captura de " + project.title, project.image));
+    if (links.childElementCount) article.append(links);
+    return article;
+  });
+  document.querySelector("#projects-container").replaceChildren(...items);
 }

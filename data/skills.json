@@ -1,26 +1,24 @@
 [
   {
-    "category": "Infraestrutura & Redes",
+    "category": "Infraestrutura e redes",
     "skills": [
-      { "name": "Zabbix", "level": 90 },
-      { "name": "Windows Server", "level": 85 },
-      { "name": "Firewalls", "level": 80 }
+      "Linux",
+      "Windows Server",
+      "Diagnóstico de redes"
     ]
   },
   {
-    "category": "Desenvolvimento & Automação",
+    "category": "Monitoramento",
     "skills": [
-      { "name": "Python", "level": 85 },
-      { "name": "Bash Scripting", "level": 75 },
-      { "name": "Linux", "level": 70 }
+      "Zabbix",
+      "Grafana"
     ]
   },
   {
-    "category": "Monitoramento & Ferramentas",
+    "category": "Automação",
     "skills": [
-      { "name": "Zabbix", "level": 90 },
-      { "name": "Grafana", "level": 85 },
-      { "name": "Fortinet", "level": 80 }
+      "Python",
+      "Bash"
     ]
   }
 ]

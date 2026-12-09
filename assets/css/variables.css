@@ -1,182 +1,50 @@
-/* ======================================================
-   PORTFÓLIO - IGOR HERCULANO
-   VARIABLES.CSS
-====================================================== */
-
-/* ===========================
-   IMPORTAÇÃO DA FONTE
-=========================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
-
-/* ===========================
-   ROOT
-=========================== */
-
-:root{
-
-    /* Cores */
-
-    --bg-color:#0B0F19;
-    --bg-secondary:#141B2D;
-    --bg-card:#1A2238;
-
-    --primary:#00BFFF;
-    --primary-light:#4FC3F7;
-    --success:#00E676;
-
-    --text:#F5F5F5;
-    --text-secondary:#B0BEC5;
-
-    --border:#263238;
-
-    --danger:#EF5350;
-    --warning:#FFC107;
-
-    /* Gradientes */
-
-    --gradient-primary:linear-gradient(
-        135deg,
-        #00BFFF,
-        #2979FF
-    );
-
-    --gradient-card:linear-gradient(
-        180deg,
-        rgba(255,255,255,.03),
-        rgba(255,255,255,.01)
-    );
-
-    /* Fontes */
-
-    --font:'Poppins',sans-serif;
-
-    /* Espaçamentos */
-
-    --section-padding:110px;
-
-    --container-width:1280px;
-
-    --radius:18px;
-
-    /* Sombras */
-
-    --shadow:
-
-        0 10px 30px rgba(0,0,0,.35);
-
-    --shadow-blue:
-
-        0 0 20px rgba(0,191,255,.35);
-
-    /* Transições */
-
-    --transition:.35s ease;
-
-    /* Navbar */
-
-    --navbar-height:80px;
-
-    /* Z-index */
-
-    --z-loading:99999;
-
-    --z-navbar:9999;
-
-    --z-top:999;
-
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/ibm-plex-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
 }
 
-
-/* ===========================
-   RESET
-=========================== */
-
-*{
-
-    margin:0;
-
-    padding:0;
-
-    box-sizing:border-box;
-
+:root {
+  color-scheme: dark;
+  --page: #101111;
+  --surface: #151717;
+  --raised: #202323;
+  --line: #333837;
+  --ink: #f0f0eb;
+  --secondary: #c4c8c5;
+  --muted: #a5aaa6;
+  --accent: #c2dbd3;
+  --on-accent: #111917;
+  --accent-hover: #e3f2ed;
+  --network-dust: #d5dbd5;
+  --network-trace: #afc9bf;
+  --network-signal: #e0f2e9;
+  --terminal: #121414;
+  --terminal-line: #303635;
+  --terminal-accent: #bfded3;
+  --terminal-text: #dce1dc;
+  --terminal-muted: #a8afab;
+  --terminal-raised: #1b1f1e;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html{
-
-    scroll-behavior:smooth;
-
-}
-
-body{
-
-    font-family:var(--font);
-
-    background:var(--bg-color);
-
-    color:var(--text);
-
-    overflow-x:hidden;
-
-}
-
-img{
-
-    max-width:100%;
-
-    display:block;
-
-}
-
-a{
-
-    color:inherit;
-
-    text-decoration:none;
-
-}
-
-ul{
-
-    list-style:none;
-
-}
-
-button{
-
-    border:none;
-
-    outline:none;
-
-    cursor:pointer;
-
-    font-family:inherit;
-
-}
-
-input,
-
-textarea{
-
-    outline:none;
-
-    font-family:inherit;
-
-}
-
-section{
-
-    padding:var(--section-padding) 0;
-
-    position:relative;
-
-}
-
-.container{
-
-    width:min(92%, var(--container-width));
-
-    margin:auto;
-
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f6f6f3;
+  --surface: #fbfcf9;
+  --raised: #ebede8;
+  --line: #d0d4cd;
+  --ink: #252a27;
+  --secondary: #414b45;
+  --muted: #515d55;
+  --accent: #2a6254;
+  --on-accent: #fff;
+  --accent-hover: #204a40;
+  --network-dust: #626f67;
+  --network-trace: #688b7e;
+  --network-signal: #22594b;
 }

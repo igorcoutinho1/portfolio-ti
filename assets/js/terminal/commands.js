@@ -1,208 +1,29 @@
-/* ==========================================================
-   COMMANDS
-========================================================== */
-
-const terminalCommands = {
-
-
-
-    
-
-
-    help() {
-
-        return [
-            "",
-            "=== IH-NOC Terminal ===",
-            "",
-            "help          Lista todos os comandos",
-            "about         Sobre mim",
-            "projects      Meus projetos",
-            "skills        Habilidades",
-            "experience    Experiência profissional",
-            "certificates  Certificados",
-            "education     Formação",
-            "github        Abrir GitHub",
-            "linkedin      Abrir LinkedIn",
-            "contact       Informações de contato",
-            "portfolio     Sobre este site",
-            "clear         Limpar terminal",
-            "date          Data atual",
-            "whoami        Quem sou",
-            "pwd           Diretório atual",
-            "ls            Listar projetos",
-            "tree          Estrutura do portfólio",
-            "neofetch      Informações do sistema",
-            "ping          Simulação de Ping",
-            "tracert       Simulação de Traceroute",
-            ""
-        ];
-
-    },
-
-    clear(){
-
-        return ["__CLEAR__"];
-
-    },
-    
-
-    about(){
-
-        return [
-
-            "Igor Herculano",
-            "",
-            "Analista de Suporte ERP",
-            "Especialista em Infraestrutura",
-            "Automação com Python",
-            "Redes",
-            "Monitoramento",
-            "Segurança da Informação"
-
-        ];
-
-    },
-
-    github(){
-
-        window.open(
-            "https://github.com/igorcoutinho1",
-            "_blank"
-        );
-
-        return [
-
-            "Abrindo GitHub..."
-
-        ];
-
-    },
-
-    linkedin(){
-
-        window.open(
-            "https://linkedin.com/in/igorhcoutinho",
-            "_blank"
-        );
-
-        return [
-
-            "Abrindo LinkedIn..."
-
-        ];
-
-    },
-
-    contact(){
-
-        return [
-
-            "Email:",
-            "igorhcoutinho@gmail.com",
-            "",
-            "GitHub:",
-            "github.com/igorcoutinho1",
-            "",
-            "LinkedIn:",
-            "linkedin.com/in/igorhcoutinho"
-
-        ];
-
-    },
-
-    projects(){
-
-        return [
-
-            "Projetos disponíveis:",
-            "",
-            "- WebPulse",
-            "- Network Toolkit",
-            "- Windows Optimizer",
-            "- Inventory System",
-            "- Excel Password Recovery"
-
-        ];
-
-    },
-
-    portfolio(){
-
-        return [
-
-            "Portfolio desenvolvido em:",
-            "",
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "",
-            "Inspirado em:",
-            "Grafana",
-            "Zabbix",
-            "Windows Terminal"
-
-        ];
-
-    },
-
-    ping(){
-
-        return [
-
-            "PING google.com",
-
-            "Reply from 142.250.218.110",
-
-            "time=18ms",
-
-            "TTL=118"
-
-        ];
-
-    },
-
-    tracert(){
-
-        return [
-
-            "Hop 1 192.168.0.1",
-
-            "Hop 2 ISP",
-
-            "Hop 3 Cloudflare",
-
-            "Hop 4 GitHub"
-
-        ];
-
-    },
-
-    neofetch(){
-
-        return [
-
-            "IH-NOC Portfolio",
-
-            "--------------------------",
-
-            "OS: Portfolio Linux",
-
-            "Kernel: 6.0",
-
-            "Shell: IH Terminal",
-
-            "CPU: Python Developer",
-
-            "Memory: Coffee + Code",
-
-            "Uptime: Always Learning"
-
-        ];
-
-    }
-
-
-    
-};
-
+export function terminalCommands(portfolio) {
+  const section = (records, format) => records.length ? records.map(format).join("\n") : "Nenhuma informação publicada.";
+  const openLink = id => {
+    window.open(document.getElementById(id).href, "_blank", "noopener,noreferrer");
+    return "Link aberto em outra aba.";
+  };
+
+  return new Map([
+    ["help", () => "about · projects · skills · experience · certificates · education\ngithub · linkedin · contact · portfolio · whoami · date\npwd · ls · tree · neofetch · ping · tracert · clear"],
+    ["about", () => portfolio.profile.about || document.querySelector("#about-content").textContent],
+    ["projects", () => section(portfolio.projects, project => project.title + " — " + project.description)],
+    ["skills", () => section(portfolio.skills, group => group.category + " — " + group.skills.map(skill => skill.name ?? skill).join(", "))],
+    ["experience", () => section(portfolio.timeline, job => job.role + " — " + job.company + " · " + job.period)],
+    ["certificates", () => section(portfolio.certificates, cert => cert.title + " — " + cert.institution)],
+    ["education", () => section(portfolio.education, course => course.course + " — " + course.institution)],
+    ["github", () => openLink("github")],
+    ["linkedin", () => openLink("linkedin")],
+    ["contact", () => document.querySelector("#contact .primary").href],
+    ["portfolio", () => "IH NOC — portfólio de TI de Igor Coutinho.\nHTML, CSS e JavaScript."],
+    ["whoami", () => portfolio.profile.name || "Igor Coutinho"],
+    ["date", () => new Date().toLocaleString("pt-BR")],
+    ["pwd", () => "/portfolio"],
+    ["ls", () => section(portfolio.projects, project => project.title)],
+    ["tree", () => "/portfolio\n  projetos\n  certificados\n  contato"],
+    ["neofetch", () => "IH NOC\nInterface: navegador\nShell: terminal do portfólio"],
+    ["ping", () => "Exemplo de diagnóstico (simulação)\nResposta de 192.0.2.1 · 18 ms"],
+    ["tracert", () => "Exemplo de rota (simulação)\n1   192.0.2.1\n2   198.51.100.1\n3   203.0.113.1"]
+  ]);
+}

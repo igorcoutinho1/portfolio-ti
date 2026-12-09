@@ -1,668 +1,144 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Igor Coutinho | Analista de Suporte ERP | Redes | Python</title>
-
-    <meta name="description"
-content="Portfólio profissional de Igor Coutinho. Analista de Suporte ERP especializado em Infraestrutura, Redes, Python, Monitoramento, Automação e Segurança da Informação.">
-
-    <meta name="keywords"
-        content="Python, Redes, Infraestrutura, Linux, Cisco, Zabbix, Grafana, Flask, HTML, CSS, JavaScript, Segurança da Informação">
-
-    <meta name="author" content="Igor Coutinho">
-
-    <link rel="icon" href="assets/favicon/favicon.ico">
-
-    <link rel="stylesheet" href="assets/css/variables.css">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/animations.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-
-    <meta property="og:title"
-content="IH NOC - Igor Coutinho">
-
-<meta property="og:description"
-content="Infraestrutura • Redes • Python • Segurança da Informação">
-
-<meta property="og:type"
-content="website">
-
-<meta property="og:image"
-content="assets/images/social/preview.jpg">
-
-<meta name="theme-color"
-content="#0B1220">
-
-<meta name="robots"
-content="index,follow">
-
-<link rel="canonical"
-href="https://igorcoutinho.github.io/portfolio/">
-
-<meta property="og:url"
-content="https://igorcoutinho.github.io/portfolio/">
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<meta name="twitter:card" content="summary_large_image">
-
-<meta name="twitter:title"
-content="IH NOC - Igor Coutinho">
-
-<meta name="twitter:description"
-content="Infraestrutura • Redes • Python • Segurança da Informação">
-
-<meta name="twitter:image"
-content="assets/images/social/preview.jpg">
-
-
-
-<link rel="apple-touch-icon"
-href="assets/favicon/apple-touch-icon.png">
-
-<link rel="icon"
-type="image/png"
-sizes="32x32"
-href="assets/favicon/favicon-32x32.png">
-
-<link rel="icon"
-type="image/png"
-sizes="16x16"
-href="assets/favicon/favicon-16x16.png">
-
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101111">
+  <meta name="description" content="Portfólio de Igor Coutinho, de Marília, SP. Projetos de diagnóstico de redes, monitoramento de serviços e automação, além da atuação em suporte ERP.">
+  <meta property="og:title" content="Igor Coutinho | Portfólio de TI">
+  <meta property="og:description" content="Suporte ERP, infraestrutura e projetos de redes.">
+  <meta property="og:type" content="website">
+  <title>Igor Coutinho | Portfólio de TI</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="assets/js/main.js" type="module"></script>
+  <script src="assets/js/network-topology.js" type="module"></script>
 </head>
-
 <body>
-
-    <!-- Loading -->
-    <div id="loading-screen"></div>
-
-    <!-- Partículas -->
-    <canvas id="particles"></canvas>
-
-    <!-- Barra de progresso -->
-    <div id="scroll-progress"></div>
-
-    <!-- Botão voltar ao topo -->
-    <button
-
-id="back-to-top"
-
-aria-label="Voltar ao topo">
-
-↑
-
-</button>
-
-    <!-- Navbar -->
-    <!-- ===================================== -->
-<!-- SIDEBAR -->
-<!-- ===================================== -->
-
-<button id="menu-toggle">
-
-☰
-
-</button>
-
-<aside class="sidebar" id="sidebar">
-
-    <!-- HEADER -->
-
-    <div class="sidebar-header">
-
-        <div class="sidebar-logo">
-
-            <div class="logo-circle">
-
-                IH
-
-            </div>
-
-            <div class="logo-text">
-
-                <h2>IH NOC</h2>
-
-                <span>Infrastructure Dashboard</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- MENU -->
-
-    <nav id="sidebar-menu">
-
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header shell">
+    <a class="brand" href="#hero" aria-label="IH NOC, início">IH NOC</a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+      <a href="#projects">Projetos</a>
+      <a href="#about">Sobre</a>
+      <a href="#skills" hidden>Ferramentas</a>
+      <a href="#experience" hidden>Experiência</a>
+      <a href="#terminal-panel">Terminal</a>
+      <a href="#certificates">Certificados</a>
+      <a href="#education" hidden>Formação</a>
+      <a href="#contact">Contato</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false" hidden>Tema claro</button>
+  </header>
 
+  <main id="conteudo">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="network-visual" aria-hidden="true">
+        <canvas class="network-canvas"></canvas>
+        <div class="network-signals"></div>
+      </div>
+      <div class="shell hero-content">
+        <h1 id="hero-title">Igor Coutinho</h1>
+        <p class="hero-role">Analista de Suporte ERP</p>
+        <p class="hero-description">Redes, monitoramento e automação com Python.</p>
+        <a class="hero-link" href="#projects">Ver projetos <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="shell hero-foot">
+        <p>Marília, SP</p>
+        <button class="network-toggle" type="button" hidden>Pausar animação</button>
+      </div>
+    </section>
 
-
-    <!-- SYSTEM STATUS -->
-
-    <div class="sidebar-info">
-
-        <div class="info-card">
-
-            <i data-lucide="activity"></i>
-
-            <div>
-
-                <small>Status</small>
-
-                <span id="system-status">
-
-                    Online
-
-                </span>
-
+    <section class="shell terminal" id="terminal-panel" aria-labelledby="terminal-title">
+        <header class="terminal-header">
+          <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 id="terminal-title">Terminal IH NOC</h2>
+        </header>
+        <div class="terminal-content">
+          <pre id="terminal-output" role="log" aria-label="Saída do terminal" tabindex="0"><span class="terminal-prompt">igor@ih-noc:~$</span> whoami
+Igor Herculano Coutinho
+Analista de Suporte ERP</pre>
+          <div class="terminal-controls" hidden>
+            <p>Digite <kbd>help</kbd> ou escolha um comando.</p>
+            <div class="terminal-shortcuts" role="group" aria-label="Comandos rápidos">
+              <button type="button" data-command="about">about</button>
+              <button type="button" data-command="projects">projects</button>
+              <button type="button" data-command="certificates">certificates</button>
             </div>
-
+            <form id="terminal-form">
+              <label class="visually-hidden" for="terminal-input">Comando</label>
+              <span class="terminal-prompt" aria-hidden="true">~$</span>
+              <input id="terminal-input" name="command" placeholder="help" autocomplete="off" autocapitalize="none" spellcheck="false">
+              <button type="submit">Executar</button>
+            </form>
+          </div>
         </div>
-
-
-
-        <div class="info-card">
-
-            <i data-lucide="clock-3"></i>
-
-            <div>
-
-                <small>Hora</small>
-
-                <span id="clock">
-
-                    00:00
-
-                </span>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="info-card">
-
-            <i data-lucide="monitor"></i>
-
-            <div>
-
-                <small>Navegador</small>
-
-                <span id="browser">
-
-                    Chrome
-
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- FOOTER -->
-
-    <div class="sidebar-footer">
-
-        <button id="theme-toggle">
-
-            <i data-lucide="moon"></i>
-
-        </button>
-
-
-
-        <button id="sidebar-toggle">
-
-            <i data-lucide="panel-left-close"></i>
-
-        </button>
-
-    </div>
-
-</aside>
-
-
-
-<main class="main-content">
-
-<!-- Conteúdo principal -->
-
-    <!-- Hero -->
-    <section id="hero">
-
-    <div class="hero-wrapper">
-
-        <!-- Painel esquerdo -->
-        <div class="hero-profile card">
-
-            <img
-                src="assets/images/profile/profile.jpg"
-                alt="Igor Coutinho"
-                class="profile-image">
-
-            <h1>
-
-Igor Coutinho
-
-</h1>
-
-            <div class="hero-job">
-
-    <span id="typewriter"></span>
-
-    <span class="typing-cursor">|</span>
-
-</div>
-
-            <p class="hero-description">
-
-                Infraestrutura • Redes • Python • Monitoramento • Segurança da Informação
-
-            </p>
-                <div class="hero-status">
-
-<div class="hero-stats">
-
-    <div class="hero-stat">
-
-        <span
-            class="hero-number"
-            data-target="12">
-
-            0
-
-        </span>
-
-        <small>Projetos</small>
-
-    </div>
-
-    <div class="hero-stat">
-
-        <span
-            class="hero-number"
-            data-target="11">
-
-            0
-
-        </span>
-
-        <small>Certificados</small>
-
-    </div>
-
-    <div class="hero-stat">
-
-        <span
-            class="hero-number"
-            data-target="6">
-
-            0
-
-        </span>
-
-        <small>Anos de TI</small>
-
-    </div>
-
-</div>
-
-    <span class="status-dot"></span>
-
-    Zabbix • Grafana • Linux • Redes • Python • Segurança da Informação • LGDP 
-
-</div>
-            <div class="hero-buttons">
-
-               <a href="#projects">
-
-    <i data-lucide="folder-code"></i>
-
-    <span>Projetos</span>
-
-</a>
-
-                <a
-href="https://github.com/igorcoutinho1"
-target="_blank"
-rel="noopener">
-
-<i data-lucide="github"></i>
-
-<span>GitHub</span>
-
-</a>
-
-                <a
-href="https://linkedin.com/in/igorhcoutinho"
-target="_blank"
-rel="noopener">
-
-<i data-lucide="linkedin"></i>
-
-<span>LinkedIn</span>
-
-</a>
-
-            </div>
-
-        </div>
-
-
-        <!-- Terminal -->
-
-        <div class="terminal card">
-
-    <div class="terminal-header">
-
-    <div class="terminal-buttons">
-
-        <span class="red"></span>
-        <span class="yellow"></span>
-        <span class="green"></span>
-
-    </div>
-
-    <span class="terminal-title">
-        root@IH-NOC
-    </span>
-
-</div>
-
-    <div id="terminal-content" class="terminal-body">
-
-        <div id="terminal-output"></div>
-
-        <div id="terminal-input-line" class="terminal-input-line">
-
-            <span class="prompt-user">igor@IH-NOC</span>
-
-            <span class="prompt-path">:~$</span>
-
-            <input
-                id="terminal-input"
-                class="terminal-input"
-                type="text"
-                disabled
-                autocomplete="off"
-                spellcheck="false">
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-</section>
-
-<section id="dashboard">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <span class="section-tag">
-
-</span>
-
-            <h2>Dashboard</h2>
-
-            
-
-        </div>
-
-        <div
-
-id="dashboard-grid"
-
-class="dashboard-grid">
-
-</div>
-
-    </div>
-
-</section>
-    <!-- Sobre -->
-    <section id="about">
-
-        <div class="container">
-
-            <h2>Sobre Mim</h2>
-
-            <div
-id="about-content"
-class="dynamic-grid">
-</div>
-</div>
     </section>
 
-    <!-- Estatísticas -->
-    <section id="stats">
-
-        <div class="container">
-
-            <div
-id="stats-container"
-class="dynamic-grid">
-</div>
-</div>
+    <section id="dashboard" class="shell section" aria-labelledby="practice-title">
+      <h2 id="practice-title">Áreas de atuação</h2>
+      <ul class="practice-list">
+        <li><h3>Infraestrutura e redes</h3><p>Diagnóstico de conectividade e monitoramento com Zabbix e Grafana.</p></li>
+        <li><h3>Automação de TI</h3><p>Scripts em Python para tarefas de infraestrutura.</p></li>
+        <li><h3>Suporte ERP</h3><p>Atendimento a usuários e investigação de problemas no sistema.</p></li>
+      </ul>
     </section>
 
-    <!-- Skills -->
-    <section id="skills">
-
-        <div class="container">
-
-            <h2>Habilidades</h2>
-
-            <div
-id="skills-container"
-class="dynamic-grid">
-</div>
-</div>
+    <section id="about" class="shell section split" aria-labelledby="about-title">
+      <h2 id="about-title">Sobre mim</h2>
+      <div class="about-content">
+        <p id="about-content" class="intro">Trabalho com suporte a sistemas ERP e infraestrutura. Nos meus projetos, uso programação para acompanhar serviços e entender onde uma conexão falhou.</p>
+        <img class="profile-image" src="assets/images/profile/profile.jpg" width="1024" height="1024" alt="Ilustração de Igor em uma estação de monitoramento." loading="lazy">
+      </div>
     </section>
 
-    <!-- Timeline -->
-    <section id="experience">
+    <section id="skills" class="shell section split" aria-labelledby="skills-title" hidden>
+      <h2 id="skills-title">Ferramentas</h2>
+      <dl id="skills-container"></dl>
+    </section>
 
-        <div class="container">
+    <section id="experience" class="shell section split" aria-labelledby="experience-title" hidden>
+      <h2 id="experience-title">Experiência</h2>
+      <div id="timeline-container"></div>
+    </section>
 
-            <h2>Experiência</h2>
+    <section id="projects" class="shell section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projetos</h2>
+      <div id="projects-container">
+        <p><a href="https://github.com/igorcoutinho1">Ver os projetos no GitHub</a></p>
+      </div>
+    </section>
 
-           <div
-id="timeline-container"
-class="dynamic-grid">
-</div>
+    <section id="certificates" class="shell section split" aria-labelledby="certificates-title">
+      <h2 id="certificates-title">Certificados</h2>
+      <div id="certificates-container"><p>A lista de certificados precisa de JavaScript para abrir.</p></div>
+    </section>
 
+    <section id="education" class="shell section split" aria-labelledby="education-title" hidden>
+      <h2 id="education-title">Formação</h2>
+      <div id="education-container"></div>
+    </section>
+
+    <section id="contact" class="shell section split" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contato</h2>
+      <div>
+        <p class="intro">Se quiser falar sobre suporte, redes ou automação, me escreva pelo formulário ou pelo LinkedIn.</p>
+        <div class="actions">
+          <a class="button primary" href="https://forms.gle/mLfRjuWBRCeJx5qn8">Abrir formulário</a>
+          <a class="button" id="linkedin" href="https://www.linkedin.com/in/igorhcoutinho/">LinkedIn</a>
+          <a class="button" id="github" href="https://github.com/igorcoutinho1">GitHub</a>
         </div>
-
+      </div>
     </section>
+  </main>
 
-    <!-- Projetos -->
-    <section id="projects">
-
-    <div class="container">
-
-        <h2>Projetos</h2>
-
-        <div
-            id="projects-container"
-            class="dynamic-grid">
-
-        </div>
-
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <small>Igor Coutinho · IH NOC</small>
+      <a href="#hero">Voltar ao início</a>
     </div>
-
-</section>
-
-
-
-    <!-- Certificados -->
-    <section id="certificates">
-
-        <div class="container">
-
-            <h2>Certificados</h2>
-
-            <div
-id="certificates-container"
-class="dynamic-grid">
-</div>
-
-        </div>
-
-    </section>
-
-    <!-- Formação -->
-    <section id="education">
-
-        <div class="container">
-
-            <h2>Formação Complementar</h2>
-
-            <div
-id="education-container"
-class="dynamic-grid">
-</div>
-
-        </div>
-
-    </section>
-
-    <!-- GitHub -->
-    <section id="github">
-
-        <div class="container">
-
-            <h2>GitHub</h2>
-
-            <div
-id="github-container"
-class="dynamic-grid">
-</div>
-
-        </div>
-
-    </section>
-
-    <!-- LinkedIn -->
-    <section id="linkedin">
-
-        <div class="container">
-
-            <h2>LinkedIn</h2>
-
-            <div
-id="linkedin-container"
-class="dynamic-grid">
-</div>
-
-        </div>
-
-    </section>
-
-    <!-- Contato -->
-    <section id="contact">
-
-        <div class="container">
-
-            <h2>Contato</h2>
-
-            <div
-id="contact-container"
-class="dynamic-grid">
-</div>
-
-        </div>
-
-    </section>
-
-    <!-- Rodapé -->
-    <footer>
-
-    <div class="container">
-
-        <p>
-
-© 2026 Igor Coutinho
-
-</p>
-
-<p>
-
-Analista de Suporte ERP • Infraestrutura • Automação • Segurança da Informação
-
-</p>
-<p>
-
-Made with HTML, CSS & JavaScript
-
-</p>
-    </div>
-
-</footer>
-
-</main>
-
-
-
-
-
-<script src="https://unpkg.com/lucide@0.525.0/dist/umd/lucide.min.js"></script>
-
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/navigation.js"></script>
-    <script src="assets/js/dashboard.js"></script>
-    <script src="assets/js/hero.js"></script>
-    <script src="assets/js/animations.js"></script>
-    <script src="assets/js/education.js"></script>
-    <script src="assets/js/terminal/utils.js"></script>
-    <script src="assets/js/terminal/history.js"></script>
-    <script src="assets/js/terminal/autocomplete.js"></script>
-    <script src="assets/js/terminal/typing.js"></script>
-    <script src="assets/js/terminal/demo.js"></script>
-    <script src="assets/js/terminal/commands.js"></script>
-    <script src="assets/js/terminal/terminal.js"></script>
-    <script src="assets/js/about.js"></script>
-    <script src="assets/js/particles.js"></script>
-    <script src="assets/js/projects.js"></script>
-    <script src="assets/js/skills.js"></script>
-    <script src="assets/js/scroll.js"></script>
-    <script src="assets/js/timeline.js"></script>
-    <script src="assets/js/certificates.js"></script>
-    <script src="assets/js/contact.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script src="assets/js/github.js"></script>
-    <script src="assets/js/linkedin.js"></script>
-    
-
-<script>
-if (window.lucide) {
-    lucide.createIcons();
-}
-</script>
-
+  </footer>
 </body>
-
 </html>
