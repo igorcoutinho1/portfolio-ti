@@ -32,3 +32,23 @@
     .stack-grid, .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .hero-description { font-size: 1.12rem; }
 }
+@media (min-width: 84rem) and (min-height: 40rem) {
+    .dock { inset-block: 50% auto; translate: 0 -50%; }
+    .dock-toggle { display: none; }
+    .dock-links { position: static; display: grid; max-height: none; overflow: visible; }
+    .dock-link { justify-content: center; width: 2.75rem; padding-inline: 0; }
+    .dock-label {
+        position: absolute;
+        inset-inline-end: calc(100% + .65rem);
+        padding: .35rem .6rem;
+        background: var(--page);
+        border: 1px solid var(--line-strong);
+        border-radius: .35rem;
+        color: var(--text);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .dock-link:is(:hover, :focus-visible) .dock-label { opacity: 1; }
+    .footer-inner { padding-inline-end: 0; }
+}

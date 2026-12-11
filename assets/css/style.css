@@ -130,6 +130,7 @@ img { display: block; max-width: 100%; height: auto; }
 .button-group { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
 
 .button {
+    position: relative;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -157,6 +158,54 @@ img { display: block; max-width: 100%; height: auto; }
 .icon-button { width: 2.75rem; padding-inline: 0; }
 .text-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; font-size: .93rem; }
 .text-link:hover { color: var(--text); }
+
+.floating-navigation {
+    --dock-edge: max(.75rem, env(safe-area-inset-right));
+    --dock-bottom: max(.75rem, env(safe-area-inset-bottom));
+}
+
+.dock, .back-to-top {
+    position: fixed;
+    inset-inline-end: var(--dock-edge);
+    z-index: 4;
+}
+.dock { inset-block-end: calc(var(--dock-bottom) + 3.35rem); }
+.back-to-top { inset-block-end: var(--dock-bottom); }
+.floating-navigation .icon { width: 1.16rem; height: 1.16rem; }
+.dock-toggle[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+
+.dock-links {
+    position: absolute;
+    inset: auto 0 calc(100% + .55rem) auto;
+    display: none;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    max-height: max(3rem, calc(100dvh - 12rem - var(--dock-bottom)));
+    padding: .3rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: .65rem;
+}
+.dock-links[data-open] { display: grid; }
+
+.dock-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 2.75rem;
+    padding-inline: .6rem;
+    border-radius: .35rem;
+    color: var(--muted);
+    font-size: .89rem;
+    text-decoration: none;
+}
+.dock-link:is(:hover, [aria-current]) { background: var(--control); color: var(--accent); }
+.dock-link:focus-visible { outline-offset: -2px; }
+
+.footer-inner { padding-inline-end: 3.25rem; }
 
 .hero {
     position: relative;

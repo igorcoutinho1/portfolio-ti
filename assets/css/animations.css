@@ -2,8 +2,38 @@
 .rack-lights, .rack-narrow { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
     .button, .site-nav a { transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out; }
     .hero-inner, .is-entering { animation: enter 380ms cubic-bezier(.18, .7, .24, 1) both; }
+
+    .button { overflow: hidden; }
+    .button::after {
+        content: "";
+        position: absolute;
+        inset: auto .25rem .22rem;
+        height: 3px;
+        background:
+            radial-gradient(circle at 15% 50%, currentColor 1.15px, transparent 1.5px),
+            radial-gradient(circle at 10% 50%, currentColor .8px, transparent 1.2px),
+            linear-gradient(90deg, transparent, currentColor 6%, transparent 8%) center / 100% 1px no-repeat;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .button:focus-visible::after { animation: button-packet 650ms ease-out both; }
+    .dock-links[data-open] { animation: enter 190ms ease-out both; }
+    .dock-label { transition: opacity 140ms ease-out; }
+
+    @media (hover: hover) {
+        .button:hover::after { animation: button-packet 650ms ease-out both; }
+    }
+
+    @keyframes button-packet {
+        from { transform: translateX(-19%); opacity: 0; }
+        20%, 72% { opacity: .85; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
 
     .hero[data-hero-motion] .rack-lights {
         position: absolute;
