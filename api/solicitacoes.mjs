@@ -117,17 +117,35 @@ function receipt(request, state, protocol) {
     return reply(request, 200, state, message, protocol);
 }
 
-export function GET() {
-    return Response.json({ mode: readDeliveryConfig().mode }, { headers: { "Cache-Control": "no-store" } });
+async function testTelegram(request, config, origin) {
+    if (request.headers.get("origin") !== origin || request.headers.get("x-contact-test") !== "telegram") {
+        return reply(request, 403, "invalid", "Use o botão de teste da prévia protegida.");
+    }
+    const protocol = "IH-TESTE";
+    try {
+        const text = "Teste da integração do portfólio\n\nExemplo fictício de uma solicitação de suporte.";
+        const pdf = await requestPdf(text, {}, protocol);
+        await sendTelegram(config, pdf, protocol);
+        return reply(request, 200, "test-sent", "O Telegram aceitou o teste. Confira o PDF na conversa privada com o bot.");
+    } catch {
+        return reply(request, 502, "error", "O Telegram não confirmou o teste. Confira o token, o ID do chat privado e se você enviou /start ao bot.");
+    }
+}
+
+export function GET(request) {
+    const hostname = request ? new URL(request.url).hostname : undefined;
+    return Response.json({ mode: readDeliveryConfig(process.env, hostname).mode }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request) {
+    const url = new URL(request.url);
     const origin = request.headers.get("origin");
     const crossSite = request.headers.get("sec-fetch-site") === "cross-site";
-    if (crossSite || (origin && origin !== new URL(request.url).origin)) {
+    if (crossSite || (origin && origin !== url.origin)) {
         return reply(request, 403, "invalid", "Envie sua solicitação pela página do portfólio.");
     }
-    const { mode, config } = readDeliveryConfig();
+    const { mode, config } = readDeliveryConfig(process.env, url.hostname);
+    if (mode === "telegram-test") return testTelegram(request, config, url.origin);
     if (mode === "preview") {
         return reply(request, 200, "preview", "Este formulário está em prévia. Nenhuma mensagem foi enviada.");
     }

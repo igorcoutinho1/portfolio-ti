@@ -31,11 +31,38 @@ function showResult(message, state) {
     status.focus();
 }
 
+async function sendTelegramTest() {
+    button.disabled = true;
+    status.textContent = "Enviando um PDF fictício ao Telegram…";
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            headers: { Accept: "application/json", "X-Contact-Test": "telegram" },
+            signal: AbortSignal.timeout(12_000)
+        });
+        const result = await response.json();
+        showResult(result.message, response.ok ? "success" : "error");
+    } catch {
+        showResult("Não consegui confirmar o teste no Telegram.", "error");
+    } finally {
+        button.disabled = false;
+    }
+}
+
 fetch(form.action, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(6000) })
     .then(response => response.json())
     .then(result => {
         mode = result.mode;
         if (mode === "live") return;
+        if (mode === "telegram-test") {
+            for (const panel of panels) panel.hidden = true;
+            form.noValidate = true;
+            document.getElementById("envio-aviso").hidden = true;
+            buttonLabel.textContent = "Enviar teste ao Telegram ";
+            notice.textContent = "Prévia protegida. O teste envia um PDF fictício à conversa privada com o bot.";
+            notice.hidden = false;
+            return;
+        }
         notice.textContent = mode === "preview"
             ? "Prévia para teste. Use dados fictícios. Nenhuma mensagem será enviada."
             : "O envio está indisponível. Você pode me chamar pelo LinkedIn.";
@@ -45,6 +72,10 @@ fetch(form.action, { headers: { Accept: "application/json" }, signal: AbortSigna
 
 form.addEventListener("submit", async event => {
     event.preventDefault();
+    if (mode === "telegram-test") {
+        await sendTelegramTest();
+        return;
+    }
     if (mode === "unavailable") {
         showResult("O envio está indisponível. Você pode me chamar pelo LinkedIn.", "error");
         return;
