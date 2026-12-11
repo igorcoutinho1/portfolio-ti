@@ -15,6 +15,7 @@
 }
 @media (min-width: 48rem) {
     :root { --gutter: 2.25rem; }
+    .hero h1 { font-size: clamp(3.6rem, 8vw, 5.875rem); }
     .header-inner { grid-template-columns: 1fr auto 1fr; grid-template-areas: "brand nav resume"; }
     .site-nav { column-gap: clamp(.75rem, 2.1vw, 1.8rem); }
     .resume-nav { justify-self: end; }

@@ -66,8 +66,6 @@
         <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 6 5 6-5 6m8 0h8"/></symbol>
         <symbol id="icon-chip" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4"/></symbol>
         <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-        <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
-        <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></symbol>
         <radialGradient id="rack-led-light">
             <stop offset="0.18" stop-color="var(--accent)"/>
             <stop offset="0.45" stop-color="var(--accent)" stop-opacity=".45"/>
@@ -134,19 +132,22 @@
             </div>
             <div class="shell hero-inner">
                 <p class="availability"><span class="status-dot"></span>Disponível para novas oportunidades</p>
-                <h1 id="hero-title">Igor Coutinho</h1>
+                <h1 id="hero-title"><span class="hero-name">Igor Coutinho<span class="hero-name-signal" aria-hidden="true"></span></span></h1>
                 <p class="hero-role">Analista de Suporte ERP</p>
-                <p class="hero-description">Atuo com suporte ERP, SQL, redes e infraestrutura, com foco em automação e segurança da informação.</p>
+                <p class="hero-specialties">SQL e MySQL · Suporte N1/N2 · Redes e infraestrutura</p>
+                <p class="hero-description">Atendi usuários de Sysemp, Winfood e Winfood Touch. Desenvolvo ferramentas de diagnóstico de redes em Python.</p>
                 <div class="button-group hero-actions">
                     <a class="button primary" href="#projects">Ver projetos <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
                     <a class="button" href="#contact">Falar comigo <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
                 </div>
-                <p class="hero-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Marília, SP <span aria-hidden="true">·</span> Início imediato</p>
+                <div class="hero-meta">
+                    <p class="hero-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Marília, SP <span aria-hidden="true">·</span> Início imediato</p>
+                    <details class="hero-translation">
+                        <summary>Em inglês</summary>
+                        <p lang="en"><strong>ERP Support Analyst</strong><span>SQL &amp; MySQL · L1/L2 IT Support · Networking &amp; IT Infrastructure</span></p>
+                    </details>
+                </div>
             </div>
-            <button class="button rack-motion" type="button" hidden>
-                <svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg>
-                <span>Pausar animação</span>
-            </button>
         </section>
 
         <section class="section shell" id="projects" aria-labelledby="projects-title">
@@ -245,10 +246,11 @@
         </section>
 
         <section class="section shell" id="terminal-panel" aria-labelledby="terminal-title">
-            <details class="terminal">
+            <details class="terminal" open>
                 <summary><h2 id="terminal-title"><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg>Terminal IH NOC</h2></summary>
                 <div class="terminal-content">
                     <div id="terminal-interactive" hidden>
+                        <div class="terminal-output" id="terminal-output" role="log" aria-live="off" aria-label="Saída do terminal" tabindex="0"></div>
                         <p>Digite um comando ou use os atalhos.</p>
                         <div id="terminal-shortcuts" class="terminal-shortcuts" role="group" aria-label="Comandos disponíveis"></div>
                         <form class="terminal-form" id="terminal-form">
@@ -256,7 +258,6 @@
                             <input type="text" id="terminal-input" name="command" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="48" placeholder="help">
                             <button type="submit" class="button">Executar</button>
                         </form>
-                        <div class="terminal-output" id="terminal-output" role="log" aria-label="Saída do terminal"></div>
                     </div>
                     <p id="terminal-fallback">Consulte <a href="#about">sobre mim</a>, <a href="#experience">experiência</a>, <a href="#skills">stack</a>, <a href="#projects">projetos</a>, <a data-cases-link href="#cases" hidden>casos,</a> <a href="#contact">contato</a> ou <a href="#curriculo">currículo</a>.</p>
                 </div>

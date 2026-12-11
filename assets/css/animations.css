@@ -5,7 +5,7 @@
     .button, .site-nav a { transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out; }
     .hero-inner, .is-entering { animation: enter 380ms cubic-bezier(.18, .7, .24, 1) both; }
 
-    .hero[data-rack-motion] .rack-lights {
+    .hero[data-hero-motion] .rack-lights {
         position: absolute;
         inset: 0;
         display: block;
@@ -28,7 +28,7 @@
         animation-play-state: paused;
     }
 
-    .hero[data-rack-visible]:not([data-rack-paused]) .rack-lights circle { animation-play-state: running; }
+    .hero[data-hero-active] .rack-lights circle { animation-play-state: running; }
     .rack-lights circle:nth-child(2) { --period: 7.9s; --phase: -3.5s; }
     .rack-lights circle:nth-child(3) { --period: 6.1s; --phase: -5.8s; }
     .rack-lights circle:nth-child(4) { --period: 7.4s; --phase: -6.2s; }
@@ -44,6 +44,48 @@
     @keyframes rack-pulse {
         0%, 34%, 100% { opacity: .02; }
         13% { opacity: .82; }
+    }
+
+    .hero[data-hero-motion] .hero-name-signal {
+        position: absolute;
+        inset: auto 0 0;
+        height: .23em;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, #acf5bd36 12% 88%, transparent) center / 100% 1px no-repeat;
+    }
+
+    .hero-name-signal::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 2.4% 55% at 9.5% 50%, #ecfff0a0, #acf5bd35 48%, transparent),
+            linear-gradient(90deg, transparent 1%, #acf5bd22 4%, var(--accent) 9%, transparent 10%) center / 100% 2px no-repeat;
+        animation: name-packet 7.4s linear infinite paused;
+    }
+
+    .hero[data-hero-active] .hero-name-signal::after { animation-play-state: running; }
+
+    @keyframes name-packet {
+        0%, 7% { transform: translateX(-11%); opacity: 0; }
+        11%, 53% { opacity: .86; }
+        58%, 100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    .stack-card.is-entering::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: linear-gradient(90deg, transparent 50%, var(--accent) 93%, transparent 100%);
+        animation: stack-signal 880ms ease-out both;
+    }
+
+    @keyframes stack-signal {
+        from { transform: translateX(-100%); opacity: 0; }
+        28% { opacity: .75; }
+        to { transform: translateX(100%); opacity: 0; }
     }
 
     @keyframes enter {

@@ -64,33 +64,20 @@ function animateSections() {
             observer.unobserve(entry.target);
         }
     }, { threshold: 0.06 });
-    for (const node of document.querySelectorAll(".section-heading")) observer.observe(node);
+    for (const node of document.querySelectorAll(".section-heading, .stack-card")) observer.observe(node);
 }
 
-function initRackMotion() {
+function initHeroMotion() {
     const hero = document.getElementById("hero");
-    const button = hero.querySelector(".rack-motion");
-    const label = button.querySelector("span");
-    const icon = button.querySelector("use");
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-
-    function syncPreference() {
-        hero.toggleAttribute("data-rack-motion", motion.matches);
-        button.hidden = !motion.matches;
-    }
-
-    button.addEventListener("click", () => {
-        const paused = hero.toggleAttribute("data-rack-paused");
-        label.textContent = paused ? "Retomar animação" : "Pausar animação";
-        icon.setAttribute("href", paused ? "#icon-play" : "#icon-pause");
-    });
-
+    let inView = false;
+    const sync = () => hero.toggleAttribute("data-hero-active", inView && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
-        hero.toggleAttribute("data-rack-visible", entry.isIntersecting);
+        inView = entry.isIntersecting;
+        sync();
     });
+    hero.dataset.heroMotion = "";
     observer.observe(hero);
-    motion.addEventListener("change", syncPreference);
-    syncPreference();
+    document.addEventListener("visibilitychange", sync);
 }
 
 async function readPortfolio() {
@@ -104,8 +91,7 @@ async function readPortfolio() {
 }
 
 initNavigation();
-animateSections();
-initRackMotion();
+initHeroMotion();
 
 const portfolio = await readPortfolio();
 configureContact(portfolio?.contact ?? {});
@@ -118,3 +104,4 @@ if (portfolio) {
     renderEducation(portfolio.education);
     initTerminal(portfolio);
 }
+animateSections();
