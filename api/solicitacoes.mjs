@@ -134,7 +134,8 @@ async function testTelegram(request, config, origin) {
 
 export function GET(request) {
     const hostname = request ? new URL(request.url).hostname : undefined;
-    return Response.json({ mode: readDeliveryConfig(process.env, hostname).mode }, { headers: { "Cache-Control": "no-store" } });
+    const { mode, telegramSetup } = readDeliveryConfig(process.env, hostname);
+    return Response.json({ mode, telegramSetup }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request) {

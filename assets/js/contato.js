@@ -63,9 +63,14 @@ fetch(form.action, { headers: { Accept: "application/json" }, signal: AbortSigna
             notice.hidden = false;
             return;
         }
-        notice.textContent = mode === "preview"
+        const setupMessages = {
+            "deployment-url": "Para testar o Telegram, abra o endereço específico da implantação de prévia.",
+            "bot-token": "O teste do Telegram precisa do token do bot nas variáveis privadas da prévia.",
+            "private-chat": "O teste do Telegram precisa do ID numérico da conversa privada com o bot."
+        };
+        notice.textContent = setupMessages[result.telegramSetup] ?? (mode === "preview"
             ? "Prévia para teste. Use dados fictícios. Nenhuma mensagem será enviada."
-            : "O envio está indisponível. Você pode me chamar pelo LinkedIn.";
+            : "O envio está indisponível. Você pode me chamar pelo LinkedIn.");
         notice.hidden = false;
     })
     .catch(() => {});
