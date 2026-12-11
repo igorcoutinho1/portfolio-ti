@@ -1,15 +1,21 @@
-if (location.protocol === "https:" && location.hostname.endsWith(".vercel.app")) {
-    window.va ??= (...args) => (window.vaq ??= []).push(args);
+// Initialize Vercel Web Analytics
+// This sets up the queue for the analytics script
+window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+};
 
-    window.va("beforeSend", event => {
-        if (event.type !== "pageview") return null;
+// Configure beforeSend to filter and sanitize events
+window.va('beforeSend', (event) => {
+    // Only track pageviews, strip query parameters for privacy
+    if (event.type !== 'pageview') return null;
 
-        const url = new URL(event.url);
-        return { ...event, url: url.origin + url.pathname };
-    });
+    const url = new URL(event.url);
+    return { ...event, url: url.origin + url.pathname };
+});
 
-    const script = document.createElement("script");
-    script.src = "/_vercel/insights/script.js";
-    script.async = true;
-    document.head.append(script);
-}
+// Inject Vercel Web Analytics script
+// This loads the analytics tracking script from Vercel's CDN
+const script = document.createElement('script');
+script.src = '/_vercel/insights/script.js';
+script.defer = true;
+document.head.append(script);
