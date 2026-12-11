@@ -2,7 +2,7 @@
   "name": "Igor Herculano Coutinho",
   "role": "Analista de Suporte ERP",
   "location": "Marília, SP",
-  "about": "Atuei no suporte a sistemas ERP, fiz ajustes pontuais com SQL e trabalhei com manutenção de computadores e redes locais. Desenvolvo projetos de monitoramento web e diagnóstico de redes.",
+  "about": "Trabalho com suporte ERP e infraestrutura de TI. Investiguei incidentes em sistemas ERP e fiz consultas e ajustes pontuais com SQL em PostgreSQL. Também prestei suporte N1/N2 a usuários e cuidei de redes, computadores e sistemas de câmeras em ambientes com mais de 150 usuários.",
   "contact": {
     "email": "[PREENCHER: e-mail para publicação]",
     "resumeAvailable": false
@@ -17,7 +17,7 @@
       "end": "2026-11",
       "tasks": [
         "Atendi clientes do ERP Sysemp, da triagem ao diagnóstico e à resolução de problemas.",
-        "Fiz ajustes pontuais com SQL no banco de dados do ERP.",
+        "Fiz consultas e ajustes pontuais com SQL no PostgreSQL do ERP.",
         "Orientei usuários nas rotinas de uso do sistema.",
         "[PREENCHER: problemas recorrentes e rotinas atendidas]",
         "[PREENCHER: atendimento remoto e ferramenta de chamados]"
@@ -25,7 +25,7 @@
       "environment": [
         { "name": "Sysemp (ERP)", "areas": ["ERP"] },
         { "name": "SQL", "areas": ["SQL"] },
-        { "name": "[PREENCHER: SGBD]", "areas": ["SQL"] },
+        { "name": "PostgreSQL", "areas": ["SQL"] },
         { "name": "[PREENCHER: ferramenta de acesso remoto e plataforma de chamados]", "areas": ["ERP"] }
       ],
       "areas": ["ERP", "SQL"]
@@ -37,16 +37,19 @@
       "start": "2023-12",
       "end": "2026-06",
       "tasks": [
-        "Prestei suporte técnico de primeiro e segundo nível.",
-        "[PREENCHER: tipos de chamados e ferramenta usada]",
-        "[PREENCHER: rotinas de redes e servidores, incluindo Active Directory se aplicável]",
-        "[PREENCHER: itens monitorados e ferramentas efetivamente usadas]",
-        "[PREENCHER: rotinas de segurança e LGPD]"
+        "Prestei suporte N1/N2 a usuários, inclusive por acesso remoto.",
+        "Apoiei a operação da infraestrutura de rede e dos computadores desktop.",
+        "Prestei suporte ao sistema de câmeras.",
+        "[PREENCHER: tipos de chamados e ferramentas utilizadas]",
+        "[PREENCHER: rotinas específicas de servidores, monitoramento e segurança]"
       ],
       "environment": [
-        { "name": "[PREENCHER: ambiente técnico efetivamente usado]", "areas": [] }
+        { "name": "Infraestrutura de redes", "areas": ["Redes"] },
+        { "name": "Computadores desktop", "areas": ["Hardware"] },
+        { "name": "Suporte remoto", "areas": [] },
+        { "name": "Sistema de câmeras", "areas": [] }
       ],
-      "areas": ["[PREENCHER: áreas confirmadas]"]
+      "areas": ["Redes", "Hardware"]
     },
     {
       "role": "Auxiliar de Suporte Técnico",
@@ -104,6 +107,7 @@
       "skills": [
         { "name": "SQL", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
         { "name": "MySQL", "context": "Winfood", "level": "[PREENCHER nível]" },
+        { "name": "PostgreSQL", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
         { "name": "[PREENCHER: outros SGBDs]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
       ]
     },
@@ -111,6 +115,7 @@
       "category": "Redes",
       "skills": [
         { "name": "Redes locais", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" },
+        { "name": "LAN/WAN, firewall e VPN", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
         { "name": "[PREENCHER: protocolos, ferramentas e tecnologias de redes]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
       ]
     },
@@ -183,16 +188,16 @@
       "id": "webpulse",
       "title": "WebPulse",
       "type": "Monitoramento web",
-      "description": "Criei um painel para acompanhar a disponibilidade e a latência de sites.",
+      "description": "Criei um painel para acompanhar a disponibilidade e a latência de sites e serviços.",
       "problem": "[PREENCHER: problema e público]",
-      "solution": "Reuni o monitoramento de sites e a verificação de links em uma interface web.",
+      "solution": "Reuni o monitoramento de serviços, a verificação de certificados SSL/TLS e a análise de links e e-mails em uma interface web.",
       "result": "[PREENCHER: resultado ou aprendizado]",
       "technologies": ["[PREENCHER: stack confirmada]"],
       "github": "[PREENCHER: URL pública do repositório]",
-      "demo": "[PREENCHER: URL da demo ativa]",
-      "demoStatus": "Demo indisponível",
-      "imagePending": true,
+      "demo": "https://webpulsenetwork.vercel.app/",
+      "imagePending": false,
       "images": [
+        { "src": "assets/images/projects/webpulse/webpulse-01.webp", "alt": "Página inicial do WebPulse com diagnóstico de URL e cartões de monitoramento de serviços", "width": 1440, "height": 900, "label": "Captura da demo" },
         { "src": "assets/images/projects/webpulse/webpulse-arquivo.webp", "alt": "Painel do WebPulse com cartões de disponibilidade e latência de sites", "width": 1260, "height": 580, "label": "Captura arquivada" },
         { "src": "assets/images/projects/webpulse/webpulse-detalhe.webp", "alt": "Recorte da captura com os cartões de monitoramento do WebPulse", "width": 1646, "height": 541, "label": "Detalhe da captura arquivada" }
       ]

@@ -34,5 +34,45 @@
     "institution": "Fundação Bradesco · Escola Virtual",
     "date": "2024-10-01",
     "hours": 30
+  },
+  {
+    "title": "SQL (Structured Query Language)",
+    "institution": "Fundação Getulio Vargas",
+    "description": "Consultas, filtros e manipulação de dados com SQL.",
+    "category": "formacao",
+    "start": "2026-10",
+    "end": "2026-12"
+  },
+  {
+    "title": "Montagem e Manutenção de Computadores",
+    "institution": "Faculdade Bookplay",
+    "description": "Montagem, manutenção preventiva e instalação de sistemas e drivers.",
+    "category": "formacao",
+    "start": "2024-09",
+    "end": "2025-12"
+  },
+  {
+    "title": "Segurança da Informação",
+    "institution": "Fundação Bradesco",
+    "description": "Controle de acesso, criptografia, monitoramento e resposta a incidentes.",
+    "category": "formacao",
+    "start": "2025-04",
+    "end": "2025-10"
+  },
+  {
+    "title": "Segurança na Internet",
+    "institution": "Faculdade Bookplay",
+    "description": "Proteção de contas, prevenção a golpes e privacidade digital.",
+    "category": "formacao",
+    "start": "2025-04",
+    "end": "2025-07"
+  },
+  {
+    "title": "Administração de sistemas e redes LAN/WAN",
+    "institution": "Faculdade Bookplay",
+    "description": "Configuração, diagnóstico e segurança de redes locais e remotas.",
+    "category": "formacao",
+    "start": "2025-02",
+    "end": "2025-02"
   }
 ]

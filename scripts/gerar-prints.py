@@ -8,7 +8,7 @@ from PIL import Image
 from playwright.sync_api import Error, sync_playwright
 
 SITES = {
-    "webpulse": "https://webpulseprojeto.vercel.app/",
+    "webpulse": "https://webpulsenetwork.vercel.app/",
 }
 
 ROOT = Path(__file__).resolve().parent.parent

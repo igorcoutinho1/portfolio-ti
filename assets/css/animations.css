@@ -25,6 +25,11 @@
     .dock-links[data-open] { animation: enter 190ms ease-out both; }
     .dock-label { transition: opacity 140ms ease-out; }
 
+    .project-option { transition: flex-grow 460ms cubic-bezier(.2, .75, .3, 1), border-color 180ms ease-out; }
+    .project-option img { transition: transform 460ms ease-out, opacity 280ms ease-out; }
+    .project-option[aria-checked="true"] .project-option-name,
+    .project-selection-copy { animation: enter 260ms ease-out both; }
+
     @media (hover: hover) {
         .button:hover::after { animation: button-packet 650ms ease-out both; }
     }

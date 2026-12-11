@@ -23,9 +23,19 @@
     .timeline-entry { grid-template-columns: 11rem minmax(0, 1fr); padding: 1.15rem; }
     .timeline { padding-inline-start: 1.4rem; }
     .timeline-entry::before { inset-inline-start: calc(-1.4rem - .27rem); }
-    .certificate-list li { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) 8.2rem; align-items: baseline; }
+    .certificate-list li { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) 10.2rem; align-items: baseline; }
     .certificate-list .meta { justify-self: end; }
     .dialog-body { padding: 1.35rem; }
+}
+@container (max-width: 35rem) {
+    .project-options { flex-direction: column; height: clamp(19rem, 95cqw, 25rem); }
+    .project-option { min-inline-size: 0; min-block-size: 3.55rem; }
+    .project-option[aria-checked="false"] .project-option-caption { flex-direction: row; padding-block: .36rem; }
+    .project-option[aria-checked="false"] .project-option-name { writing-mode: horizontal-tb; rotate: none; }
+    .project-option[aria-checked="false"] img { object-position: center 35%; }
+}
+@container (min-width: 54rem) {
+    .project-selection { grid-template-columns: minmax(0, 1fr) auto; }
 }
 @media (min-width: 66rem) {
     .practice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
