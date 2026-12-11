@@ -65,6 +65,13 @@ function animateSections() {
 
 function initHeroMotion() {
     const hero = document.getElementById("hero");
+    const lights = hero.querySelector(".rack-lights");
+    const chooseLedColor = led => led.toggleAttribute("data-amber", Math.random() < 0.5);
+    for (const led of lights.querySelectorAll("circle")) chooseLedColor(led);
+    lights.addEventListener("animationiteration", event => {
+        if (event.animationName === "rack-pulse") chooseLedColor(event.target);
+    });
+
     let inView = false;
     const sync = () => hero.toggleAttribute("data-hero-active", inView && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {

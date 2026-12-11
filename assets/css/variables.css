@@ -16,6 +16,9 @@
     --text: #f1f4f1;
     --muted: #bdc7c0;
     --accent: #acf5bd;
+    --accent-coral: #ff8a7a;
+    --accent-amber: #ffb84d;
+    --accent-amber-hover: #ffcd83;
     --accent-ink: #0f2015;
     --font: Geist, system-ui, sans-serif;
     --mono: ui-monospace, "Cascadia Code", Consolas, monospace;

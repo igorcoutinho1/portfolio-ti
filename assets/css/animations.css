@@ -14,18 +14,21 @@
         inset: auto .25rem .22rem;
         height: 3px;
         background:
-            radial-gradient(circle at 15% 50%, currentColor 1.15px, transparent 1.5px),
-            radial-gradient(circle at 10% 50%, currentColor .8px, transparent 1.2px),
-            linear-gradient(90deg, transparent, currentColor 6%, transparent 8%) center / 100% 1px no-repeat;
+            radial-gradient(circle at 15% 50%, var(--accent-coral) 1.15px, transparent 1.5px),
+            radial-gradient(circle at 10% 50%, var(--accent-coral) .8px, transparent 1.2px),
+            linear-gradient(90deg, transparent, var(--accent-coral) 6%, transparent 8%) center / 100% 1px no-repeat,
+            linear-gradient(90deg, transparent, var(--packet-underlay, transparent) 7% 15%, transparent 17%);
         opacity: 0;
         pointer-events: none;
     }
 
+    .button.primary { --packet-underlay: var(--accent-ink); }
     .button:focus-visible::after { animation: button-packet 650ms ease-out both; }
     .dock-links[data-open] { animation: enter 190ms ease-out both; }
     .dock-label { transition: opacity 140ms ease-out; }
 
     .project-option { transition: flex-grow 460ms cubic-bezier(.2, .75, .3, 1), border-color 180ms ease-out; }
+    .project-card, .stack-card { transition: border-color 180ms ease-out; }
     .project-option img { transition: transform 460ms ease-out, opacity 280ms ease-out; }
     .project-option[aria-checked="true"] .project-option-name,
     .project-selection-copy { animation: enter 260ms ease-out both; }
@@ -63,6 +66,7 @@
         animation-play-state: paused;
     }
 
+    .rack-lights circle[data-amber] { fill: url(#rack-led-amber); }
     .hero[data-hero-active] .rack-lights circle { animation-play-state: running; }
     .rack-lights circle:nth-child(2) { --period: 7.9s; --phase: -3.5s; }
     .rack-lights circle:nth-child(3) { --period: 6.1s; --phase: -5.8s; }
@@ -108,16 +112,17 @@
         58%, 100% { transform: translateX(100%); opacity: 0; }
     }
 
-    .stack-card.is-entering::after {
+    .stack-card.is-entering::after, .project-option[aria-checked="true"]::after {
         content: "";
         position: absolute;
         inset: 0 0 auto;
         height: 2px;
-        background: linear-gradient(90deg, transparent 50%, var(--accent) 93%, transparent 100%);
-        animation: stack-signal 880ms ease-out both;
+        background: linear-gradient(90deg, transparent 50%, var(--accent-coral) 93%, transparent 100%);
+        animation: card-signal 880ms ease-out both;
+        pointer-events: none;
     }
 
-    @keyframes stack-signal {
+    @keyframes card-signal {
         from { transform: translateX(-100%); opacity: 0; }
         28% { opacity: .75; }
         to { transform: translateX(100%); opacity: 0; }
