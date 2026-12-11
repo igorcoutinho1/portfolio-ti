@@ -48,10 +48,6 @@ function configureContact(contact) {
         email.append(icon("external"));
         document.getElementById("contact-actions").append(email);
     }
-
-    const resume = document.getElementById("curriculo");
-    resume.querySelector("details").hidden = contact.resumeAvailable === true;
-    resume.querySelector("a[download]").hidden = contact.resumeAvailable !== true;
 }
 
 function animateSections() {

@@ -17,7 +17,7 @@ Edite `data/profile.json`. Os registros com `[PREENCHER]` ou `[CONFIRMAR]` são 
 | `projects` | Descrição, problema, solução, resultado, stack, código público (`github`), demo, download e imagens com legenda, texto alternativo e dimensões. Quando tiver uma nova captura, atualize `images` e defina `imagePending` como `false`. |
 | `cases` | Preencha todos os campos e pelo menos uma tecnologia em cada caso. A seção aparece ao completar o primeiro registro. Omita dados pessoais, nomes de clientes, IPs e credenciais. |
 | `education` | Nome oficial do curso, instituição, ano e situação. A seção aparece quando todos os campos forem confirmados. |
-| `contact` | E-mail público. Adicione `assets/Curriculo_Igor_Coutinho.pdf` e altere `resumeAvailable` para `true`. No `index.html`, transfira o atributo `hidden` do link de download para o `details` do currículo para habilitar o link também sem JavaScript. |
+| `contact` | E-mail público. Para disponibilizar o PDF pelo comando `resume` do terminal, adicione `assets/Curriculo_Igor_Coutinho.pdf` e altere `resumeAvailable` para `true`. |
 
 A apresentação, os links de contato, os cartões básicos de projetos, o resumo das experiências e da stack e a lista de certificados estão no `index.html` para acesso com JavaScript desativado. Ao alterar os resumos de projetos, experiências ou stack, atualize também os trechos equivalentes no HTML. Atualize certificados no HTML e no inventário `data/certificates.json`. Publique comprovantes somente após revisar dados pessoais e códigos de validação.
 

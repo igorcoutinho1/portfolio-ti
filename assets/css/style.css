@@ -75,8 +75,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 .header-inner {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    grid-template-areas: "brand menu resume" "nav nav nav";
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand menu" "nav nav";
     align-items: center;
     gap: 0 .55rem;
     min-height: 4.25rem;
@@ -106,9 +106,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .brand-mark .icon { width: 1.4rem; height: 1.4rem; }
 .menu-toggle { grid-area: menu; }
-.resume-nav { grid-area: resume; position: relative; }
-.resume-nav summary { list-style: none; }
-.resume-nav summary::-webkit-details-marker { display: none; }
 
 .site-nav {
     grid-area: nav;
@@ -160,20 +157,6 @@ img { display: block; max-width: 100%; height: auto; }
 .icon-button { width: 2.75rem; padding-inline: 0; }
 .text-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; font-size: .93rem; }
 .text-link:hover { color: var(--text); }
-.resume-link { font-size: .8rem; white-space: nowrap; padding-inline: .65rem; }
-
-.resume-note {
-    position: absolute;
-    inset: calc(100% + .5rem) 0 auto auto;
-    z-index: 1;
-    width: min(18rem, calc(100vw - 2 * var(--gutter)));
-    padding: .75rem .875rem;
-    background: var(--raised);
-    color: var(--text);
-    border: 1px solid var(--accent);
-    border-radius: .5rem;
-    font-size: .86rem;
-}
 
 .hero {
     position: relative;
