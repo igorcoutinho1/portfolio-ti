@@ -8,6 +8,23 @@ const panels = Array.from(form.querySelectorAll(".request-panel"));
 let submissionId;
 let mode;
 
+const previewTests = {
+    "telegram-test": {
+        channel: "telegram",
+        label: "Enviar teste ao Telegram ",
+        notice: "Prévia protegida. O teste envia um PDF fictício à conversa privada com o bot.",
+        pending: "Enviando um PDF fictício ao Telegram…",
+        error: "Não consegui confirmar o teste no Telegram."
+    },
+    "resend-test": {
+        channel: "resend",
+        label: "Enviar e-mail de teste ",
+        notice: "Prévia protegida. O teste envia um e-mail fictício ao endereço de destino configurado.",
+        pending: "Enviando um e-mail fictício pelo Resend…",
+        error: "Não consegui confirmar o teste no Resend."
+    }
+};
+
 for (const group of form.querySelectorAll("[data-required-group]")) {
     const inputs = Array.from(group.querySelectorAll("input"));
     const validate = () => inputs[0].setCustomValidity(inputs.some(input => input.checked) ? "" : "Selecione pelo menos uma opção neste grupo.");
@@ -31,19 +48,19 @@ function showResult(message, state) {
     status.focus();
 }
 
-async function sendTelegramTest() {
+async function sendPreviewTest(test) {
     button.disabled = true;
-    status.textContent = "Enviando um PDF fictício ao Telegram…";
+    status.textContent = test.pending;
     try {
         const response = await fetch(form.action, {
             method: "POST",
-            headers: { Accept: "application/json", "X-Contact-Test": "telegram" },
+            headers: { Accept: "application/json", "X-Contact-Test": test.channel },
             signal: AbortSignal.timeout(12_000)
         });
         const result = await response.json();
         showResult(result.message, response.ok ? "success" : "error");
     } catch {
-        showResult("Não consegui confirmar o teste no Telegram.", "error");
+        showResult(test.error, "error");
     } finally {
         button.disabled = false;
     }
@@ -54,21 +71,24 @@ fetch(form.action, { headers: { Accept: "application/json" }, signal: AbortSigna
     .then(result => {
         mode = result.mode;
         if (mode === "live") return;
-        if (mode === "telegram-test") {
+        const test = previewTests[mode];
+        if (test) {
             for (const panel of panels) panel.hidden = true;
             form.noValidate = true;
             document.getElementById("envio-aviso").hidden = true;
-            buttonLabel.textContent = "Enviar teste ao Telegram ";
-            notice.textContent = "Prévia protegida. O teste envia um PDF fictício à conversa privada com o bot.";
+            buttonLabel.textContent = test.label;
+            notice.textContent = test.notice;
             notice.hidden = false;
             return;
         }
         const setupMessages = {
-            "deployment-url": "Para testar o Telegram, abra o endereço específico da implantação de prévia.",
+            "deployment-url": "Para enviar o teste, abra o endereço específico da implantação de prévia.",
             "bot-token": "O teste do Telegram precisa do token do bot nas variáveis privadas da prévia.",
-            "private-chat": "O teste do Telegram precisa do ID numérico da conversa privada com o bot."
+            "private-chat": "O teste do Telegram precisa do ID numérico da conversa privada com o bot.",
+            "api-key": "O teste de e-mail precisa da chave do Resend nas variáveis privadas da prévia.",
+            "addresses": "Configure o remetente e o e-mail de destino nas variáveis privadas da prévia."
         };
-        notice.textContent = setupMessages[result.telegramSetup] ?? (mode === "preview"
+        notice.textContent = setupMessages[result.telegramSetup ?? result.resendSetup] ?? (mode === "preview"
             ? "Prévia para teste. Use dados fictícios. Nenhuma mensagem será enviada."
             : "O envio está indisponível. Você pode me chamar pelo LinkedIn.");
         notice.hidden = false;
@@ -77,8 +97,9 @@ fetch(form.action, { headers: { Accept: "application/json" }, signal: AbortSigna
 
 form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (mode === "telegram-test") {
-        await sendTelegramTest();
+    const test = previewTests[mode];
+    if (test) {
+        await sendPreviewTest(test);
         return;
     }
     if (mode === "unavailable") {

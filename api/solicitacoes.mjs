@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import {
     readDeliveryConfig, redis, requestPdf, requestText, sendEmail, sendTelegram, sendWhatsApp
 } from "../lib/contact-delivery.mjs";
@@ -117,10 +117,7 @@ function receipt(request, state, protocol) {
     return reply(request, 200, state, message, protocol);
 }
 
-async function testTelegram(request, config, origin) {
-    if (request.headers.get("origin") !== origin || request.headers.get("x-contact-test") !== "telegram") {
-        return reply(request, 403, "invalid", "Use o botão de teste da prévia protegida.");
-    }
+async function testTelegram(request, config) {
     const protocol = "IH-TESTE";
     try {
         const text = "Teste da integração do portfólio\n\nExemplo fictício de uma solicitação de suporte.";
@@ -132,10 +129,21 @@ async function testTelegram(request, config, origin) {
     }
 }
 
+async function testResend(request, config) {
+    const protocol = "IH-TESTE-EMAIL-" + randomUUID().slice(0, 8).toUpperCase();
+    const text = "Teste de envio do formulário do portfólio IH NOC.\n\nEsta é uma solicitação fictícia. Protocolo " + protocol + ".";
+    try {
+        await sendEmail(config, { email: "teste@example.com" }, text, protocol);
+        return reply(request, 200, "test-sent", "O Resend aceitou o teste. Procure pelo protocolo " + protocol + " na caixa de entrada.", protocol);
+    } catch {
+        return reply(request, 502, "error", "O Resend não confirmou o teste. Confira a chave e o e-mail de destino configurados para a prévia.");
+    }
+}
+
 export function GET(request) {
     const hostname = request ? new URL(request.url).hostname : undefined;
-    const { mode, telegramSetup } = readDeliveryConfig(process.env, hostname);
-    return Response.json({ mode, telegramSetup }, { headers: { "Cache-Control": "no-store" } });
+    const { mode, telegramSetup, resendSetup } = readDeliveryConfig(process.env, hostname);
+    return Response.json({ mode, telegramSetup, resendSetup }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request) {
@@ -146,7 +154,13 @@ export async function POST(request) {
         return reply(request, 403, "invalid", "Envie sua solicitação pela página do portfólio.");
     }
     const { mode, config } = readDeliveryConfig(process.env, url.hostname);
-    if (mode === "telegram-test") return testTelegram(request, config, url.origin);
+    const testChannel = { "telegram-test": "telegram", "resend-test": "resend" }[mode];
+    if (testChannel) {
+        if (origin !== url.origin || request.headers.get("x-contact-test") !== testChannel) {
+            return reply(request, 403, "invalid", "Use o botão de teste da prévia protegida.");
+        }
+        return testChannel === "telegram" ? testTelegram(request, config) : testResend(request, config);
+    }
     if (mode === "preview") {
         return reply(request, 200, "preview", "Este formulário está em prévia. Nenhuma mensagem foi enviada.");
     }

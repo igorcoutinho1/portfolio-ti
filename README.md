@@ -33,15 +33,21 @@ A página `/contato/` envia o formulário para `/api/solicitacoes`. Por padrão,
 | `CONTACT_TELEGRAM_TOKEN`, `CONTACT_TELEGRAM_CHAT_ID` | Token de um [bot do Telegram](https://core.telegram.org/bots/api#senddocument) e ID de um chat privado. Abra a conversa com o bot e use `/start` antes do primeiro envio. |
 | `CONTACT_WHATSAPP_TOKEN`, `CONTACT_WHATSAPP_PHONE_ID`, `CONTACT_WHATSAPP_TO`, `CONTACT_WHATSAPP_TEMPLATE` | Token da [API oficial do WhatsApp Business](https://developers.facebook.com/docs/whatsapp/cloud-api/), ID do número remetente, outro número como destinatário (com DDI e DDD, somente em dígitos) e nome do modelo aprovado. Use um modelo em `pt_BR` com cabeçalho **Documento (PDF)** e corpo fixo, sem variáveis (por exemplo, “Você recebeu uma nova solicitação do seu portfólio. Consulte o documento anexo.”). O destinatário deve autorizar o recebimento. `CONTACT_WHATSAPP_GRAPH_VERSION` permite configurar outra versão da Graph API. |
 | `CONTACT_REDIS_URL`, `CONTACT_REDIS_TOKEN` | URL REST e token do [Upstash Redis](https://upstash.com/docs/redis/features/restapi). Usado para limitar envios e evitar duplicidade. Os registros técnicos expiram em até 24 horas e não contêm o conteúdo do formulário. |
-| `CONTACT_DELIVERY` | Use `telegram-test` para enviar um PDF fictício na prévia protegida, ou `live` para habilitar envios reais após completar as integrações. |
+| `CONTACT_DELIVERY` | Use `telegram-test` ou `resend-test` para testar o canal na prévia protegida. Use `live` para habilitar envios reais após completar as integrações. |
 
 Use variáveis privadas do projeto, sem incluir tokens em arquivos públicos. Para testar a função localmente, instale dependências com `npm ci` e use `npx vercel dev`. Configure `VERCEL_ENV=preview` localmente para revisar o formulário em modo de teste. A entrega real envia o conteúdo no corpo do e-mail, com a captura opcional anexa, e em PDF no WhatsApp e no Telegram. O formulário informa quando o pedido chegou por e-mail e o envio aos outros canais ficou incompleto. Teste a entrega com dados fictícios nos seus próprios destinos antes de ativar em produção.
 
-### Testar o Telegram primeiro
+### Testar o Telegram
 
 1. Abra uma conversa privada com o bot e envie `/start`.
 2. Salve `CONTACT_TELEGRAM_TOKEN` e `CONTACT_TELEGRAM_CHAT_ID` como variáveis sensíveis. Restrinja as duas à prévia da branch `atualizacao-portfolio` e defina `CONTACT_DELIVERY=telegram-test` nessa mesma prévia.
 3. Gere uma nova prévia com autenticação da Vercel ativa. Abra `/contato/` no endereço específico da implantação e clique em **Enviar teste ao Telegram**. O bot recebe um PDF fictício gerado pelo servidor.
+
+### Testar o Resend
+
+1. Use uma conta Resend com o mesmo e-mail definido em `CONTACT_EMAIL_TO`. Gere uma chave com permissão **Sending access** e cadastre-a como `CONTACT_RESEND_API_KEY` sensível na prévia da branch `atualizacao-portfolio`.
+2. Defina `CONTACT_EMAIL_FROM=onboarding@resend.dev` e `CONTACT_DELIVERY=resend-test` nessa prévia. O remetente de teste envia para o e-mail da própria conta. Para o envio em produção, configure um remetente de domínio verificado.
+3. Gere uma nova prévia protegida. Abra `/contato/` no endereço específico da implantação e clique em **Enviar e-mail de teste**.
 
 ## Estatísticas de visita
 
