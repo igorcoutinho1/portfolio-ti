@@ -2,5 +2,218 @@
   "name": "Igor Herculano Coutinho",
   "role": "Analista de Suporte ERP",
   "location": "Marília, SP",
-  "about": "Com experiência consolidada em infraestrutura, redes e suporte ERP, atuo na sustentação de ambientes críticos e na resolução de problemas complexos. Sou focado em otimizar processos operacionais através de automação com Python e garantir a estabilidade dos sistemas por meio de um monitoramento proativo com ferramentas como Zabbix e Grafana. Busco sempre aliar segurança da informação com alta disponibilidade."
+  "about": "Atuei no suporte a sistemas ERP, fiz ajustes pontuais com SQL e trabalhei com manutenção de computadores e redes locais. Desenvolvo projetos de monitoramento web e diagnóstico de redes.",
+  "contact": {
+    "email": "[PREENCHER: e-mail para publicação]",
+    "resumeAvailable": false
+  },
+  "areas": ["ERP", "SQL", "Redes", "Servidores", "Monitoramento", "Automação", "Hardware"],
+  "timeline": [
+    {
+      "role": "Analista de Suporte ERP",
+      "company": "Fábrica de Códigos",
+      "period": "jul/2026 – nov/2026",
+      "start": "2026-07",
+      "end": "2026-11",
+      "tasks": [
+        "Atendi clientes do ERP Sysemp, da triagem ao diagnóstico e à resolução de problemas.",
+        "Fiz ajustes pontuais com SQL no banco de dados do ERP.",
+        "Orientei usuários nas rotinas de uso do sistema.",
+        "[PREENCHER: problemas recorrentes e rotinas atendidas]",
+        "[PREENCHER: atendimento remoto e ferramenta de chamados]"
+      ],
+      "environment": [
+        { "name": "Sysemp (ERP)", "areas": ["ERP"] },
+        { "name": "SQL", "areas": ["SQL"] },
+        { "name": "[PREENCHER: SGBD]", "areas": ["SQL"] },
+        { "name": "[PREENCHER: ferramenta de acesso remoto e plataforma de chamados]", "areas": ["ERP"] }
+      ],
+      "areas": ["ERP", "SQL"]
+    },
+    {
+      "role": "Analista de Suporte N1/N2",
+      "company": "Faculdade Bookplay",
+      "period": "dez/2023 – jun/2026",
+      "start": "2023-12",
+      "end": "2026-06",
+      "tasks": [
+        "Prestei suporte técnico de primeiro e segundo nível.",
+        "[PREENCHER: tipos de chamados e ferramenta usada]",
+        "[PREENCHER: rotinas de redes e servidores, incluindo Active Directory se aplicável]",
+        "[PREENCHER: itens monitorados e ferramentas efetivamente usadas]",
+        "[PREENCHER: rotinas de segurança e LGPD]"
+      ],
+      "environment": [
+        { "name": "[PREENCHER: ambiente técnico efetivamente usado]", "areas": [] }
+      ],
+      "areas": ["[PREENCHER: áreas confirmadas]"]
+    },
+    {
+      "role": "Auxiliar de Suporte Técnico",
+      "company": "Winfood",
+      "period": "abr/2023 – dez/2023",
+      "start": "2023-04",
+      "end": "2023-12",
+      "tasks": [
+        "Dei suporte técnico aos sistemas Winfood e Winfood Touch.",
+        "Trabalhei com MySQL no suporte ao sistema.",
+        "[PREENCHER: tipos de atendimento, instalações e rotinas de infraestrutura]"
+      ],
+      "environment": [
+        { "name": "Winfood (ERP)", "areas": ["ERP"] },
+        { "name": "Winfood Touch", "areas": ["ERP"] },
+        { "name": "MySQL", "areas": ["SQL"] },
+        { "name": "[PREENCHER: outras ferramentas]", "areas": [] }
+      ],
+      "areas": ["ERP", "SQL"]
+    },
+    {
+      "role": "Fundador e técnico",
+      "company": "Igor Tech Informática",
+      "period": "jan/2019 – mar/2023",
+      "start": "2019-01",
+      "end": "2023-03",
+      "tasks": [
+        "Realizei manutenção e montagem de computadores, formatação e instalação de sistemas operacionais.",
+        "Instalei e configurei redes locais.",
+        "Prestei suporte remoto.",
+        "Emiti ordens de serviço para órgãos públicos e empresas.",
+        "[PREENCHER: detalhes sobre as instalações de rede e o suporte remoto]"
+      ],
+      "environment": [
+        { "name": "Hardware", "areas": ["Hardware"] },
+        { "name": "Windows", "areas": ["Hardware"] },
+        { "name": "Redes locais", "areas": ["Redes"] },
+        { "name": "Suporte remoto", "areas": [] },
+        { "name": "[PREENCHER: ferramenta de acesso remoto e sistemas operacionais usados]", "areas": [] }
+      ],
+      "areas": ["Hardware", "Redes"],
+      "clientNames": "[CONFIRMAR: autorização para citar clientes]"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Suporte ERP",
+      "skills": [
+        { "name": "Sysemp", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
+        { "name": "Winfood e Winfood Touch", "context": "Winfood", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Banco de dados e SQL",
+      "skills": [
+        { "name": "SQL", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
+        { "name": "MySQL", "context": "Winfood", "level": "[PREENCHER nível]" },
+        { "name": "[PREENCHER: outros SGBDs]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Redes",
+      "skills": [
+        { "name": "Redes locais", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" },
+        { "name": "[PREENCHER: protocolos, ferramentas e tecnologias de redes]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Servidores e infraestrutura",
+      "skills": [
+        { "name": "Active Directory", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
+        { "name": "[PREENCHER: sistemas de servidor, virtualização e backup]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Monitoramento",
+      "skills": [
+        { "name": "Zabbix", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
+        { "name": "Grafana", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Automação e programação",
+      "skills": [
+        { "name": "Python", "context": "Network Diagnostic Suite", "level": "[PREENCHER nível]" },
+        { "name": "JavaScript", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Segurança da informação",
+      "skills": [
+        { "name": "LGPD", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
+        { "name": "[PREENCHER: outras tecnologias e práticas]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    }
+  ],
+  "education": {
+    "institution": "Cisco Networking Academy",
+    "year": "2026",
+    "course": "[CONFIRMAR: nome oficial do curso]",
+    "status": "[CONFIRMAR: situação do curso]"
+  },
+  "cases": [
+    {
+      "title": "[PREENCHER: título do caso de suporte ERP]",
+      "symptom": "[PREENCHER: sintoma]",
+      "diagnosis": "[PREENCHER: diagnóstico]",
+      "rootCause": "[PREENCHER: causa raiz]",
+      "solution": "[PREENCHER: solução]",
+      "result": "[PREENCHER: resultado observado]",
+      "technologies": ["[PREENCHER: tecnologias]"]
+    },
+    {
+      "title": "[PREENCHER: título do caso de redes]",
+      "symptom": "[PREENCHER: sintoma]",
+      "diagnosis": "[PREENCHER: diagnóstico]",
+      "rootCause": "[PREENCHER: causa raiz]",
+      "solution": "[PREENCHER: solução]",
+      "result": "[PREENCHER: resultado observado]",
+      "technologies": ["[PREENCHER: tecnologias]"]
+    },
+    {
+      "title": "[PREENCHER: título do caso de SQL]",
+      "symptom": "[PREENCHER: sintoma]",
+      "diagnosis": "[PREENCHER: diagnóstico]",
+      "rootCause": "[PREENCHER: causa raiz]",
+      "solution": "[PREENCHER: solução]",
+      "result": "[PREENCHER: resultado observado]",
+      "technologies": ["[PREENCHER: tecnologias]"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "webpulse",
+      "title": "WebPulse",
+      "type": "Monitoramento web",
+      "description": "Criei um painel para acompanhar a disponibilidade e a latência de sites.",
+      "problem": "[PREENCHER: problema e público]",
+      "solution": "Reuni o monitoramento de sites e a verificação de links em uma interface web.",
+      "result": "[PREENCHER: resultado ou aprendizado]",
+      "technologies": ["[PREENCHER: stack confirmada]"],
+      "github": "[PREENCHER: URL pública do repositório]",
+      "demo": "[PREENCHER: URL da demo ativa]",
+      "demoStatus": "Demo indisponível",
+      "imagePending": true,
+      "images": [
+        { "src": "assets/images/projects/webpulse/webpulse-arquivo.webp", "alt": "Painel do WebPulse com cartões de disponibilidade e latência de sites", "width": 1260, "height": 580, "label": "Captura arquivada" },
+        { "src": "assets/images/projects/webpulse/webpulse-detalhe.webp", "alt": "Recorte da captura com os cartões de monitoramento do WebPulse", "width": 1646, "height": 541, "label": "Detalhe da captura arquivada" }
+      ]
+    },
+    {
+      "id": "network-diagnostic-suite",
+      "title": "Network Diagnostic Suite",
+      "type": "Aplicativo desktop",
+      "description": "Desenvolvi um aplicativo em Python que reúne testes de conectividade e diagnóstico de rede no Windows.",
+      "problem": "Consultar conectividade e DNS pode exigir vários comandos e ferramentas.",
+      "solution": "Reuni ping, traceroute, consultas DNS e diagnóstico de Wi-Fi em uma interface gráfica.",
+      "result": "O aplicativo exporta resultados em TXT, CSV e PDF.",
+      "technologies": ["Python", "[PREENCHER: biblioteca da interface e demais dependências]"],
+      "github": "https://github.com/igorcoutinho1/Network-Diagnostic-Suite",
+      "release": "https://github.com/igorcoutinho1/Network-Diagnostic-Suite/releases/latest",
+      "demo": "",
+      "imagePending": true,
+      "images": [
+        { "src": "assets/images/projects/network-diagnostic-suite/painel.webp", "alt": "Tela de visão geral do Network Diagnostic Suite no Windows", "width": 1260, "height": 703, "label": "Captura do aplicativo" },
+        { "src": "assets/images/projects/network-diagnostic-suite/painel-detalhe.webp", "alt": "Recorte dos gráficos da tela de visão geral do Network Diagnostic Suite", "width": 1330, "height": 604, "label": "Detalhe da captura" }
+      ]
+    }
+  ]
 }

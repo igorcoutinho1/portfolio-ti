@@ -1,60 +1,41 @@
-/**
- * skills.js
- * Gerencia a renderização das habilidades com barras de progresso animadas
- */
+import { element, hasValue } from "./renderer.js";
 
-async function loadSkills() {
-    const container = document.getElementById("skills-container"); 
-    
-    if (!container) {
-        console.error("Erro: ID 'skills-container' não encontrado no index.html.");
-        return;
+const levels = ["Básico", "Intermediário", "Avançado"];
+
+function stackCard(group, index) {
+    const skills = group.skills.filter(skill => hasValue(skill.name));
+    const hasContext = skills.some(skill => hasValue(skill.context));
+    const hasLevel = skills.some(skill => levels.includes(skill.level));
+
+    const article = element("article", "stack-card");
+    const title = element("h3", "", group.category);
+    title.id = "stack-area-" + index;
+    const table = element("table", "stack-table");
+    table.setAttribute("aria-labelledby", title.id);
+    const head = table.createTHead().insertRow();
+    const columns = ["Tecnologia"];
+    if (hasContext) columns.push("Onde usei");
+    if (hasLevel) columns.push("Nível");
+    for (const column of columns) {
+        const header = element("th", "meta", column);
+        header.scope = "col";
+        head.append(header);
+    }
+    const body = table.createTBody();
+    for (const skill of skills) {
+        const row = body.insertRow();
+        const name = element("th", "", skill.name);
+        name.scope = "row";
+        row.append(name);
+        if (hasContext) row.append(element("td", "", skill.context));
+        if (hasLevel) row.append(element("td", "", levels.includes(skill.level) ? skill.level : ""));
     }
 
-    const skillsData = portfolio.skills;
-
-    if (!skillsData || skillsData.length === 0) return;
-
-    // Atualizado com os nomes corretos das variáveis do seu CSS (--primary e --success)
-    container.innerHTML = skillsData.map(categoryData => `
-        <div class="skills-category" style="margin-bottom: 2.5rem;">
-            <h3 style="color: var(--primary); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
-                <i data-lucide="terminal"></i>
-                ${categoryData.category}
-            </h3>
-            
-            <div class="skills-list" style="display: flex; flex-direction: column; gap: 1.2rem;">
-                ${categoryData.skills.map(skill => `
-                    <div class="skill-item">
-                        <div class="skill-info" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                            <span class="skill-name" style="font-weight: bold;">${skill.name}</span>
-                            <span class="skill-percentage" style="color: var(--success);">${skill.level}%</span>
-                        </div>
-                        <div class="progress-bar-bg" style="background: #2a2a2a; border-radius: 4px; height: 10px; width: 100%; overflow: hidden;">
-                            <div class="progress-bar-fill" data-level="${skill.level}" style="background: var(--success); height: 100%; width: 0%; transition: width 1.5s ease-in-out;"></div>
-                        </div>
-                    </div>
-                `).join("")}
-            </div>
-        </div>
-    `).join("");
-
-    setTimeout(() => {
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-    }, 100);
-
-    animateProgressBars();
+    article.append(title, table);
+    return article;
 }
 
-function animateProgressBars() {
-    const progressBars = document.querySelectorAll('.progress-bar-fill');
-    
-    setTimeout(() => {
-        progressBars.forEach(bar => {
-            const level = bar.getAttribute('data-level');
-            bar.style.width = level + '%';
-        });
-    }, 300);
+export function renderSkills(groups) {
+    const confirmed = groups.filter(group => hasValue(group.category) && group.skills.some(skill => hasValue(skill.name)));
+    if (confirmed.length) document.getElementById("skills-container").replaceChildren(...confirmed.map(stackCard));
 }

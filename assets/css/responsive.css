@@ -1,244 +1,35 @@
-/* ==========================================================
-   RESPONSIVE.CSS
-   ========================================================== */
-
-/* ===========================
-   NOTEBOOKS
-=========================== */
-
-@media (max-width: 1400px){
-
-    .hero-wrapper{
-        grid-template-columns:320px 1fr;
-        gap:30px;
-    }
-
-    .profile-image{
-        width:200px;
-        height:200px;
-    }
-
+@media (max-width: 47.99rem) {
+    .site-header[data-menu-ready] .site-nav:not([data-open]) { display: none; }
+    .site-nav { padding-block: .25rem .5rem; }
 }
-
-/* ===========================
-   TABLETS
-=========================== */
-
-@media (max-width: 1100px){
-
-    .sidebar{
-        width:85px;
-    }
-
-    .sidebar-logo h2,
-    .sidebar-logo span,
-    .sidebar-footer,
-    .sidebar-menu span{
-        display:none;
-    }
-
-    .main-content{
-        margin-left:85px;
-    }
-
-    .hero-wrapper{
-
-        grid-template-columns:1fr;
-
-        gap:40px;
-
-        padding-top:40px;
-
-    }
-
-    .hero-profile{
-
-        max-width:700px;
-
-        margin:auto;
-
-    }
-
-    .terminal{
-
-        height:500px;
-
-    }
-
+@media (max-width: 40rem) {
+    .hero::after { background: linear-gradient(90deg, #101111f5, #101111b8 62%, #10111185), linear-gradient(0deg, #101111, transparent 55%); }
+    .contact::after { background: #101111cd; }
+    .stack-table :is(th, td) { padding-inline: .24rem; }
 }
-
-/* ===========================
-   CELULAR
-=========================== */
-
-@media (max-width:768px){
-
-    body{
-
-        overflow-x:hidden;
-
-    }
-
-    .sidebar{
-
-        left:-260px;
-
-        width:260px;
-
-        transition:.35s;
-
-        z-index:9999;
-
-    }
-
-    .sidebar.active{
-
-        left:0;
-
-    }
-
-    .main-content{
-
-        margin-left:0;
-
-    }
-
-    .hero-wrapper{
-
-        grid-template-columns:1fr;
-
-        width:95%;
-
-    }
-
-    .hero-profile{
-
-        padding:25px;
-
-    }
-
-    .profile-image{
-
-        width:170px;
-
-        height:170px;
-
-    }
-
-    .hero-buttons{
-
-        flex-direction:column;
-
-    }
-
-    .hero-buttons a{
-
-        width:100%;
-
-        text-align:center;
-
-    }
-
-    .terminal{
-
-        height:420px;
-
-    }
-
-    section{
-
-        padding:70px 20px;
-
-    }
-
-    h2{
-
-        font-size:2rem !important;
-
-    }
-
+@media (min-width: 36rem) {
+    .practice-grid, .stack-grid, .case-grid, .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about { grid-template-columns: minmax(9rem, 15.5rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); }
+    .terminal-form { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .terminal-form label { grid-column: auto; }
 }
-
-/* ===========================
-   CELULAR PEQUENO
-=========================== */
-
-@media (max-width:480px){
-
-    .profile-image{
-
-        width:140px;
-
-        height:140px;
-
-    }
-
-    .hero-profile h1{
-
-        font-size:2rem;
-
-    }
-
-    .job-title{
-
-        font-size:1rem;
-
-    }
-
-    .hero-description{
-
-        font-size:.95rem;
-
-    }
-
-    .terminal{
-
-        height:360px;
-
-    }
-
-    #terminal-content{
-
-        font-size:13px;
-
-        padding:15px;
-
-    }
-
+@media (min-width: 48rem) {
+    :root { --gutter: 2.25rem; }
+    .header-inner { grid-template-columns: 1fr auto 1fr; grid-template-areas: "brand nav resume"; }
+    .site-nav { column-gap: clamp(.75rem, 2.1vw, 1.8rem); }
+    .resume-nav { justify-self: end; }
+    .resume-link { font-size: .88rem; }
+    .menu-toggle { display: none; }
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+    .timeline-entry { grid-template-columns: 11rem minmax(0, 1fr); padding: 1.15rem; }
+    .timeline { padding-inline-start: 1.4rem; }
+    .timeline-entry::before { inset-inline-start: calc(-1.4rem - .27rem); }
+    .certificate-list li { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) 8.2rem; align-items: baseline; }
+    .certificate-list .meta { justify-self: end; }
+    .dialog-body { padding: 1.35rem; }
 }
-/* ===========================
-   CORREÇÕES DE GRID E CERTIFICADOS - MOBILE
-=========================== */
-@media (max-width: 768px) {
-    /* Força os grids a ficarem em coluna única centralizada */
-    .dynamic-grid,
-    .certificates-grid,
-    .dashboard-grid {
-        grid-template-columns: 1fr !important;
-        width: 100%;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .cert-mini-card {
-        max-height: 115px; /* Altura um pouquinho maior no celular pois telas estreitas quebram mais linhas */
-        padding: 15px;
-    }
-
-    /* Permite que textos longos quebrem linha para não vazar da tela */
-    .cert-title-group h3, 
-    .cert-title-group p {
-        white-space: normal;
-        text-align: left;
-    }
-
-    /* Centraliza o conteúdo revelado (foto e descrição) */
-    .cert-expanded-content {
-        text-align: center;
-    }
-
-    /* Reduz um pouco o tamanho máximo da imagem no celular */
-    .cert-full-image {
-        max-height: 180px; 
-    }
+@media (min-width: 66rem) {
+    .practice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stack-grid, .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hero-description { font-size: 1.12rem; }
 }
