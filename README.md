@@ -1,0 +1,41 @@
+# IH NOC · Portfólio de Igor Coutinho
+
+Portfólio de TI em português do Brasil, com experiência em suporte ERP, SQL, redes e infraestrutura. O site usa HTML, CSS e JavaScript puros e é servido pela Vercel sem etapa de build. [Abrir o portfólio](https://igorcoutinho.vercel.app/)
+
+## Rodar localmente
+
+Na raiz do repositório, execute `python -m http.server 3000` e abra [localhost:3000](http://localhost:3000/). O navegador usa HTTP para carregar os módulos e o JSON.
+
+## Atualizar o conteúdo
+
+Edite `data/profile.json`. Os registros com `[PREENCHER]` ou `[CONFIRMAR]` são omitidos da página. Use datas no formato `AAAA-MM` e níveis `Básico`, `Intermediário` ou `Avançado` somente quando confirmados.
+
+| Campo | O que editar |
+| --- | --- |
+| `timeline` | Empresa, cargo, período, atividades, tecnologias e áreas. Use as mesmas tags em `areas` e `environment[].areas` para ligar a experiência e os chips ao filtro. |
+| `skills` | Tecnologias por área, local de uso (`context`) e nível (`level`). |
+| `projects` | Descrição, problema, solução, resultado, stack, código público (`github`), demo, download e imagens com legenda, texto alternativo e dimensões. Quando tiver uma nova captura, atualize `images` e defina `imagePending` como `false`. |
+| `cases` | Preencha todos os campos e pelo menos uma tecnologia em cada caso. A seção aparece ao completar o primeiro registro. Omita dados pessoais, nomes de clientes, IPs e credenciais. |
+| `education` | Nome oficial do curso, instituição, ano e situação. A seção aparece quando todos os campos forem confirmados. |
+| `contact` | E-mail público. Adicione `assets/Curriculo_Igor_Coutinho.pdf` e altere `resumeAvailable` para `true`. No `index.html`, transfira o atributo `hidden` do link de download para o `details` do currículo para habilitar o link também sem JavaScript. |
+
+A apresentação, os links de contato, os cartões básicos de projetos, o resumo das experiências e da stack e a lista de certificados estão no `index.html` para acesso com JavaScript desativado. Ao alterar os resumos de projetos, experiências ou stack, atualize também os trechos equivalentes no HTML. Atualize certificados no HTML e no inventário `data/certificates.json`. Publique comprovantes somente após revisar dados pessoais e códigos de validação.
+
+## Gerar capturas dos projetos
+
+```sh
+pip install playwright pillow
+playwright install chromium
+python scripts/gerar-prints.py
+```
+
+Configure `SITES` em `scripts/gerar-prints.py` com os endereços das demos. O Chromium captura a página inicial em 1440 × 900 e salva `assets/images/projects/<slug>/<slug>-01.png` e o equivalente em WebP. Em caso de falha, o script termina com um código de erro e preserva a captura existente. Para usar o Chromium instalado no sistema, execute `CHROMIUM_EXECUTABLE=/usr/bin/chromium python scripts/gerar-prints.py`.
+
+Para projetos desktop, use capturas do repositório do aplicativo. O Network Diagnostic Suite usa a captura já versionada neste portfólio. A galeria de cada projeto identifica os recortes de uma captura existente. Com a demo do WebPulse disponível, substitua a imagem arquivada pela nova captura e atualize o link em `data/profile.json`.
+
+## Créditos das imagens
+
+- Corredor de racks e fundo da imagem de compartilhamento por **Taylor Vick**, via Unsplash. [Foto](https://unsplash.com/photos/M5tzZtFCOfs) · [URL otimizada](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80)
+- Código na seção de contato por **Luca Bravo**, via Unsplash. [Foto](https://unsplash.com/photos/XJXWbfSo2f0) · [URL otimizada](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80)
+- Ilustração de perfil e capturas autênticas dos projetos reaproveitadas dos arquivos do portfólio.
+- Fonte Geist distribuída sob a SIL Open Font License. [Licença](assets/fonts/OFL.txt)
