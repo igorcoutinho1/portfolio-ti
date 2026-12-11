@@ -1,6 +1,6 @@
 # IH NOC · Portfólio de Igor Coutinho
 
-Portfólio de TI em português do Brasil, com experiência em suporte ERP, SQL, redes e infraestrutura. O site usa HTML, CSS e JavaScript puros e é servido pela Vercel sem etapa de build. [Abrir o portfólio](https://igorcoutinho.vercel.app/)
+Portfólio de TI em português do Brasil, com experiência em suporte ERP, SQL, redes e infraestrutura. O front-end usa HTML, CSS e JavaScript puros. Uma função na Vercel processa as solicitações de contato. [Abrir o portfólio](https://igorcoutinho.vercel.app/)
 
 ## Rodar localmente
 
@@ -22,6 +22,20 @@ Edite `data/profile.json`. Os registros com `[PREENCHER]` ou `[CONFIRMAR]` são 
 A apresentação, os links de contato, os cartões básicos de projetos, o resumo das experiências e da stack e a lista de certificados estão no `index.html` para acesso com JavaScript desativado. O seletor usa `projects` para carregar a imagem e os detalhes do projeto escolhido. Ao alterar os resumos de projetos, experiências ou stack, atualize também os trechos equivalentes no HTML.
 
 Atualize os certificados e os cursos no HTML e no inventário `data/certificates.json`. Registre certificados com data e carga horária quando constarem no comprovante. Para cursos, use a categoria `formacao` e indique o período com `start` e `end` no formato `AAAA-MM`. Publique comprovantes somente após revisar dados pessoais e códigos de validação.
+
+## Contato e entrega de solicitações
+
+A página `/contato/` envia o formulário para `/api/solicitacoes`. O formulário em prévias da Vercel permite validar os campos com dados fictícios sem disparar mensagens. Em produção, o envio só fica ativo após configurar as integrações na Vercel. A política publicada em `/privacidade/` descreve os dados, as finalidades e os canais usados. Revise a política antes de ativar a entrega e ao trocar de provedor.
+
+| Variáveis do servidor | Configuração |
+| --- | --- |
+| `CONTACT_RESEND_API_KEY`, `CONTACT_EMAIL_FROM`, `CONTACT_EMAIL_TO` | Chave do [Resend](https://resend.com/docs/api-reference/emails/send-email), remetente de domínio verificado e e-mail de destino. Os pedidos incluem o endereço do visitante em `Reply-To`. |
+| `CONTACT_TELEGRAM_TOKEN`, `CONTACT_TELEGRAM_CHAT_ID` | Token de um [bot do Telegram](https://core.telegram.org/bots/api#senddocument) e ID de um chat privado. Abra a conversa com o bot e use `/start` antes do primeiro envio. |
+| `CONTACT_WHATSAPP_TOKEN`, `CONTACT_WHATSAPP_PHONE_ID`, `CONTACT_WHATSAPP_TO`, `CONTACT_WHATSAPP_TEMPLATE` | Token da [API oficial do WhatsApp Business](https://developers.facebook.com/docs/whatsapp/cloud-api/), ID do número remetente, outro número como destinatário (com DDI e DDD, somente em dígitos) e nome do modelo aprovado. Use um modelo em `pt_BR` com cabeçalho **Documento (PDF)** e corpo fixo, sem variáveis (por exemplo, “Você recebeu uma nova solicitação do seu portfólio. Consulte o documento anexo.”). O destinatário deve autorizar o recebimento. `CONTACT_WHATSAPP_GRAPH_VERSION` permite configurar outra versão da Graph API. |
+| `CONTACT_REDIS_URL`, `CONTACT_REDIS_TOKEN` | URL REST e token do [Upstash Redis](https://upstash.com/docs/redis/features/restapi). Usado para limitar envios e evitar duplicidade. Os registros técnicos expiram em até 24 horas e não contêm o conteúdo do formulário. |
+| `CONTACT_DELIVERY` | Defina como `live` no ambiente em que deseja habilitar envios reais depois de completar as demais variáveis. |
+
+Use variáveis privadas do projeto, sem incluir tokens em arquivos públicos. Para testar a função localmente, instale dependências com `npm ci` e use `npx vercel dev`. Configure `VERCEL_ENV=preview` localmente para revisar o formulário em modo de teste. A entrega real envia o conteúdo no corpo do e-mail, com a captura opcional anexa, e em PDF no WhatsApp e no Telegram. O formulário informa quando o pedido chegou por e-mail e o envio aos outros canais ficou incompleto. Teste a entrega com dados fictícios nos seus próprios destinos antes de ativar em produção.
 
 ## Gerar capturas dos projetos
 
