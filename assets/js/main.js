@@ -95,7 +95,7 @@ if (portfolio) {
     if (hasValue(portfolio.about)) document.getElementById("about-content").textContent = portfolio.about;
     renderProjects(portfolio.projects ?? []);
     renderTimeline(portfolio.timeline ?? [], portfolio.areas ?? []);
-    renderSkills(portfolio.skills ?? []);
+    renderSkills(portfolio.skills ?? [], portfolio.timeline ?? [], portfolio.projects ?? []);
     renderCases(portfolio.cases ?? []);
     renderEducation(portfolio.education);
     initTerminal(portfolio);

@@ -12,8 +12,8 @@ Edite `data/profile.json`. Os registros com `[PREENCHER]` ou `[CONFIRMAR]` são 
 
 | Campo | O que editar |
 | --- | --- |
-| `timeline` | Empresa, cargo, período, atividades, tecnologias e áreas. Use as mesmas tags em `areas` e `environment[].areas` para ligar a experiência e os chips ao filtro. |
-| `skills` | Tecnologias por área, local de uso (`context`) e nível (`level`). |
+| `timeline` | Empresa, cargo, período, atividades, ambiente técnico e competências aplicadas. Use um `id` único por experiência e as mesmas tags em `areas`, `environment[].areas` e `competencies[].areas` para ligar os chips ao filtro. |
+| `skills` | Tecnologias por área, local de uso (`context`) e nível (`level`). Quando o contexto tem o mesmo nome de uma empresa ou projeto cadastrado, o card cria um atalho para esse registro. |
 | `projects` | Descrição, problema, solução, resultado, stack, código público (`github`), demo, download e imagens com legenda, texto alternativo e dimensões. Quando tiver uma nova captura, atualize `images` e defina `imagePending` como `false`. |
 | `cases` | Preencha todos os campos e pelo menos uma tecnologia em cada caso. A seção aparece ao completar o primeiro registro. Omita dados pessoais, nomes de clientes, IPs e credenciais. |
 | `education` | Nome oficial do curso, instituição, ano e situação. A seção aparece quando todos os campos forem confirmados. |
@@ -40,4 +40,5 @@ Para projetos desktop, use capturas do repositório do aplicativo. O Network Dia
 - Corredor de racks e fundo da imagem de compartilhamento por **Taylor Vick**, via Unsplash. [Foto](https://unsplash.com/photos/M5tzZtFCOfs) · [URL otimizada](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80)
 - Código na seção de contato por **Luca Bravo**, via Unsplash. [Foto](https://unsplash.com/photos/XJXWbfSo2f0) · [URL otimizada](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80)
 - Ilustração de perfil e capturas arquivadas reaproveitadas dos arquivos do portfólio. A captura atual do WebPulse veio da [demo pública](https://webpulsenetwork.vercel.app/).
+- Logotipos de empresas fornecidos com os dados das experiências. [Fábrica de Códigos](https://www.linkedin.com/company/10954397/) · [Faculdade Bookplay](https://www.linkedin.com/school/83517683/)
 - Fonte Geist distribuída sob a SIL Open Font License. [Licença](assets/fonts/OFL.txt)

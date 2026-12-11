@@ -15,6 +15,30 @@ function period(entry) {
     return label;
 }
 
+function companyHeading(entry) {
+    const heading = element("div", "timeline-heading");
+    const mark = element("span", "timeline-identity", entry.initials);
+    mark.setAttribute("aria-hidden", "true");
+    if (hasValue(entry.logo) && entry.logo.startsWith("assets/images/companies/")) {
+        const logo = element("img");
+        logo.src = entry.logo;
+        logo.alt = "";
+        logo.width = 100;
+        logo.height = 100;
+        logo.loading = "lazy";
+        logo.decoding = "async";
+        mark.replaceChildren(logo);
+    }
+
+    const details = element("div");
+    const context = [entry.employment, entry.location, entry.workMode].filter(hasValue).join(" · ");
+    details.append(element("h3", "", entry.role), element("p", "company", entry.company));
+    if (context) details.append(element("p", "meta", context));
+    if (mark.childNodes.length) heading.append(mark);
+    heading.append(details);
+    return heading;
+}
+
 export function renderTimeline(entries, areas) {
     const timeline = document.getElementById("timeline-container");
     const controls = document.getElementById("experience-filters");
@@ -24,8 +48,12 @@ export function renderTimeline(entries, areas) {
 
     const items = records.map(entry => {
         const item = element("li", "timeline-entry");
+        if (hasValue(entry.id)) {
+            item.id = entry.id;
+            item.tabIndex = -1;
+        }
         const content = element("div");
-        content.append(element("h3", "", entry.role), element("p", "company", entry.company));
+        content.append(companyHeading(entry));
 
         const bullets = (entry.tasks ?? []).filter(hasValue).map(task => element("li", "", task));
         if (bullets.length) {
@@ -36,7 +64,15 @@ export function renderTimeline(entries, areas) {
 
         const technologies = chips(entry.environment ?? []);
         if (technologies.childElementCount) content.append(element("h4", "", "Ambiente técnico"), technologies);
-        item.append(period(entry), content);
+        const competencies = chips(entry.competencies ?? []);
+        if (competencies.childElementCount) {
+            competencies.classList.add("competency-chips");
+            content.append(element("h4", "", "Competências aplicadas"), competencies);
+        }
+        const time = element("div", "timeline-period");
+        time.append(period(entry));
+        if (hasValue(entry.duration)) time.append(element("p", "meta timeline-duration", entry.duration));
+        item.append(time, content);
         return item;
     });
     timeline.replaceChildren(...items);
@@ -74,4 +110,11 @@ export function renderTimeline(entries, areas) {
     });
     controls.replaceChildren(...filters);
     controls.hidden = false;
+
+    document.getElementById("skills-container").addEventListener("click", event => {
+        const link = event.target.closest("a.stack-context");
+        if (!link) return;
+        const entry = document.getElementById(link.hash.slice(1));
+        if (entry?.hidden && timeline.contains(entry)) selectArea("");
+    });
 }

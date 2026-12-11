@@ -5,7 +5,6 @@
 @media (max-width: 40rem) {
     .hero::after { background: linear-gradient(90deg, #101111f5, #101111b8 62%, #10111185), linear-gradient(0deg, #101111, transparent 55%); }
     .contact::after { background: #101111cd; }
-    .stack-table :is(th, td) { padding-inline: .24rem; }
 }
 @media (min-width: 36rem) {
     .practice-grid, .stack-grid, .case-grid, .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -21,6 +20,7 @@
     .menu-toggle { display: none; }
     .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
     .timeline-entry { grid-template-columns: 11rem minmax(0, 1fr); padding: 1.15rem; }
+    .timeline-period { flex-direction: column; }
     .timeline { padding-inline-start: 1.4rem; }
     .timeline-entry::before { inset-inline-start: calc(-1.4rem - .27rem); }
     .certificate-list li { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) 10.2rem; align-items: baseline; }
@@ -40,7 +40,9 @@
 @media (min-width: 66rem) {
     .practice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .stack-grid, .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hero-description { font-size: 1.12rem; }
+}
+@media (min-width: 73rem) {
+    .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 84rem) and (min-height: 40rem) {
     .dock { inset-block: 50% auto; translate: 0 -50%; }

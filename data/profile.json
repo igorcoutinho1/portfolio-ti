@@ -1,6 +1,6 @@
 {
   "name": "Igor Herculano Coutinho",
-  "role": "Analista de Suporte ERP",
+  "role": "Analista de Suporte ERP e Infraestrutura",
   "location": "Marília, SP",
   "about": "Trabalho com suporte ERP e infraestrutura de TI. Investiguei incidentes em sistemas ERP e fiz consultas e ajustes pontuais com SQL em PostgreSQL. Também prestei suporte N1/N2 a usuários e cuidei de redes, computadores e sistemas de câmeras em ambientes com mais de 150 usuários.",
   "contact": {
@@ -28,13 +28,53 @@
         { "name": "PostgreSQL", "areas": ["SQL"] },
         { "name": "[PREENCHER: ferramenta de acesso remoto e plataforma de chamados]", "areas": ["ERP"] }
       ],
-      "areas": ["ERP", "SQL"]
+      "areas": ["ERP", "SQL"],
+      "id": "experiencia-fabrica-de-codigos",
+      "initials": "FC",
+      "logo": "assets/images/companies/fabrica-de-codigos.webp",
+      "employment": "Tempo integral",
+      "location": "Marília, SP",
+      "duration": "5 meses",
+      "competencies": [
+        { "name": "Diagnóstico de incidentes", "areas": ["ERP"] },
+        { "name": "Suporte técnico a usuários", "areas": ["ERP"] },
+        { "name": "Consultas e ajustes no banco", "areas": ["SQL"] }
+      ]
     },
     {
-      "role": "Analista de Suporte N1/N2",
+      "id": "experiencia-projetos-pessoais",
+      "role": "Desenvolvedor Web – Projetos de Redes",
+      "company": "Projetos Pessoais",
+      "initials": "PP",
+      "employment": "Autônomo",
+      "location": "Brasil",
+      "workMode": "Remoto",
+      "period": "jan/2025 – jun/2026",
+      "start": "2025-01",
+      "end": "2026-06",
+      "duration": "1 ano e 6 meses",
+      "tasks": [
+        "Desenvolvi um sistema de acompanhamento de redes com dados armazenados em banco SQL.",
+        "Criei um portal para gestão da infraestrutura de redes e visualização de ativos."
+      ],
+      "environment": [
+        { "name": "HTML5", "areas": [] },
+        { "name": "JavaScript", "areas": [] },
+        { "name": "Python", "areas": [] },
+        { "name": "SQL", "areas": ["SQL"] }
+      ],
+      "competencies": [
+        { "name": "Desenvolvimento web", "areas": [] },
+        { "name": "Monitoramento de redes", "areas": ["Redes", "Monitoramento"] },
+        { "name": "Visualização de ativos de rede", "areas": ["Redes"] }
+      ],
+      "areas": ["Redes", "SQL", "Monitoramento"]
+    },
+    {
+      "role": "Analista de Suporte",
       "company": "Faculdade Bookplay",
-      "period": "dez/2023 – jun/2026",
-      "start": "2023-12",
+      "period": "jul/2024 – jun/2026",
+      "start": "2024-07",
       "end": "2026-06",
       "tasks": [
         "Prestei suporte N1/N2 a usuários, inclusive por acesso remoto.",
@@ -47,9 +87,59 @@
         { "name": "Infraestrutura de redes", "areas": ["Redes"] },
         { "name": "Computadores desktop", "areas": ["Hardware"] },
         { "name": "Suporte remoto", "areas": [] },
-        { "name": "Sistema de câmeras", "areas": [] }
+        { "name": "Sistema de câmeras", "areas": [] },
+        { "name": "Zabbix", "areas": ["Monitoramento"] }
       ],
-      "areas": ["Redes", "Hardware"]
+      "areas": ["Redes", "Hardware", "Monitoramento"],
+      "id": "experiencia-faculdade-bookplay",
+      "initials": "BP",
+      "logo": "assets/images/companies/faculdade-bookplay.webp",
+      "employment": "Tempo integral",
+      "location": "Marília, SP",
+      "workMode": "Presencial",
+      "duration": "2 anos",
+      "competencies": [
+        { "name": "Atendimento N1/N2", "areas": [] },
+        { "name": "Suporte de hardware de TI", "areas": ["Hardware"] },
+        { "name": "Suporte de redes", "areas": ["Redes"] },
+        { "name": "Monitoramento", "areas": ["Monitoramento"] }
+      ]
+    },
+    {
+      "role": "Técnico em Informática",
+      "company": "Igor Tech Informática",
+      "period": "jan/2019 – jul/2024",
+      "start": "2019-01",
+      "end": "2024-07",
+      "tasks": [
+        "Fundei e administrei minha própria empresa de informática.",
+        "Realizei manutenção e montagem de computadores, formatação e instalação de sistemas operacionais.",
+        "Instalei e configurei redes locais.",
+        "Prestei suporte remoto.",
+        "Emiti ordens de serviço para órgãos públicos e empresas.",
+        "[PREENCHER: detalhes sobre as instalações de rede e o suporte remoto]"
+      ],
+      "environment": [
+        { "name": "Hardware", "areas": ["Hardware"] },
+        { "name": "Windows", "areas": ["Hardware"] },
+        { "name": "Redes locais", "areas": ["Redes"] },
+        { "name": "Suporte remoto", "areas": [] },
+        { "name": "[PREENCHER: ferramenta de acesso remoto e sistemas operacionais usados]", "areas": [] }
+      ],
+      "areas": ["Hardware", "Redes"],
+      "clientNames": "[CONFIRMAR: autorização para citar clientes]",
+      "id": "experiencia-igor-tech",
+      "initials": "IT",
+      "employment": "Autônomo",
+      "location": "Marília, SP",
+      "workMode": "Híbrido",
+      "duration": "5 anos e 7 meses",
+      "competencies": [
+        { "name": "Montagem e manutenção de computadores", "areas": ["Hardware"] },
+        { "name": "Configuração de redes locais", "areas": ["Redes"] },
+        { "name": "Instalação de sistemas operacionais", "areas": ["Hardware"] },
+        { "name": "Suporte remoto", "areas": [] }
+      ]
     },
     {
       "role": "Auxiliar de Suporte Técnico",
@@ -68,30 +158,13 @@
         { "name": "MySQL", "areas": ["SQL"] },
         { "name": "[PREENCHER: outras ferramentas]", "areas": [] }
       ],
-      "areas": ["ERP", "SQL"]
-    },
-    {
-      "role": "Fundador e técnico",
-      "company": "Igor Tech Informática",
-      "period": "jan/2019 – mar/2023",
-      "start": "2019-01",
-      "end": "2023-03",
-      "tasks": [
-        "Realizei manutenção e montagem de computadores, formatação e instalação de sistemas operacionais.",
-        "Instalei e configurei redes locais.",
-        "Prestei suporte remoto.",
-        "Emiti ordens de serviço para órgãos públicos e empresas.",
-        "[PREENCHER: detalhes sobre as instalações de rede e o suporte remoto]"
-      ],
-      "environment": [
-        { "name": "Hardware", "areas": ["Hardware"] },
-        { "name": "Windows", "areas": ["Hardware"] },
-        { "name": "Redes locais", "areas": ["Redes"] },
-        { "name": "Suporte remoto", "areas": [] },
-        { "name": "[PREENCHER: ferramenta de acesso remoto e sistemas operacionais usados]", "areas": [] }
-      ],
-      "areas": ["Hardware", "Redes"],
-      "clientNames": "[CONFIRMAR: autorização para citar clientes]"
+      "areas": ["ERP", "SQL"],
+      "id": "experiencia-winfood",
+      "initials": "WF",
+      "competencies": [
+        { "name": "Suporte a usuários de ERP", "areas": ["ERP"] },
+        { "name": "Suporte a sistemas com MySQL", "areas": ["SQL"] }
+      ]
     }
   ],
   "skills": [
@@ -129,7 +202,7 @@
     {
       "category": "Monitoramento",
       "skills": [
-        { "name": "Zabbix", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
+        { "name": "Zabbix", "context": "Faculdade Bookplay", "level": "[PREENCHER nível]" },
         { "name": "Grafana", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
       ]
     },
@@ -137,7 +210,8 @@
       "category": "Automação e programação",
       "skills": [
         { "name": "Python", "context": "Network Diagnostic Suite", "level": "[PREENCHER nível]" },
-        { "name": "JavaScript", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+        { "name": "JavaScript", "context": "Projetos Pessoais", "level": "[PREENCHER nível]" },
+        { "name": "HTML5", "context": "Projetos Pessoais", "level": "[PREENCHER nível]" }
       ]
     },
     {
@@ -145,6 +219,14 @@
       "skills": [
         { "name": "LGPD", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
         { "name": "[PREENCHER: outras tecnologias e práticas]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
+      ]
+    },
+    {
+      "category": "Hardware e suporte",
+      "skills": [
+        { "name": "Montagem e manutenção de computadores", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" },
+        { "name": "Suporte de hardware de TI", "context": "Faculdade Bookplay", "level": "[PREENCHER nível]" },
+        { "name": "Suporte remoto", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" }
       ]
     }
   ],
