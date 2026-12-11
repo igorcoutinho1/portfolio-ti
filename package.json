@@ -2,6 +2,7 @@
   "name": "portfolio-ti",
   "private": true,
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "pdf-lib": "1.17.1"
   }
 }
