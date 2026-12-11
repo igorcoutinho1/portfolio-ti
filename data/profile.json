@@ -11,27 +11,25 @@
   "timeline": [
     {
       "role": "Analista de Suporte ERP",
-      "company": "Fábrica de Códigos",
+      "company": "Empresa de ERP",
       "period": "jul/2026 – nov/2026",
       "start": "2026-07",
       "end": "2026-11",
       "tasks": [
-        "Atendi clientes do ERP Sysemp, da triagem ao diagnóstico e à resolução de problemas.",
+        "Atendi clientes do ERP, da triagem ao diagnóstico e à resolução de problemas.",
         "Fiz consultas e ajustes pontuais com SQL no PostgreSQL do ERP.",
         "Orientei usuários nas rotinas de uso do sistema.",
         "[PREENCHER: problemas recorrentes e rotinas atendidas]",
         "[PREENCHER: atendimento remoto e ferramenta de chamados]"
       ],
       "environment": [
-        { "name": "Sysemp (ERP)", "areas": ["ERP"] },
+        { "name": "ERP proprietário", "areas": ["ERP"] },
         { "name": "SQL", "areas": ["SQL"] },
         { "name": "PostgreSQL", "areas": ["SQL"] },
         { "name": "[PREENCHER: ferramenta de acesso remoto e plataforma de chamados]", "areas": ["ERP"] }
       ],
       "areas": ["ERP", "SQL"],
-      "id": "experiencia-fabrica-de-codigos",
-      "initials": "FC",
-      "logo": "assets/images/companies/fabrica-de-codigos.webp",
+      "id": "experiencia-suporte-erp",
       "employment": "Tempo integral",
       "location": "Marília, SP",
       "duration": "5 meses",
@@ -39,7 +37,8 @@
         { "name": "Diagnóstico de incidentes", "areas": ["ERP"] },
         { "name": "Suporte técnico a usuários", "areas": ["ERP"] },
         { "name": "Consultas e ajustes no banco", "areas": ["SQL"] }
-      ]
+      ],
+      "privateCompany": true
     },
     {
       "id": "experiencia-projetos-pessoais",
@@ -72,7 +71,7 @@
     },
     {
       "role": "Analista de Suporte",
-      "company": "Faculdade Bookplay",
+      "company": "Instituição de ensino",
       "period": "jul/2024 – jun/2026",
       "start": "2024-07",
       "end": "2026-06",
@@ -91,9 +90,7 @@
         { "name": "Zabbix", "areas": ["Monitoramento"] }
       ],
       "areas": ["Redes", "Hardware", "Monitoramento"],
-      "id": "experiencia-faculdade-bookplay",
-      "initials": "BP",
-      "logo": "assets/images/companies/faculdade-bookplay.webp",
+      "id": "experiencia-suporte-n1-n2",
       "employment": "Tempo integral",
       "location": "Marília, SP",
       "workMode": "Presencial",
@@ -103,11 +100,12 @@
         { "name": "Suporte de hardware de TI", "areas": ["Hardware"] },
         { "name": "Suporte de redes", "areas": ["Redes"] },
         { "name": "Monitoramento", "areas": ["Monitoramento"] }
-      ]
+      ],
+      "privateCompany": true
     },
     {
       "role": "Técnico em Informática",
-      "company": "Igor Tech Informática",
+      "company": "Empresa própria de TI",
       "period": "jan/2019 – jul/2024",
       "start": "2019-01",
       "end": "2024-07",
@@ -128,8 +126,7 @@
       ],
       "areas": ["Hardware", "Redes"],
       "clientNames": "[CONFIRMAR: autorização para citar clientes]",
-      "id": "experiencia-igor-tech",
-      "initials": "IT",
+      "id": "experiencia-informatica",
       "employment": "Autônomo",
       "location": "Marília, SP",
       "workMode": "Híbrido",
@@ -139,55 +136,56 @@
         { "name": "Configuração de redes locais", "areas": ["Redes"] },
         { "name": "Instalação de sistemas operacionais", "areas": ["Hardware"] },
         { "name": "Suporte remoto", "areas": [] }
-      ]
+      ],
+      "privateCompany": true
     },
     {
       "role": "Auxiliar de Suporte Técnico",
-      "company": "Winfood",
+      "company": "Empresa de software",
       "period": "abr/2023 – dez/2023",
       "start": "2023-04",
       "end": "2023-12",
       "tasks": [
-        "Dei suporte técnico aos sistemas Winfood e Winfood Touch.",
+        "Dei suporte técnico a um ERP de gestão e à sua interface touch.",
         "Trabalhei com MySQL no suporte ao sistema.",
         "[PREENCHER: tipos de atendimento, instalações e rotinas de infraestrutura]"
       ],
       "environment": [
-        { "name": "Winfood (ERP)", "areas": ["ERP"] },
-        { "name": "Winfood Touch", "areas": ["ERP"] },
+        { "name": "ERP de gestão", "areas": ["ERP"] },
+        { "name": "Interface touch", "areas": ["ERP"] },
         { "name": "MySQL", "areas": ["SQL"] },
         { "name": "[PREENCHER: outras ferramentas]", "areas": [] }
       ],
       "areas": ["ERP", "SQL"],
-      "id": "experiencia-winfood",
-      "initials": "WF",
+      "id": "experiencia-suporte-tecnico",
       "competencies": [
         { "name": "Suporte a usuários de ERP", "areas": ["ERP"] },
         { "name": "Suporte a sistemas com MySQL", "areas": ["SQL"] }
-      ]
+      ],
+      "privateCompany": true
     }
   ],
   "skills": [
     {
       "category": "Suporte ERP",
       "skills": [
-        { "name": "Sysemp", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
-        { "name": "Winfood e Winfood Touch", "context": "Winfood", "level": "[PREENCHER nível]" }
+        { "name": "ERP proprietário", "context": "Empresa de ERP", "level": "[PREENCHER nível]" },
+        { "name": "ERP de gestão e interface touch", "context": "Empresa de software", "level": "[PREENCHER nível]" }
       ]
     },
     {
       "category": "Banco de dados e SQL",
       "skills": [
-        { "name": "SQL", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
-        { "name": "MySQL", "context": "Winfood", "level": "[PREENCHER nível]" },
-        { "name": "PostgreSQL", "context": "Fábrica de Códigos", "level": "[PREENCHER nível]" },
+        { "name": "SQL", "context": "Empresa de ERP", "level": "[PREENCHER nível]" },
+        { "name": "MySQL", "context": "Empresa de software", "level": "[PREENCHER nível]" },
+        { "name": "PostgreSQL", "context": "Empresa de ERP", "level": "[PREENCHER nível]" },
         { "name": "[PREENCHER: outros SGBDs]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
       ]
     },
     {
       "category": "Redes",
       "skills": [
-        { "name": "Redes locais", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" },
+        { "name": "Redes locais", "context": "Empresa própria de TI", "level": "[PREENCHER nível]" },
         { "name": "LAN/WAN, firewall e VPN", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" },
         { "name": "[PREENCHER: protocolos, ferramentas e tecnologias de redes]", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
       ]
@@ -202,7 +200,7 @@
     {
       "category": "Monitoramento",
       "skills": [
-        { "name": "Zabbix", "context": "Faculdade Bookplay", "level": "[PREENCHER nível]" },
+        { "name": "Zabbix", "context": "Instituição de ensino", "level": "[PREENCHER nível]" },
         { "name": "Grafana", "context": "[PREENCHER: onde usei]", "level": "[PREENCHER nível]" }
       ]
     },
@@ -224,9 +222,9 @@
     {
       "category": "Hardware e suporte",
       "skills": [
-        { "name": "Montagem e manutenção de computadores", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" },
-        { "name": "Suporte de hardware de TI", "context": "Faculdade Bookplay", "level": "[PREENCHER nível]" },
-        { "name": "Suporte remoto", "context": "Igor Tech Informática", "level": "[PREENCHER nível]" }
+        { "name": "Montagem e manutenção de computadores", "context": "Empresa própria de TI", "level": "[PREENCHER nível]" },
+        { "name": "Suporte de hardware de TI", "context": "Instituição de ensino", "level": "[PREENCHER nível]" },
+        { "name": "Suporte remoto", "context": "Empresa própria de TI", "level": "[PREENCHER nível]" }
       ]
     }
   ],

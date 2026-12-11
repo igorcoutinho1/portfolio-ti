@@ -17,24 +17,18 @@ function period(entry) {
 
 function companyHeading(entry) {
     const heading = element("div", "timeline-heading");
-    const mark = element("span", "timeline-identity", entry.initials);
+    const mark = element("span", "timeline-identity");
     mark.setAttribute("aria-hidden", "true");
-    if (hasValue(entry.logo) && entry.logo.startsWith("assets/images/companies/")) {
-        const logo = element("img");
-        logo.src = entry.logo;
-        logo.alt = "";
-        logo.width = 100;
-        logo.height = 100;
-        logo.loading = "lazy";
-        logo.decoding = "async";
-        mark.replaceChildren(logo);
-    }
+    if (entry.privateCompany) mark.classList.add("is-obscured");
+    else if (hasValue(entry.initials)) mark.textContent = entry.initials;
 
     const details = element("div");
     const context = [entry.employment, entry.location, entry.workMode].filter(hasValue).join(" · ");
-    details.append(element("h3", "", entry.role), element("p", "company", entry.company));
+    const company = element("p", "company", entry.company);
+    if (entry.privateCompany) company.classList.add("company-private");
+    details.append(element("h3", "", entry.role), company);
     if (context) details.append(element("p", "meta", context));
-    if (mark.childNodes.length) heading.append(mark);
+    if (entry.privateCompany || mark.childNodes.length) heading.append(mark);
     heading.append(details);
     return heading;
 }

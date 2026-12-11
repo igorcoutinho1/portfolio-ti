@@ -378,7 +378,27 @@ img { display: block; max-width: 100%; height: auto; }
     color: var(--accent);
     font: 650 .82rem var(--mono);
 }
-.timeline-identity img { width: 100%; height: 100%; object-fit: contain; }
+.timeline-identity.is-obscured::before {
+    content: "";
+    inline-size: 1.25rem;
+    block-size: 1.15rem;
+    border-radius: .3rem;
+    background: linear-gradient(135deg, var(--line-strong), var(--control));
+    filter: blur(3px);
+}
+.company-private::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 auto;
+    inline-size: 1.65rem;
+    block-size: .57rem;
+    margin-inline-end: .45rem;
+    border-radius: .28rem;
+    background: repeating-linear-gradient(90deg, var(--line-strong) 0 .32rem, var(--control) .32rem .54rem);
+    filter: blur(2px);
+    vertical-align: .05em;
+}
+a.company-private::before { margin-inline-end: .08rem; }
 .timeline-entry .company { margin: .23rem 0 .12rem; color: var(--accent); font-weight: 560; }
 .timeline-entry h4 { margin: .8rem 0 .3rem; font-size: .87rem; }
 .timeline-entry ul { padding-inline-start: 1.15rem; margin: 0; }

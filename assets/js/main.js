@@ -92,12 +92,16 @@ initHeroMotion();
 const portfolio = await readPortfolio();
 configureContact(portfolio?.contact ?? {});
 if (portfolio) {
+    const timeline = [...(portfolio.timeline ?? [])].sort((first, second) =>
+        (second.end || second.start || "").localeCompare(first.end || first.start || "") ||
+        (second.start || "").localeCompare(first.start || "")
+    );
     if (hasValue(portfolio.about)) document.getElementById("about-content").textContent = portfolio.about;
     renderProjects(portfolio.projects ?? []);
-    renderTimeline(portfolio.timeline ?? [], portfolio.areas ?? []);
-    renderSkills(portfolio.skills ?? [], portfolio.timeline ?? [], portfolio.projects ?? []);
+    renderTimeline(timeline, portfolio.areas ?? []);
+    renderSkills(portfolio.skills ?? [], timeline, portfolio.projects ?? []);
     renderCases(portfolio.cases ?? []);
     renderEducation(portfolio.education);
-    initTerminal(portfolio);
+    initTerminal({ ...portfolio, timeline });
 }
 animateSections();

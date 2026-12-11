@@ -18,10 +18,11 @@ function skillRow(skill, destinations) {
     copy.append(element("span", "stack-tool-name", skill.name));
 
     if (hasValue(skill.context)) {
-        const id = destinations.get(skill.context);
-        if (id && document.getElementById(id)) {
+        const target = destinations.get(skill.context);
+        if (target && document.getElementById(target.id)) {
             const link = element("a", "stack-context", skill.context);
-            link.href = "#" + id;
+            link.href = "#" + target.id;
+            if (target.privateCompany) link.classList.add("company-private");
             link.append(icon("arrow-right"));
             copy.append(link);
         } else {
@@ -58,7 +59,7 @@ function stackCard(group, index, destinations) {
 export function renderSkills(groups, experiences, projects) {
     const destinations = new Map([...experiences, ...projects]
         .filter(record => hasValue(record.id))
-        .map(record => [record.company ?? record.title, record.id]));
+        .map(record => [record.company ?? record.title, record]));
     const confirmed = groups.filter(group => hasValue(group.category) && group.skills.some(skill => hasValue(skill.name)));
     if (confirmed.length) {
         document.getElementById("skills-container").replaceChildren(...confirmed.map((group, index) => stackCard(group, index, destinations)));
