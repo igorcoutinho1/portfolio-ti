@@ -37,6 +37,10 @@ A página `/contato/` envia o formulário para `/api/solicitacoes`. O formulári
 
 Use variáveis privadas do projeto, sem incluir tokens em arquivos públicos. Para testar a função localmente, instale dependências com `npm ci` e use `npx vercel dev`. Configure `VERCEL_ENV=preview` localmente para revisar o formulário em modo de teste. A entrega real envia o conteúdo no corpo do e-mail, com a captura opcional anexa, e em PDF no WhatsApp e no Telegram. O formulário informa quando o pedido chegou por e-mail e o envio aos outros canais ficou incompleto. Teste a entrega com dados fictícios nos seus próprios destinos antes de ativar em produção.
 
+## Estatísticas de visita
+
+A página inicial e `/contato/` usam o script oficial do Vercel Web Analytics em implantações HTTPS no domínio `.vercel.app`. A integração conta visualizações e remove parâmetros e fragmentos das URLs antes do envio. Para conferir a coleta, abra essas páginas na prévia ou em produção e selecione o ambiente correspondente na aba **Analytics** da Vercel.
+
 ## Gerar capturas dos projetos
 
 ```sh
