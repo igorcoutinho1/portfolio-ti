@@ -190,14 +190,14 @@ img { display: block; max-width: 100%; height: auto; }
     object-fit: cover;
 }
 
-.hero-picture { z-index: -2; }
-.hero-picture img { filter: saturate(.37); object-position: 63% 50%; }
+.hero-picture { z-index: -3; }
+.hero-picture img { filter: saturate(.37); object-position: var(--rack-image-position) 50%; }
 
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
     background: linear-gradient(90deg, #101111 0%, #101111ef 30%, #10111162 76%, #1011117a 100%),
                 linear-gradient(0deg, #101111 0%, #10111100 56%);
 }
@@ -226,6 +226,13 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-actions { margin-top: 1.55rem; }
 .hero-actions .button { min-height: 3rem; }
 .hero-location { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: 1.25rem; font: 500 .78rem/1.5 var(--mono); }
+
+.rack-motion {
+    position: absolute;
+    inset: auto var(--gutter) .55rem auto;
+    min-height: 2.75rem;
+    font: 500 .73rem/1.2 var(--mono);
+}
 
 .section { padding-block: var(--section-space); }
 .section + .section { border-top: 1px solid var(--line); }

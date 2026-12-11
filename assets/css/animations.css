@@ -1,6 +1,50 @@
+.hero { --rack-image-position: 63%; }
+.rack-lights, .rack-narrow { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
     .button, .site-nav a { transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out; }
     .hero-inner, .is-entering { animation: enter 380ms cubic-bezier(.18, .7, .24, 1) both; }
+
+    .hero[data-rack-motion] .rack-lights {
+        position: absolute;
+        inset: 0;
+        display: block;
+        z-index: -1;
+        pointer-events: none;
+        container-type: size;
+    }
+
+    .rack-lights svg {
+        position: absolute;
+        top: 50%;
+        left: var(--rack-image-position);
+        width: max(100cqw, 200cqh);
+        translate: calc(-1 * var(--rack-image-position)) -50%;
+    }
+
+    .rack-lights circle {
+        fill: url(#rack-led-light);
+        animation: rack-pulse var(--period, 6.6s) ease-in-out var(--phase, -1s) infinite;
+        animation-play-state: paused;
+    }
+
+    .hero[data-rack-visible]:not([data-rack-paused]) .rack-lights circle { animation-play-state: running; }
+    .rack-lights circle:nth-child(2) { --period: 7.9s; --phase: -3.5s; }
+    .rack-lights circle:nth-child(3) { --period: 6.1s; --phase: -5.8s; }
+    .rack-lights circle:nth-child(4) { --period: 7.4s; --phase: -6.2s; }
+    .rack-lights circle:nth-child(5) { --period: 5.8s; --phase: -2.1s; }
+    .rack-lights circle:nth-child(6) { --period: 7.3s; --phase: -4.2s; }
+    .rack-lights circle:nth-child(7) { --period: 6.2s; --phase: -5.3s; }
+
+    @media (max-width: 640px) {
+        .rack-lights .rack-wide { display: none; }
+        .rack-lights .rack-narrow { display: block; width: max(100cqw, 90cqh); }
+    }
+
+    @keyframes rack-pulse {
+        0%, 34%, 100% { opacity: .02; }
+        13% { opacity: .82; }
+    }
 
     @keyframes enter {
         from { opacity: .82; transform: translateY(.45rem); }

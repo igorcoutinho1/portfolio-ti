@@ -67,6 +67,32 @@ function animateSections() {
     for (const node of document.querySelectorAll(".section-heading")) observer.observe(node);
 }
 
+function initRackMotion() {
+    const hero = document.getElementById("hero");
+    const button = hero.querySelector(".rack-motion");
+    const label = button.querySelector("span");
+    const icon = button.querySelector("use");
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+
+    function syncPreference() {
+        hero.toggleAttribute("data-rack-motion", motion.matches);
+        button.hidden = !motion.matches;
+    }
+
+    button.addEventListener("click", () => {
+        const paused = hero.toggleAttribute("data-rack-paused");
+        label.textContent = paused ? "Retomar animação" : "Pausar animação";
+        icon.setAttribute("href", paused ? "#icon-play" : "#icon-pause");
+    });
+
+    const observer = new IntersectionObserver(([entry]) => {
+        hero.toggleAttribute("data-rack-visible", entry.isIntersecting);
+    });
+    observer.observe(hero);
+    motion.addEventListener("change", syncPreference);
+    syncPreference();
+}
+
 async function readPortfolio() {
     try {
         const response = await fetch("data/profile.json");
@@ -79,6 +105,7 @@ async function readPortfolio() {
 
 initNavigation();
 animateSections();
+initRackMotion();
 
 const portfolio = await readPortfolio();
 configureContact(portfolio?.contact ?? {});

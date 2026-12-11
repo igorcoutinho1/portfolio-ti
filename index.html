@@ -66,6 +66,13 @@
         <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 6 5 6-5 6m8 0h8"/></symbol>
         <symbol id="icon-chip" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4"/></symbol>
         <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z"/></symbol>
+        <radialGradient id="rack-led-light">
+            <stop offset="0.18" stop-color="var(--accent)"/>
+            <stop offset="0.45" stop-color="var(--accent)" stop-opacity=".45"/>
+            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+        </radialGradient>
     </svg>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -106,6 +113,25 @@
                 <source media="(max-width: 640px)" srcset="assets/images/environment/racks-mobile.webp" width="576" height="640">
                 <img src="assets/images/environment/racks.webp" width="1440" height="720" alt="Racks de servidores com cabeamento em um centro de dados" fetchpriority="high">
             </picture>
+            <div class="rack-lights" aria-hidden="true">
+                <svg class="rack-wide" viewBox="0 0 1440 720" focusable="false">
+                    <circle cx="831" cy="214" r="10"/>
+                    <circle cx="833" cy="270" r="9"/>
+                    <circle cx="966" cy="239" r="10"/>
+                    <circle cx="970" cy="345" r="11"/>
+                    <circle cx="1207" cy="270" r="8"/>
+                    <circle cx="1284" cy="255" r="8"/>
+                    <circle cx="1207" cy="326" r="9"/>
+                </svg>
+                <svg class="rack-narrow" viewBox="0 0 576 640" focusable="false">
+                    <circle cx="338" cy="208" r="9"/>
+                    <circle cx="338" cy="247" r="9"/>
+                    <circle cx="443" cy="224" r="10"/>
+                    <circle cx="445" cy="310" r="9"/>
+                    <circle cx="446" cy="335" r="10"/>
+                    <circle cx="447" cy="443" r="9"/>
+                </svg>
+            </div>
             <div class="shell hero-inner">
                 <p class="availability"><span class="status-dot"></span>Disponível para novas oportunidades</p>
                 <h1 id="hero-title">Igor Coutinho</h1>
@@ -117,6 +143,10 @@
                 </div>
                 <p class="hero-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Marília, SP <span aria-hidden="true">·</span> Início imediato</p>
             </div>
+            <button class="button rack-motion" type="button" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg>
+                <span>Pausar animação</span>
+            </button>
         </section>
 
         <section class="section shell" id="projects" aria-labelledby="projects-title">
