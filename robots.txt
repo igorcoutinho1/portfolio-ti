@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://igorcoutinho.vercel.app/sitemap.xml

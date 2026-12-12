@@ -1,195 +1,114 @@
-/* ======================================================
-   PORTFÓLIO - IGOR HERCULANO
-   MAIN.JS
-====================================================== */
+import { initNavigation } from "./navigation.js";
+import { renderProjects } from "./projects.js";
+import { renderTimeline } from "./timeline.js";
+import { renderSkills } from "./skills.js";
+import { initTerminal } from "./terminal/terminal.js";
+import { element, hasValue, icon } from "./renderer.js";
 
-"use strict";
+const caseFields = [
+    ["symptom", "Sintoma"],
+    ["diagnosis", "Diagnóstico"],
+    ["rootCause", "Causa raiz"],
+    ["solution", "Solução"],
+    ["result", "Resultado"]
+];
 
-/* ==========================================
-   ESTADO DA APLICAÇÃO
-========================================== */
-
-const portfolio = {
-    profile: {},
-    skills: [],
-    projects: [],
-    certificates: [],
-    timeline: [],
-    education: [],
-    socials: {},
-    stats: {}
-};
-
-/* ==========================================
-   HELPERS
-========================================== */
-
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
-
-/* ==========================================
-   CARREGAR JSON
-========================================== */
-
-async function loadJSON(file) {
-    try {
-        const response = await fetch(file);
-        if (!response.ok)
-            throw new Error(`Erro ao carregar ${file}`);
-        return await response.json();
-    } catch (error) {
-        console.error(error);
-        return null;
-    }
-}
-
-/* ==========================================
-   CARREGAR DADOS
-========================================== */
-
-async function loadData() {
-    const [
-        profile,
-        skills,
-        projects,
-        certificates,
-        timeline,
-        education,
-        socials,
-        stats
-    ] = await Promise.all([
-        loadJSON("data/profile.json"),
-        loadJSON("data/skills.json"),
-        loadJSON("data/projects.json"),
-        loadJSON("data/certificates.json"),
-        loadJSON("data/timeline.json"),
-        loadJSON("data/education.json"),
-        loadJSON("data/socials.json"),
-        loadJSON("data/stats.json")
-    ]);
-
-    portfolio.profile = profile || {};
-    portfolio.skills = skills || [];
-    portfolio.projects = projects || [];
-    portfolio.certificates = certificates || [];
-    portfolio.timeline = timeline || [];
-    portfolio.education = education || [];
-    portfolio.socials = socials || {};
-    portfolio.stats = stats || {};
-}
-
-/* ==========================================
-   MENU MOBILE
-========================================== */
-
-function initMenu() {
-    const button = $("#menu-toggle");
-    const menu = $(".menu");
-
-    if (!button || !menu) return;
-
-    button.addEventListener("click", () => {
-        button.classList.toggle("active");
-        menu.classList.toggle("active");
-    });
-
-    menu.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("active");
-            button.classList.remove("active");
+function renderCases(records) {
+    const items = records
+        .filter(record => hasValue(record.title) && caseFields.every(([key]) => hasValue(record[key])) && record.technologies?.some(hasValue))
+        .map(record => {
+            const article = element("article", "case-card");
+            const data = element("dl", "detail-list");
+            for (const [key, label] of caseFields) data.append(element("dt", "", label), element("dd", "", record[key]));
+            data.append(element("dt", "", "Tecnologias"), element("dd", "", record.technologies.filter(hasValue).join(", ")));
+            article.append(element("h3", "", record.title), data);
+            return article;
         });
-    });
+
+    if (!items.length) return;
+    document.getElementById("cases-container").replaceChildren(...items);
+    document.getElementById("cases").hidden = false;
+    for (const link of document.querySelectorAll("[data-cases-link]")) link.hidden = false;
 }
 
-/* ==========================================
-   LOADING
-========================================== */
+function renderEducation(education) {
+    if (![education?.institution, education?.year, education?.course, education?.status].every(hasValue)) return;
 
-function hideLoading() {
-    const loading = $("#loading-screen");
-    if (!loading) return;
-
-    setTimeout(() => {
-        loading.style.opacity = "0";
-        setTimeout(() => {
-            loading.remove();
-        }, 500);
-    }, 800);
+    document.getElementById("education-container").append(
+        element("h3", "", education.course),
+        element("p", "", education.institution + " · " + education.year + " · " + education.status)
+    );
+    document.getElementById("education").hidden = false;
 }
 
-/* ==========================================
-   NAVBAR
-========================================== */
-
-function navbarScroll() {
-    const navbar = $(".navbar");
-    if (!navbar) return;
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 40)
-            navbar.classList.add("scrolled");
-        else
-            navbar.classList.remove("scrolled");
-    });
-}
-
-/* ==========================================
-   COPIAR EMAIL
-========================================== */
-
-function copyEmail() {
-    const btn = $("#copy-email");
-    if (!btn) return;
-
-    btn.addEventListener("click", async () => {
-        try {
-            await navigator.clipboard.writeText(
-                portfolio.socials.email || "seu.email@exemplo.com"
-            );
-
-            btn.innerHTML = "Email copiado!";
-            setTimeout(() => {
-                btn.innerHTML = "Copiar Email";
-            }, 2500);
-        } catch (e) {
-            console.error(e);
-        }
-    });
-}
-
-/* ==========================================
-   INICIALIZAÇÃO
-========================================== */
-
-async function init() {
-    try {
-        await loadData();
-        initMenu();
-        navbarScroll();
-        copyEmail();
-
-        // Aciona as novas funções de forma global, se elas existirem
-        if (typeof loadProjects === "function") await loadProjects();
-        if (typeof loadSkills === "function") await loadSkills();
-        if (typeof loadTimeline === "function") await loadTimeline();
-        if (typeof loadCertificates === "function") await loadCertificates();
-        if (typeof initContact === "function") initContact();
-        if (typeof loadAbout === "function") await loadAbout();
-        if (typeof loadProjects === "function") await loadProjects();
-        if (typeof loadEducation === "function") await loadEducation();
-        if (typeof loadGithub === "function") await loadGithub();
-        if (typeof loadLinkedin === "function") await loadLinkedin();
-        console.log("Portfolio iniciado.");
-        console.table(portfolio);
-    } catch (error) {
-        console.error("Erro na inicialização:", error);
-    } finally {
-        hideLoading();
+function configureContact(contact) {
+    if (hasValue(contact.email) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
+        const email = element("a", "button", "E-mail");
+        email.href = "mailto:" + contact.email;
+        email.append(icon("external"));
+        document.getElementById("contact-actions").append(email);
     }
 }
 
-/* ==========================================
-   DOM READY
-========================================== */
+function animateSections() {
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
 
-document.addEventListener("DOMContentLoaded", init);
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("is-entering");
+            observer.unobserve(entry.target);
+        }
+    }, { threshold: 0.06 });
+    for (const node of document.querySelectorAll(".section-heading, .stack-card")) observer.observe(node);
+}
+
+function initHeroMotion() {
+    const hero = document.getElementById("hero");
+    const lights = hero.querySelector(".rack-lights");
+    const chooseLedColor = led => led.toggleAttribute("data-amber", Math.random() < 0.5);
+    for (const led of lights.querySelectorAll("circle")) chooseLedColor(led);
+    lights.addEventListener("animationiteration", event => {
+        if (event.animationName === "rack-pulse") chooseLedColor(event.target);
+    });
+
+    let inView = false;
+    const sync = () => hero.toggleAttribute("data-hero-active", inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+    });
+    hero.dataset.heroMotion = "";
+    observer.observe(hero);
+    document.addEventListener("visibilitychange", sync);
+}
+
+async function readPortfolio() {
+    try {
+        const response = await fetch("data/profile.json");
+        if (response.ok) return await response.json();
+    } catch {
+        // A apresentação, os links principais e os certificados já estão no HTML.
+    }
+    return null;
+}
+
+initNavigation();
+initHeroMotion();
+
+const portfolio = await readPortfolio();
+configureContact(portfolio?.contact ?? {});
+if (portfolio) {
+    const timeline = [...(portfolio.timeline ?? [])].sort((first, second) =>
+        (second.end || second.start || "").localeCompare(first.end || first.start || "") ||
+        (second.start || "").localeCompare(first.start || "")
+    );
+    if (hasValue(portfolio.about)) document.getElementById("about-content").textContent = portfolio.about;
+    renderProjects(portfolio.projects ?? []);
+    renderTimeline(timeline, portfolio.areas ?? []);
+    renderSkills(portfolio.skills ?? [], timeline, portfolio.projects ?? []);
+    renderCases(portfolio.cases ?? []);
+    renderEducation(portfolio.education);
+    initTerminal({ ...portfolio, timeline });
+}
+animateSections();

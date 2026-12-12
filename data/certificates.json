@@ -1,38 +1,78 @@
 [
   {
     "title": "Analista de Redes",
-    "institution": "Sua Instituição",
-    "description": "Formação completa em infraestrutura e redes de computadores.",
-    "image": "assets/images/certificates/analistaderedes.png"
-  },
-  {
-    "title": "Segurança da Informação",
-    "institution": "Sua Instituição",
-    "description": "Conceitos de cibersegurança e proteção de dados.",
-    "image": "assets/images/certificates/cibersegurancasegurancadainformacao.png"
-  },
-  {
-    "title": "Lei Geral de Proteção de Dados",
-    "institution": "Sua Instituição",
-    "description": "Implantação e adequação de sistemas à LGPD.",
-    "image": "assets/images/certificates/lgpd.png"
-  },
-  {
-    "title": "Microsoft Excel Avançado",
-    "institution": "Microsoft",
-    "description": "Planilhas dinâmicas, macros e análise de dados complexos.",
-    "image": "assets/images/certificates/microsoftexcel2026avancado.png"
+    "institution": "Fórum Telecom",
+    "date": "2026-07-31",
+    "hours": 65
   },
   {
     "title": "Projetista FTTH",
-    "institution": "Sua Instituição",
-    "description": "Projetos de redes de fibra óptica até a residência do cliente.",
-    "image": "assets/images/certificates/projetistaftth.png"
+    "institution": "Fórum Telecom",
+    "date": "2026-07-31",
+    "hours": 40
   },
   {
-    "title": "Segurança em TI",
-    "institution": "Sua Instituição",
-    "description": "Práticas avançadas de segurança e mitigação de ameaças.",
-    "image": "assets/images/certificates/segurancaemtecnologiadainformacao.png"
+    "title": "Cibersegurança – Segurança da Informação",
+    "institution": "Portal Educação",
+    "date": "2025-04-17",
+    "hours": 3
+  },
+  {
+    "title": "Segurança em Tecnologia da Informação",
+    "institution": "Fundação Bradesco · Escola Virtual",
+    "date": "2025-04-16",
+    "hours": 12
+  },
+  {
+    "title": "Lei Geral de Proteção de Dados (LGPD)",
+    "institution": "Fundação Bradesco · Escola Virtual",
+    "date": "2025-04-16",
+    "hours": 2
+  },
+  {
+    "title": "Microsoft Excel 2016 – Avançado",
+    "institution": "Fundação Bradesco · Escola Virtual",
+    "date": "2024-10-01",
+    "hours": 30
+  },
+  {
+    "title": "SQL (Structured Query Language)",
+    "institution": "Fundação Getulio Vargas",
+    "description": "Consultas, filtros e manipulação de dados com SQL.",
+    "category": "formacao",
+    "start": "2026-10",
+    "end": "2026-12"
+  },
+  {
+    "title": "Montagem e Manutenção de Computadores",
+    "institution": "Faculdade Bookplay",
+    "description": "Montagem, manutenção preventiva e instalação de sistemas e drivers.",
+    "category": "formacao",
+    "start": "2024-09",
+    "end": "2025-12"
+  },
+  {
+    "title": "Segurança da Informação",
+    "institution": "Fundação Bradesco",
+    "description": "Controle de acesso, criptografia, monitoramento e resposta a incidentes.",
+    "category": "formacao",
+    "start": "2025-04",
+    "end": "2025-10"
+  },
+  {
+    "title": "Segurança na Internet",
+    "institution": "Faculdade Bookplay",
+    "description": "Proteção de contas, prevenção a golpes e privacidade digital.",
+    "category": "formacao",
+    "start": "2025-04",
+    "end": "2025-07"
+  },
+  {
+    "title": "Administração de sistemas e redes LAN/WAN",
+    "institution": "Faculdade Bookplay",
+    "description": "Configuração, diagnóstico e segurança de redes locais e remotas.",
+    "category": "formacao",
+    "start": "2025-02",
+    "end": "2025-02"
   }
 ]

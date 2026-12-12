@@ -1,244 +1,66 @@
-/* ==========================================================
-   RESPONSIVE.CSS
-   ========================================================== */
-
-/* ===========================
-   NOTEBOOKS
-=========================== */
-
-@media (max-width: 1400px){
-
-    .hero-wrapper{
-        grid-template-columns:320px 1fr;
-        gap:30px;
-    }
-
-    .profile-image{
-        width:200px;
-        height:200px;
-    }
-
+@media (max-width: 47.99rem) {
+    .site-header[data-menu-ready] .site-nav:not([data-open]) { display: none; }
+    .site-nav { padding-block: .25rem .5rem; }
 }
-
-/* ===========================
-   TABLETS
-=========================== */
-
-@media (max-width: 1100px){
-
-    .sidebar{
-        width:85px;
-    }
-
-    .sidebar-logo h2,
-    .sidebar-logo span,
-    .sidebar-footer,
-    .sidebar-menu span{
-        display:none;
-    }
-
-    .main-content{
-        margin-left:85px;
-    }
-
-    .hero-wrapper{
-
-        grid-template-columns:1fr;
-
-        gap:40px;
-
-        padding-top:40px;
-
-    }
-
-    .hero-profile{
-
-        max-width:700px;
-
-        margin:auto;
-
-    }
-
-    .terminal{
-
-        height:500px;
-
-    }
-
+@media (max-width: 40rem) {
+    .hero::after { background: linear-gradient(90deg, #101111f5, #101111b8 62%, #10111185), linear-gradient(0deg, #101111, transparent 55%); }
+    .contact::after { background: #101111cd; }
 }
-
-/* ===========================
-   CELULAR
-=========================== */
-
-@media (max-width:768px){
-
-    body{
-
-        overflow-x:hidden;
-
-    }
-
-    .sidebar{
-
-        left:-260px;
-
-        width:260px;
-
-        transition:.35s;
-
-        z-index:9999;
-
-    }
-
-    .sidebar.active{
-
-        left:0;
-
-    }
-
-    .main-content{
-
-        margin-left:0;
-
-    }
-
-    .hero-wrapper{
-
-        grid-template-columns:1fr;
-
-        width:95%;
-
-    }
-
-    .hero-profile{
-
-        padding:25px;
-
-    }
-
-    .profile-image{
-
-        width:170px;
-
-        height:170px;
-
-    }
-
-    .hero-buttons{
-
-        flex-direction:column;
-
-    }
-
-    .hero-buttons a{
-
-        width:100%;
-
-        text-align:center;
-
-    }
-
-    .terminal{
-
-        height:420px;
-
-    }
-
-    section{
-
-        padding:70px 20px;
-
-    }
-
-    h2{
-
-        font-size:2rem !important;
-
-    }
-
+@media (min-width: 36rem) {
+    .practice-grid, .stack-grid, .case-grid, .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about { grid-template-columns: minmax(9rem, 15.5rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); }
+    .terminal-form { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .terminal-form label { grid-column: auto; }
 }
-
-/* ===========================
-   CELULAR PEQUENO
-=========================== */
-
-@media (max-width:480px){
-
-    .profile-image{
-
-        width:140px;
-
-        height:140px;
-
-    }
-
-    .hero-profile h1{
-
-        font-size:2rem;
-
-    }
-
-    .job-title{
-
-        font-size:1rem;
-
-    }
-
-    .hero-description{
-
-        font-size:.95rem;
-
-    }
-
-    .terminal{
-
-        height:360px;
-
-    }
-
-    #terminal-content{
-
-        font-size:13px;
-
-        padding:15px;
-
-    }
-
+@media (min-width: 48rem) {
+    :root { --gutter: 2.25rem; }
+    .hero h1 { font-size: clamp(3.6rem, 8vw, 5.875rem); }
+    .header-inner { grid-template-areas: "brand nav"; }
+    .site-nav { column-gap: clamp(.75rem, 2.1vw, 1.8rem); }
+    .menu-toggle { display: none; }
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+    .timeline-entry { grid-template-columns: 11rem minmax(0, 1fr); padding: 1.15rem; }
+    .timeline-period { flex-direction: column; }
+    .timeline { padding-inline-start: 1.4rem; }
+    .timeline-entry::before { inset-inline-start: calc(-1.4rem - .27rem); }
+    .certificate-list li { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) 10.2rem; align-items: baseline; }
+    .certificate-list .meta { justify-self: end; }
+    .dialog-body { padding: 1.35rem; }
 }
-/* ===========================
-   CORREÇÕES DE GRID E CERTIFICADOS - MOBILE
-=========================== */
-@media (max-width: 768px) {
-    /* Força os grids a ficarem em coluna única centralizada */
-    .dynamic-grid,
-    .certificates-grid,
-    .dashboard-grid {
-        grid-template-columns: 1fr !important;
-        width: 100%;
-        justify-content: center;
-        align-items: center;
+@container (max-width: 35rem) {
+    .project-options { flex-direction: column; height: clamp(19rem, 95cqw, 25rem); }
+    .project-option { min-inline-size: 0; min-block-size: 3.55rem; }
+    .project-option[aria-checked="false"] .project-option-caption { flex-direction: row; padding-block: .36rem; }
+    .project-option[aria-checked="false"] .project-option-name { writing-mode: horizontal-tb; rotate: none; }
+    .project-option[aria-checked="false"] img { object-position: center 35%; }
+}
+@container (min-width: 54rem) {
+    .project-selection { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media (min-width: 66rem) {
+    .practice-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stack-grid, .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 73rem) {
+    .stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 84rem) and (min-height: 40rem) {
+    .dock { inset-block: 50% auto; translate: 0 -50%; }
+    .dock-toggle { display: none; }
+    .dock-links { position: static; display: grid; max-height: none; overflow: visible; }
+    .dock-link { justify-content: center; width: 2.75rem; padding-inline: 0; }
+    .dock-label {
+        position: absolute;
+        inset-inline-end: calc(100% + .65rem);
+        padding: .35rem .6rem;
+        background: var(--page);
+        border: 1px solid var(--line-strong);
+        border-radius: .35rem;
+        color: var(--text);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
     }
-
-    .cert-mini-card {
-        max-height: 115px; /* Altura um pouquinho maior no celular pois telas estreitas quebram mais linhas */
-        padding: 15px;
-    }
-
-    /* Permite que textos longos quebrem linha para não vazar da tela */
-    .cert-title-group h3, 
-    .cert-title-group p {
-        white-space: normal;
-        text-align: left;
-    }
-
-    /* Centraliza o conteúdo revelado (foto e descrição) */
-    .cert-expanded-content {
-        text-align: center;
-    }
-
-    /* Reduz um pouco o tamanho máximo da imagem no celular */
-    .cert-full-image {
-        max-height: 180px; 
-    }
+    .dock-link:is(:hover, :focus-visible) .dock-label { opacity: 1; }
+    .footer-inner { padding-inline-end: 0; }
 }

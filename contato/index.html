@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101111">
+    <meta name="description" content="Envie a Igor Coutinho uma solicitação de orçamento, suporte técnico, consultoria de redes, infraestrutura ou automação.">
+    <meta name="referrer" content="strict-origin">
+    <title>Contato e orçamentos | Igor Coutinho</title>
+    <link rel="canonical" href="https://igorcoutinho.vercel.app/contato/">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/variables.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/animations.css">
+    <link rel="stylesheet" href="/assets/css/contato.css">
+    <script type="module" src="/assets/js/contato.js"></script>
+    <script type="module" src="/assets/js/analytics.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+        <div class="shell request-header">
+            <a class="brand" href="/" aria-label="IH NOC, início"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM6 12h3l2-4 2 8 2-4h3"/></svg></span>IH NOC</a>
+            <a class="text-link" href="/#contact">Voltar ao portfólio</a>
+        </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+        <header class="request-hero">
+            <div class="shell">
+                <h1>Contato e orçamentos</h1>
+                <p>Conte o que você precisa em suporte de TI, redes, servidores ou automação. Vou analisar o pedido e responder pelo e-mail informado.</p>
+            </div>
+        </header>
+        <div class="shell request-layout">
+            <form id="solicitacao" class="request-form" action="/api/solicitacoes" method="post" enctype="multipart/form-data">
+                <p id="modo-formulario" class="request-status" hidden></p>
+                <fieldset class="request-panel">
+                    <legend>Seus dados de contato</legend>
+                    <div class="request-fields">
+                        <label class="request-field request-wide" for="nome">Nome ou razão social
+                            <input id="nome" name="nome" required maxlength="120">
+                        </label>
+                        <label class="request-field" for="email">E-mail
+                            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+                        </label>
+                        <label class="request-field" for="telefone"><span>Telefone ou WhatsApp <span class="request-optional">(opcional)</span></span>
+                            <input id="telefone" name="telefone" type="tel" autocomplete="tel" maxlength="32">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="request-panel">
+                    <legend>Sobre a solicitação</legend>
+                    <div class="request-fields">
+                        <fieldset class="request-choices request-wide" data-required-group>
+                            <legend>Tipo de solicitação</legend>
+                            <p class="request-hint" id="tipo-ajuda">Selecione pelo menos uma opção.</p>
+                            <div class="request-options" aria-describedby="tipo-ajuda">
+                                <label><input type="checkbox" name="tipo" value="produto">Orçamento de produto</label>
+                                <label><input type="checkbox" name="tipo" value="servico">Orçamento de serviço</label>
+                                <label><input type="checkbox" name="tipo" value="servidores">Servidores</label>
+                                <label><input type="checkbox" name="tipo" value="redes">Consultoria de redes</label>
+                                <label><input type="checkbox" name="tipo" value="automacao">Desenvolvimento de automações</label>
+                                <label><input type="checkbox" name="tipo" value="duvida">Dúvida</label>
+                                <label><input type="checkbox" name="tipo" value="outro">Outro</label>
+                            </div>
+                        </fieldset>
+                        <fieldset class="request-choices request-wide" data-required-group>
+                            <legend>Área de atuação</legend>
+                            <p class="request-hint" id="area-ajuda">Selecione pelo menos uma opção.</p>
+                            <div class="request-options" aria-describedby="area-ajuda">
+                                <label><input type="checkbox" name="area" value="infraestrutura">Infraestrutura e redes</label>
+                                <label><input type="checkbox" name="area" value="sistemas">Servidores e sistemas (Linux, Windows e ERP)</label>
+                                <label><input type="checkbox" name="area" value="monitoramento">Monitoramento e Zabbix</label>
+                                <label><input type="checkbox" name="area" value="scripts">Automações e scripts</label>
+                                <label><input type="checkbox" name="area" value="suporte">Suporte técnico</label>
+                                <label><input type="checkbox" name="area" value="consultoria">Consultoria em TI</label>
+                                <label><input type="checkbox" name="area" value="outro">Outra</label>
+                            </div>
+                        </fieldset>
+                        <label class="request-field request-wide" for="descricao">Descrição do problema ou projeto
+                            <textarea id="descricao" name="descricao" rows="5" required maxlength="3000" aria-describedby="descricao-ajuda" placeholder="Ex.: a rede do escritório perde conexão algumas vezes por dia."></textarea>
+                            <span class="request-hint" id="descricao-ajuda">Descreva o que acontece ou o resultado que você espera. Use até 3.000 caracteres.</span>
+                        </label>
+                        <label class="request-field" for="urgencia">Urgência
+                            <select id="urgencia" name="urgencia" required>
+                                <option value="">Selecione</option>
+                                <option value="critica">Crítica / emergencial</option>
+                                <option value="moderada">Moderada</option>
+                                <option value="planejamento">Planejamento / projeto futuro</option>
+                            </select>
+                        </label>
+                        <label class="request-field" for="origem"><span>Como me encontrou? <span class="request-optional">(opcional)</span></span>
+                            <select id="origem" name="origem">
+                                <option value="">Selecione</option>
+                                <option value="indicacao">Indicação</option>
+                                <option value="busca">Google / busca na web</option>
+                                <option value="redes">LinkedIn / redes sociais</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </label>
+                        <label class="request-field request-wide" for="anexo"><span>Captura de tela <span class="request-optional">(opcional)</span></span>
+                            <input id="anexo" name="anexo" type="file" accept="image/png,image/jpeg" aria-describedby="anexo-ajuda">
+                            <span class="request-hint" id="anexo-ajuda">Uma imagem PNG ou JPEG, de até 2 MB. Oculte dados pessoais e informações de clientes antes de anexar.</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div hidden inert><label for="website">Deixe este campo em branco</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                <div class="request-submit">
+                    <p id="envio-aviso">Ao enviar, seus dados e a captura seguem para Igor Coutinho por e-mail, WhatsApp e Telegram para tratar seu pedido. <a href="/privacidade/">Leia a Política de Privacidade</a>.</p>
+                    <button class="button primary" type="submit">Enviar solicitação <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-5-5 5 5-5 5"/></svg></button>
+                    <p id="resultado" class="request-status" role="status" tabindex="-1"></p>
+                </div>
+            </form>
+
+            <aside class="request-aside" aria-labelledby="envio-title">
+                <div class="request-aside-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.2 3.1 7.4 8 9 4.9-1.6 8-4.8 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <h2 id="envio-title">Antes de enviar</h2>
+                <p>Inclua só as informações que ajudam a entender o pedido. Deixe de fora senhas, chaves, documentos pessoais e dados de terceiros.</p>
+                <p>Para falar sobre uma vaga ou exercer seus direitos de privacidade, você também pode <a href="https://www.linkedin.com/in/igorhcoutinho/">me chamar no LinkedIn</a>.</p>
+            </aside>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="shell footer-inner request-header">
+            <p>© 2026 Igor Coutinho · Marília, SP</p>
+            <a class="text-link" href="/privacidade/">Política de Privacidade</a>
+        </div>
+    </footer>
+</body>
+</html>

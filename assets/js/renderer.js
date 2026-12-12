@@ -1,48 +1,36 @@
-/* =====================================================
-   IH NOC Renderer
-===================================================== */
+export function hasValue(value) {
+    return typeof value === "string" && Boolean(value.trim()) && !/\[(?:PREENCHER|CONFIRMAR)\b/i.test(value);
+}
 
-const Renderer = {
+export function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (hasValue(text)) node.textContent = text;
+    return node;
+}
 
-    createCard(data) {
+export function icon(name) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    const use = document.createElementNS(namespace, "use");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#icon-" + name);
+    svg.append(use);
+    return svg;
+}
 
-        return `
+export function chips(technologies) {
+    const list = element("ul", "chips");
+    list.setAttribute("role", "list");
+    for (const technology of technologies) {
+        const { name, areas = [] } = typeof technology === "string" ? { name: technology } : technology;
+        if (!hasValue(name)) continue;
 
-        <div class="card reveal">
-
-            ${data.icon
-                ? `<i data-lucide="${data.icon}"></i>`
-                : ""
-            }
-
-            <h3>${data.title}</h3>
-
-            <p>${data.description}</p>
-
-        </div>
-
-        `;
-
-    },
-
-
-
-    render(containerId, items) {
-
-        const container = document.getElementById(containerId);
-
-        if (!container) return;
-
-        container.innerHTML = "";
-
-        items.forEach(item => {
-
-            container.innerHTML += this.createCard(item);
-
-        });
-
-        lucide.createIcons();
-
+        const chip = element("li", "chip");
+        chip.dataset.areas = JSON.stringify(areas.filter(hasValue));
+        chip.append(icon("chip"), document.createTextNode(name));
+        list.append(chip);
     }
-
-};
+    return list;
+}
