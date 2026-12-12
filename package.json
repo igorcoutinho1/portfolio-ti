@@ -2,6 +2,7 @@
   "name": "portfolio-ti",
   "private": true,
   "dependencies": {
+    "nodemailer": "10.6.6",
     "pdf-lib": "1.17.1"
   }
 }

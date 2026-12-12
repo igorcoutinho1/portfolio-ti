@@ -16,12 +16,12 @@ const previewTests = {
         pending: "Enviando um PDF fictício ao Telegram…",
         error: "Não consegui confirmar o teste no Telegram."
     },
-    "resend-test": {
-        channel: "resend",
+    "gmail-test": {
+        channel: "gmail",
         label: "Enviar e-mail de teste ",
         notice: "Prévia protegida. O teste envia um e-mail fictício ao endereço de destino configurado.",
-        pending: "Enviando um e-mail fictício pelo Resend…",
-        error: "Não consegui confirmar o teste no Resend."
+        pending: "Enviando um e-mail fictício pelo Gmail…",
+        error: "Não consegui confirmar o teste no Gmail."
     }
 };
 
@@ -85,10 +85,10 @@ fetch(form.action, { headers: { Accept: "application/json" }, signal: AbortSigna
             "deployment-url": "Para enviar o teste, abra o endereço específico da implantação de prévia.",
             "bot-token": "O teste do Telegram precisa do token do bot nas variáveis privadas da prévia.",
             "private-chat": "O teste do Telegram precisa do ID numérico da conversa privada com o bot.",
-            "api-key": "O teste de e-mail precisa da chave do Resend nas variáveis privadas da prévia.",
+            "gmail-oauth": "O teste de e-mail precisa da autorização do Gmail nas variáveis privadas da prévia.",
             "addresses": "Configure o remetente e o e-mail de destino nas variáveis privadas da prévia."
         };
-        notice.textContent = setupMessages[result.telegramSetup ?? result.resendSetup] ?? (mode === "preview"
+        notice.textContent = setupMessages[result.telegramSetup ?? result.gmailSetup] ?? (mode === "preview"
             ? "Prévia para teste. Use dados fictícios. Nenhuma mensagem será enviada."
             : "O envio está indisponível. Você pode me chamar pelo LinkedIn.");
         notice.hidden = false;

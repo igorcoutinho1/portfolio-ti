@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 import {
-    readDeliveryConfig, redis, requestPdf, requestText, sendEmail, sendTelegram, sendWhatsApp
+    isMailAddress, prepareEmail, readDeliveryConfig, redis, requestPdf, requestText, sendEmail, sendTelegram, sendWhatsApp
 } from "../lib/contact-delivery.mjs";
 
 const limits = { imageBytes: 2_000_000, bodyBytes: 2_100_000 };
@@ -24,6 +24,7 @@ if state then
     if redis.call("HGET", KEYS[1], "digest") ~= ARGV[1] then return "conflict" end
     if state == "sent" or state == "partial" then return state end
     if tonumber(redis.call("HGET", KEYS[1], "until")) > tonumber(ARGV[2]) then return "busy" end
+    if state == "email-pending" then return state end
 else
     local count = redis.call("INCR", KEYS[2])
     if count == 1 then redis.call("EXPIRE", KEYS[2], 3600) end
@@ -100,7 +101,7 @@ async function readRequest(form) {
         area: readGroup(form, "area", "Selecione pelo menos uma área de atuação."),
         descricao: readString(form, "descricao", 3000)
     };
-    if (!data.nome || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email) || !data.descricao) {
+    if (!data.nome || !isMailAddress(data.email) || !data.descricao) {
         throw new Error("Informe seu nome, um e-mail válido e a descrição da solicitação.");
     }
     data.urgencia = labelFor("urgencia", readString(form, "urgencia", 32));
@@ -117,6 +118,10 @@ function receipt(request, state, protocol) {
     return reply(request, 200, state, message, protocol);
 }
 
+function unconfirmedEmail(request, protocol) {
+    return reply(request, 503, "email-unconfirmed", "Não consegui confirmar se o e-mail chegou. Fale comigo pelo LinkedIn e informe o protocolo " + protocol + ".", protocol);
+}
+
 async function testTelegram(request, config) {
     const protocol = "IH-TESTE";
     try {
@@ -129,21 +134,22 @@ async function testTelegram(request, config) {
     }
 }
 
-async function testResend(request, config) {
+async function testGmail(request, config) {
     const protocol = "IH-TESTE-EMAIL-" + randomUUID().slice(0, 8).toUpperCase();
     const text = "Teste de envio do formulário do portfólio IH NOC.\n\nEsta é uma solicitação fictícia. Protocolo " + protocol + ".";
     try {
-        await sendEmail(config, { email: "teste@example.com" }, text, protocol);
-        return reply(request, 200, "test-sent", "O Resend aceitou o teste. Procure pelo protocolo " + protocol + " na caixa de entrada.", protocol);
+        const email = await prepareEmail(config, { email: "teste@example.com" }, text, protocol);
+        if (!(await sendEmail(email))) throw new Error("O Gmail recusou o envio.");
+        return reply(request, 200, "test-sent", "O Gmail aceitou o teste. Procure pelo protocolo " + protocol + " na caixa de entrada.", protocol);
     } catch {
-        return reply(request, 502, "error", "O Resend não confirmou o teste. Confira a chave e o e-mail de destino configurados para a prévia.");
+        return reply(request, 502, "error", "O Gmail não confirmou o teste. Confira a autorização de envio e os endereços configurados na prévia.");
     }
 }
 
 export function GET(request) {
     const hostname = request ? new URL(request.url).hostname : undefined;
-    const { mode, telegramSetup, resendSetup } = readDeliveryConfig(process.env, hostname);
-    return Response.json({ mode, telegramSetup, resendSetup }, { headers: { "Cache-Control": "no-store" } });
+    const { mode, telegramSetup, gmailSetup } = readDeliveryConfig(process.env, hostname);
+    return Response.json({ mode, telegramSetup, gmailSetup }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request) {
@@ -154,12 +160,12 @@ export async function POST(request) {
         return reply(request, 403, "invalid", "Envie sua solicitação pela página do portfólio.");
     }
     const { mode, config } = readDeliveryConfig(process.env, url.hostname);
-    const testChannel = { "telegram-test": "telegram", "resend-test": "resend" }[mode];
+    const testChannel = { "telegram-test": "telegram", "gmail-test": "gmail" }[mode];
     if (testChannel) {
         if (origin !== url.origin || request.headers.get("x-contact-test") !== testChannel) {
             return reply(request, 403, "invalid", "Use o botão de teste da prévia protegida.");
         }
-        return testChannel === "telegram" ? testTelegram(request, config) : testResend(request, config);
+        return testChannel === "telegram" ? testTelegram(request, config) : testGmail(request, config);
     }
     if (mode === "preview") {
         return reply(request, 200, "preview", "Este formulário está em prévia. Nenhuma mensagem foi enviada.");
@@ -201,6 +207,7 @@ export async function POST(request) {
         if (state === "conflict") return reply(request, 409, "invalid", "Os dados mudaram durante a tentativa. Atualize a página antes de enviar outro pedido.");
         if (state === "limited") return reply(request, 429, "limited", "O limite de envios foi atingido. Tente novamente em uma hora.");
 
+        if (state === "email-pending") return unconfirmedEmail(request, protocol);
         if (state === "dispatching") {
             await redis(config, "HSET", key, "state", "partial");
             return receipt(request, "partial", protocol);
@@ -214,8 +221,18 @@ export async function POST(request) {
             await redis(config, "DEL", key);
             return reply(request, 422, "invalid", "Não consegui preparar o documento. Se anexou uma captura, escolha outra imagem ou envie sem anexo.");
         }
-        await sendEmail(config, data, text, protocol);
-        await redis(config, "HSET", key, "state", "dispatching");
+        const email = await prepareEmail(config, data, text, protocol);
+        await redis(config, "HSET", key, "state", "email-pending");
+        try {
+            if (!(await sendEmail(email))) {
+                await redis(config, "HSET", key, "state", "new");
+                return reply(request, 503, "error", "O Gmail recusou o envio. Aguarde um minuto e tente novamente.", protocol);
+            }
+            await redis(config, "HSET", key, "state", "dispatching");
+        } catch {
+            console.warn("Envio de e-mail sem confirmação", protocol);
+            return unconfirmedEmail(request, protocol);
+        }
         const alerts = await Promise.allSettled([sendTelegram(config, pdf, protocol), sendWhatsApp(config, pdf, protocol)]);
         const deliveryState = alerts.every(alert => alert.status === "fulfilled") ? "sent" : "partial";
         if (deliveryState === "partial") {
