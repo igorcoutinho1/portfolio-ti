@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 import {
-    isMailAddress, prepareEmail, readDeliveryConfig, redis, requestPdf, requestText, sendEmail, sendTelegram, sendWhatsApp
+    authorizeGmail, isMailAddress, prepareEmail, readDeliveryConfig, redis, requestPdf, requestText, sendEmail, sendTelegram, sendWhatsApp
 } from "../lib/contact-delivery.mjs";
 
 const limits = { imageBytes: 2_000_000, bodyBytes: 2_100_000 };
@@ -135,6 +135,21 @@ async function testTelegram(request, config) {
 }
 
 async function testGmail(request, config) {
+    if (request.headers.get("x-contact-check") === "authorization") {
+        try {
+            await authorizeGmail(config);
+            return reply(request, 200, "gmail-authorized", "O Google confirmou a autorização de envio do Gmail.");
+        } catch (error) {
+            const messages = {
+                invalid_client: "O Google rejeitou o ID ou o segredo do cliente OAuth.",
+                invalid_grant: "O Google rejeitou o token de atualização. Gere outro com o mesmo cliente OAuth.",
+                invalid_scope: "Autorize somente o escopo gmail.send.",
+                unauthorized_client: "O cliente OAuth não está autorizado para renovar o token."
+            };
+            const code = Object.hasOwn(messages, error.code) ? error.code : "oauth_unavailable";
+            return reply(request, 502, code, messages[code] ?? "O Google não confirmou a autorização do Gmail.");
+        }
+    }
     const protocol = "IH-TESTE-EMAIL-" + randomUUID().slice(0, 8).toUpperCase();
     const text = "Teste de envio do formulário do portfólio IH NOC.\n\nEsta é uma solicitação fictícia. Protocolo " + protocol + ".";
     try {
